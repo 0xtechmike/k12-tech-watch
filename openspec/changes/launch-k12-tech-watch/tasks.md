@@ -36,12 +36,12 @@
 - [x] 4.1 Initialize git locally, with no remote yet, and confirm the private tracker file is ignored. Verify that `git status` doesn't list it.
 - [x] 4.2 Scan every file to be committed, including `openspec/`, `.agents/` and `.claude/`, for personal information, district names and credential patterns. Verify that the scan finds nothing, and record the terms searched.
 - [ ] 4.3 Add `README.md` (with the removal runbook), `LICENSE` (MIT for code, with a CC BY 4.0 notice for content), and GitHub issue forms for corrections and suggestions that carry the personal-information warning. Remove `SPEC.md`. Verify that the files render correctly on GitHub after task 5.2.
-- [ ] 4.4 The maintainer reviews the launch data and the About page. Verify with the maintainer's sign-off.
+- [x] 4.4 The maintainer reviews the launch data and the About page. Verify with the maintainer's sign-off.
 
 ## 5. Repository and hosting
 
 - [ ] 5.1 The maintainer creates an empty public GitHub repository for the project. Verify that it can be reached for pushing.
-- [ ] 5.2 Commit and push. Verify that the files appear on GitHub and that the private tracker file does not.
+- [x] 5.2 Commit and push. Verify that the files appear on GitHub and that the private tracker file does not.
 - [ ] 5.3 The maintainer turns on secret scanning and push protection, adds the `ANTHROPIC_API_KEY` secret, and sets a monthly spending cap in the Anthropic console. Verify each setting on its settings page.
 - [ ] 5.4 The maintainer connects the repository to Netlify, with publish folder `public/` and no build command. Verify that the Netlify address shows the board, and that requesting `/scripts/check_data.py` returns "not found".
 - [ ] 5.5 Check the live headers. Verify that the deployed site sends the Content-Security-Policy, nosniff and referrer headers.
