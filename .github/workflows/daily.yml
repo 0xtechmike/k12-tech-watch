@@ -1,0 +1,93 @@
+# K-12 Tech Watch daily update.
+# Job 1 (research): the AI reads the project and the web and edits only the incident data file.
+#   It has read-only repository access, no stored git credentials and no shell.
+# Job 2 (publish): plain code, no AI. It checks the new data and saves it as one dated change.
+name: Daily update
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # 10:00 UTC = 5 a.m. Eastern (6 a.m. during daylight saving time)
+  workflow_dispatch: {}     # "Run workflow" button for manual runs
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false  # a second run waits; runs never overlap
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      run_date: ${{ steps.date.outputs.today }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # no write token left on disk for the AI to find
+
+      - name: Set today's date (Eastern time)
+        id: date
+        run: echo "today=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Research and update incident data
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}   # read-only for this job
+          prompt: |
+            Today's date is ${{ steps.date.outputs.today }} (Eastern time).
+            Follow the instructions in scripts/daily_prompt.md exactly.
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,WebSearch,WebFetch,Edit(public/data/incidents.json)"
+            --disallowedTools "Bash,Write,NotebookEdit,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//home/**),Read(//tmp/**),Read(.git/**)"
+
+      - name: Fail if anything other than the data file changed
+        run: |
+          changed="$(git status --porcelain --untracked-files=all | grep -v ' public/data/incidents.json$' || true)"
+          if [ -n "$changed" ]; then
+            echo "The research step changed files it is not allowed to change:"
+            echo "$changed"
+            exit 1
+          fi
+
+      - name: Hand the data file to the publish job
+        uses: actions/upload-artifact@v4
+        with:
+          name: incidents
+          path: public/data/incidents.json
+          retention-days: 7
+
+  publish:
+    needs: research
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the researched data
+        uses: actions/download-artifact@v4
+        with:
+          name: incidents
+          path: ${{ runner.temp }}/new
+
+      - name: Check and prepare the update
+        run: >-
+          python3 scripts/prepare_publish.py
+          --new "${{ runner.temp }}/new/incidents.json"
+          --date "${{ needs.research.outputs.run_date }}"
+
+      - name: Save the day's change
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/incidents.json
+          git diff --cached --quiet && { echo "No changes."; exit 0; }
+          git commit -m "Daily update ${{ needs.research.outputs.run_date }}"
+          git push

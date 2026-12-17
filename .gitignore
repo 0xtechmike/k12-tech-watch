@@ -1,0 +1,6 @@
+# Private source material: never commit
+scripts/source_tracker.md
+
+# Python cache
+__pycache__/
+*.pyc

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About and policies | K-12 Tech Watch</title>
+  <meta name="description" content="How K-12 Tech Watch is produced: who runs it, how entries are researched, what gets tracked, how severity is rated, and how to report a correction.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <a class="site-name" href="./">K-12 Tech Watch</a>
+        <p class="site-tagline">Outages, breaches and security risks, explained for school technology leaders.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./">Board</a>
+        <a href="about.html" aria-current="page">About and policies</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="prose">
+      <h1>About K-12 Tech Watch</h1>
+      <p>K-12 Tech Watch is a free briefing for school technology leaders. It tracks technology outages, data breaches and security risks that could affect schools, and for each one explains what happened, how serious it is for schools, what to do next, what reporting may apply, and what to tell staff and families.</p>
+      <p>It is maintained by a public school district technology director as a resource for colleagues. It is independent: it is not an official publication of any school district, government agency or vendor, and it accepts no sponsorship or advertising.</p>
+
+      <h2>How entries are produced</h2>
+      <p>Every morning before the school day, an AI research assistant (Anthropic's Claude) searches public sources for new and changed incidents and updates the entries. An automated check, with no AI involved, then confirms that every entry has a status, a severity and a credible source, and that draft messages contain no unofficial links or phone numbers. If any check fails, nothing is published and the previous day's information stays up.</p>
+      <p>Entries are published automatically. A person reviews each day's changes afterward, not before. Always check the linked sources before acting on an entry.</p>
+
+      <h2>Statuses</h2>
+      <p>Each incident has one status, which can change in either direction as facts change. Resolved incidents move to the archive.</p>
+      <dl class="defs" id="status-defs"></dl>
+
+      <h2>Severity</h2>
+      <p>Severity is rated for a typical U.S. school district, not for the organization that had the incident. Each entry explains which level applies and why.</p>
+      <dl class="defs" id="severity-defs"></dl>
+
+      <h2>What gets tracked</h2>
+      <p>An incident is marked <strong>K-12 relevant</strong> when it affects a school, district or state education agency; a product widely used by schools; a threat campaign aimed at schools; or a government advisory naming the education sector.</p>
+      <p>Other incidents are tracked only when they disrupt widely used internet infrastructure (cloud, identity, email, DNS, major AI or communication platforms) or are nationally significant cyberattacks. Retail, travel and banking outages are not tracked unless they meet that test.</p>
+
+      <h2>Sources and attribution</h2>
+      <ul>
+        <li>Every entry cites at least one primary source (the organization, a government agency or a status page) or an established news outlet. Aggregators and blogs may add detail but are never the only source.</li>
+        <li>Causes and claims are attributed to whoever made them. Speculation is labeled, and criminal groups' statements are described as claims.</li>
+        <li>A school district is named only after it, a government agency or an established news outlet has publicly confirmed the incident. Criminal leak sites are never linked.</li>
+      </ul>
+
+      <h2>Draft messages and reporting notes</h2>
+      <p>Draft messages are templates. Bracketed placeholders, such as [help desk contact], mark what you need to fill in. Review every draft against your own situation and policies before sending.</p>
+      <p>Reporting notes point to laws and agencies that may apply. Requirements vary by state and by vendor contract. They are general information, not legal advice; confirm your obligations with counsel.</p>
+
+      <h2>Corrections and removals</h2>
+      <p>Errors are corrected in place, and the entry's timeline records the correction with its date. An entry that proves false or out of scope may be withdrawn; its link then shows when and why. Entries are never silently deleted.</p>
+      <p>To report an error or suggest an incident, use the <a href="https://github.com/0xtechmike/k12-tech-watch/issues/new/choose" rel="noopener noreferrer">correction and suggestion form</a>. Submissions are public, so do not include personal information about students, staff or families.</p>
+
+      <h2>Privacy</h2>
+      <p>No personal information about students, staff, families or other individuals is recorded here. Organizations are named; people are described by their role.</p>
+      <p>This site sets no cookies and uses no analytics, trackers, or outside scripts, fonts or images. Your browser contacts only this site until you follow a link elsewhere.</p>
+
+      <h2>Reuse</h2>
+      <p>Original written content, including draft messages, may be shared and adapted with credit under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">Creative Commons Attribution 4.0 license</a>. The site's code is available under the MIT license. Quoted material belongs to its owners.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Entries are researched and written by an AI assistant from public sources and published automatically; a person reviews each day's changes afterward, not before. Check the linked sources before acting. Draft messages are starting points to review before sending. Reporting notes are general information, not legal advice. No personal information about students, staff or families is recorded here.</p>
+      <p><a href="about.html">About and policies</a>. <a href="https://github.com/0xtechmike/k12-tech-watch/issues/new/choose" rel="noopener noreferrer">Report a correction or suggest an incident</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Check K-12 Tech Watch incident data before it is published.
+
+Usage:
+  python3 scripts/check_data.py public/data/incidents.json [--previous PATH]
+
+--previous is the last published version of the file. When given, every incident ID in it
+must still be present (incidents are never deleted; withdrawn ones stay, marked "withdrawn").
+
+Exits 0 when the data passes, 1 with a list of problems when it does not. Uses only the
+Python standard library, so it runs anywhere without installing anything.
+"""
+import json
+import pathlib
+import re
+import sys
+from datetime import date
+from urllib.parse import urlparse
+
+STATUSES = {"LIVE", "RESEARCHING", "ADDRESSING", "RESOLVED"}
+REQUIRED = [
+    "id", "title", "status", "sector", "region", "k12_relevant", "severity", "severity_why",
+    "started", "date_text", "added", "last_updated", "status_note", "briefing", "facts",
+    "stated_cause", "affected", "reporting", "next_steps", "draft_comms", "updates", "sources",
+]
+DATE_FIELDS = ["started", "added", "last_updated", "resolved_on"]
+ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+# Redirect, proxy and link-shortener hosts: links must point at the real page.
+BLOCKED_HOSTS = {
+    "tollbit.theregister.com", "stspg.io", "bit.ly", "t.co", "tinyurl.com", "ow.ly", "lnkd.in",
+    "buff.ly", "rebrand.ly", "news.google.com", "l.facebook.com", "lm.facebook.com", "out.reddit.com",
+}
+
+# Text that looks like a credential. Any match fails the run.
+CREDENTIAL_PATTERNS = [
+    ("Anthropic API key", re.compile(r"sk-ant-[A-Za-z0-9_-]{8,}")),
+    ("OpenAI-style API key", re.compile(r"\bsk-[A-Za-z0-9]{20,}")),
+    ("GitHub token", re.compile(r"\b(?:ghp|ghs|gho|ghu|ghr)_[A-Za-z0-9]{20,}")),
+    ("GitHub fine-grained token", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+    ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("password assignment", re.compile(r"(?i)\bpass(?:word|wd)\s*[:=]\s*\S+")),
+    ("token assignment", re.compile(r"(?i)\b(?:api[_-]?key|secret|token)\s*[:=]\s*[A-Za-z0-9_\-]{12,}")),
+    ("Social Security number", re.compile(r"\b\d{3}-\d{2}-\d{4}\b")),
+]
+
+# Contact details inside draft communications.
+URL_IN_TEXT = re.compile(
+    r"(?i)\b(?:https?://)?((?:[a-z0-9-]+\.)+(?:com|org|net|gov|edu|us|io|ai|co|info|biz|me|app|dev|uk|ca|au))\b(?:/[^\s\])]*)?")
+EMAIL_IN_TEXT = re.compile(r"(?i)\b[a-z0-9._%+-]+@((?:[a-z0-9-]+\.)+[a-z]{2,})\b")
+PHONE_IN_TEXT = re.compile(r"(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b|\b1-8\d{2}-[A-Z0-9]{3}-[A-Z0-9]{4}\b")
+
+
+def base_domain(host):
+    """Last two labels of a host name, e.g. newsroom.collegeboard.org -> collegeboard.org."""
+    parts = host.lower().strip(".").split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host.lower()
+
+
+def is_iso_date(value):
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def check_url(url, where, problems):
+    if not isinstance(url, str):
+        problems.append(f"{where}: link is not text")
+        return None
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        problems.append(f"{where}: link must start with http:// or https:// ({url[:80]})")
+        return None
+    host = parsed.hostname or ""
+    if host in BLOCKED_HOSTS:
+        problems.append(f"{where}: redirect or proxy link not allowed ({host})")
+    return host
+
+
+def walk_strings(value, path="$"):
+    if isinstance(value, str):
+        yield path, value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            yield from walk_strings(v, f"{path}.{k}")
+    elif isinstance(value, list):
+        for n, v in enumerate(value):
+            yield from walk_strings(v, f"{path}[{n}]")
+
+
+def check_incident(inc, n, problems):
+    where = f"incident {inc.get('id', f'#{n}')}"
+    iid = inc.get("id")
+    if not isinstance(iid, str) or not ID_RE.match(iid):
+        problems.append(f"{where}: ID must look like organization-YYYY-MM-DD")
+
+    if "withdrawn" in inc:
+        w = inc["withdrawn"]
+        if not (isinstance(w, dict) and is_iso_date(w.get("date")) and isinstance(w.get("reason"), str) and w["reason"].strip()):
+            problems.append(f"{where}: withdrawn needs a date (YYYY-MM-DD) and a reason")
+        return  # withdrawn records only need their ID and withdrawal notice
+
+    for field in REQUIRED:
+        if field not in inc or inc[field] in (None, ""):
+            problems.append(f"{where}: missing {field}")
+
+    if inc.get("status") not in STATUSES:
+        problems.append(f"{where}: status must be one of {sorted(STATUSES)}")
+    sev = inc.get("severity")
+    if not (isinstance(sev, int) and not isinstance(sev, bool) and 1 <= sev <= 5):
+        problems.append(f"{where}: severity must be a whole number from 1 to 5")
+    elif not str(inc.get("severity_why", "")).startswith(f"{sev} "):
+        problems.append(f"{where}: severity reason must start with its level, e.g. '{sev} ...'")
+    if not isinstance(inc.get("k12_relevant"), bool):
+        problems.append(f"{where}: k12_relevant must be true or false")
+
+    for field in DATE_FIELDS:
+        if field in inc and inc[field] is not None and not is_iso_date(inc[field]):
+            problems.append(f"{where}: {field} must be a date written YYYY-MM-DD")
+    if inc.get("status") == "RESOLVED" and not inc.get("resolved_on"):
+        problems.append(f"{where}: resolved incidents need resolved_on")
+
+    updates = inc.get("updates") or []
+    if not updates:
+        problems.append(f"{where}: needs at least one timeline entry")
+    for u in updates:
+        if not is_iso_date(u.get("date")) or not str(u.get("text", "")).strip():
+            problems.append(f"{where}: each timeline entry needs a YYYY-MM-DD date and text")
+    dates = [u.get("date") for u in updates if is_iso_date(u.get("date"))]
+    if dates and inc.get("last_updated") != max(dates):
+        problems.append(f"{where}: last_updated must equal the newest timeline date ({max(dates)})")
+
+    sources = inc.get("sources") or []
+    if not sources:
+        problems.append(f"{where}: needs at least one source")
+    source_domains = set()
+    for s in sources:
+        if not str(s.get("title", "")).strip():
+            problems.append(f"{where}: every source needs a title")
+        host = check_url(s.get("url"), f"{where} source", problems)
+        if host:
+            source_domains.add(base_domain(host))
+
+    reporting = inc.get("reporting")
+    if not isinstance(reporting, dict) or "summary" not in reporting or not isinstance(reporting.get("items"), list):
+        problems.append(f"{where}: reporting needs a summary and a list of items")
+    else:
+        for item in reporting["items"]:
+            if not str(item.get("jurisdiction", "")).strip():
+                problems.append(f"{where}: every reporting note needs a jurisdiction label")
+            if "source" in item:
+                check_url(item["source"].get("url"), f"{where} reporting source", problems)
+
+    drafts = inc.get("draft_comms") or []
+    if inc.get("k12_relevant") is True:
+        if not any(d.get("audience") == "Staff" for d in drafts):
+            problems.append(f"{where}: K-12-relevant incidents need a staff draft")
+        if isinstance(reporting, dict) and not reporting.get("items"):
+            problems.append(f"{where}: K-12-relevant incidents need reporting notes")
+    for d in drafts:
+        if d.get("audience") not in ("Staff", "Families", "Board"):
+            problems.append(f"{where}: draft audience must be Staff, Families or Board")
+        body = f"{d.get('title', '')}\n{d.get('body', '')}"
+        for m in EMAIL_IN_TEXT.finditer(body):
+            problems.append(f"{where}: draft contains an email address ({m.group(0)}); use a [placeholder]")
+        for m in URL_IN_TEXT.finditer(body):
+            if base_domain(m.group(1)) not in source_domains:
+                problems.append(f"{where}: draft links to {m.group(1)}, which is not a cited source's site; use a [placeholder]")
+        for m in PHONE_IN_TEXT.finditer(body):
+            problems.append(f"{where}: draft contains a phone number ({m.group(0)}); use a [placeholder]")
+
+
+def check(data, previous=None):
+    problems = []
+    if not isinstance(data, dict) or not isinstance(data.get("incidents"), list):
+        return ["data must be an object with an 'incidents' list"]
+    if "status_definitions" in data:
+        problems.append("status definitions belong in the site code, not the data file")
+    if "watch" in data:
+        problems.append("the private watch list must not be in the public data file")
+    if not is_iso_date(data.get("generated")):
+        problems.append("generated must be a date written YYYY-MM-DD")
+
+    seen = set()
+    for n, inc in enumerate(data["incidents"]):
+        if not isinstance(inc, dict):
+            problems.append(f"incident #{n}: not an object")
+            continue
+        if inc.get("id") in seen:
+            problems.append(f"incident {inc.get('id')}: duplicate ID")
+        seen.add(inc.get("id"))
+        check_incident(inc, n, problems)
+
+    for path, text in walk_strings(data):
+        for label, pattern in CREDENTIAL_PATTERNS:
+            if pattern.search(text):
+                problems.append(f"{path}: text looks like a {label}; remove it")
+
+    if previous is not None:
+        old_ids = {i.get("id") for i in previous.get("incidents", []) if isinstance(i, dict)}
+        for missing in sorted(old_ids - seen):
+            problems.append(f"incident {missing}: was published before and is now missing (withdraw it instead of deleting it)")
+    return problems
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    try:
+        data = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"FAIL: cannot read {argv[1]}: {e}")
+        return 1
+    previous = None
+    if "--previous" in argv:
+        prev_path = argv[argv.index("--previous") + 1]
+        try:
+            previous = json.loads(pathlib.Path(prev_path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"FAIL: cannot read previous version {prev_path}: {e}")
+            return 1
+    problems = check(data, previous)
+    if problems:
+        print(f"FAIL: {len(problems)} problem(s)")
+        for p in problems:
+            print(" -", p)
+        return 1
+    print(f"OK: {len(data['incidents'])} incidents passed all checks")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

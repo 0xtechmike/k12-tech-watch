@@ -1,0 +1,32 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  K-12 Tech Watch is a free public website for school technology leaders across the U.S.
+  It tracks technology outages, data breaches and security risks that may affect schools.
+  The maintainer is not a programmer, and these planning documents are public and shared
+  with peers: write proposals, specs and tasks in plain, professional English, with no
+  internal or personal references (no district names, personal accounts or private files).
+  Hosting: static files in a public GitHub repository, served by Netlify; no server or database.
+  Incident content is written daily by an automated AI step, so treat it as untrusted:
+  display it as plain text, allow only http/https links, and keep credentials out of the AI's reach.
+  Privacy baseline (modeled on New York Education Law 2-d):
+  - Never record student personal information: names, ID numbers, grades or assessment
+    results, IEP/504, health, discipline, photos or family details.
+  - Never record sensitive staff information or personal information about any individual;
+    name organizations only.
+  - Never commit passwords, API keys or credentials. Secrets live only in GitHub Actions secrets.
+  - Public content stays general to all districts: no one district's systems, contracts or actions.
+  Sourcing: primary sources first, then established news. Every incident cites a credible
+  source. Attribute causes to whoever stated them, and label speculation.
+  Draft communications are templates with [placeholders]. Reporting guidance is general,
+  labels its jurisdiction, and tells readers to confirm with counsel.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - Call out any privacy or public-exposure risk the change introduces.
+  specs:
+    - Include a scenario showing that untrusted or AI-written content is rendered safely when the change displays content.
+  tasks:
+    - Include a check that no personal information or credentials are added to the repo.

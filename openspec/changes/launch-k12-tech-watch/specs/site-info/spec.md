@@ -1,0 +1,97 @@
+# Spec Delta
+
+## Purpose
+
+The site-wide information that makes K-12 Tech Watch trustworthy and reusable. It covers who runs the site, how entries are produced, its editorial policies, how to report errors, licensing, visitor privacy, accessibility and protections for visitors.
+
+## ADDED Requirements
+
+### Requirement: Disclaimer on every page
+Every page SHALL say the following in its footer:
+- content is compiled from public sources
+- entries are researched and written by AI and published without review beforehand
+- draft communications are starting points to review before sending
+- reporting notes are not legal advice
+- no personal information is recorded
+
+The footer SHALL link to the About page.
+
+#### Scenario: Any page
+- **WHEN** a visitor views the board or any detail page
+- **THEN** the disclaimer and a link to the About page appear in the footer
+
+### Requirement: About page with editorial policies
+An About page SHALL cover:
+- who maintains the site, by role
+- the statement that it is independent and accepts no sponsorship
+- how and when it is updated
+- the AI disclosure
+- the status definitions, severity rubric and inclusion criteria
+- the sourcing rules and corrections policy
+
+The policy text SHALL match the incident-records rules.
+
+#### Scenario: Reader checks the method
+- **WHEN** a reader wants to know what "4 · High" means
+- **THEN** the About page shows the full severity rubric
+
+#### Scenario: Reader checks independence
+- **WHEN** a reader opens the About page
+- **THEN** it states that the site is not an official publication of any school district, agency or vendor
+
+### Requirement: Report a correction or suggest an incident
+Every page SHALL link to "Report a correction or suggest an incident". The form SHALL warn: "Do not include student or staff personal information. Submissions are public."
+
+#### Scenario: Reader spots an error
+- **WHEN** a reader selects the link
+- **THEN** they reach a short public form for corrections or suggestions, which shows the personal-information warning
+
+### Requirement: Open licensing
+The website code SHALL be licensed MIT. Original written content SHALL be licensed CC BY 4.0. Quoted material SHALL be credited to its owners. The license SHALL be stated on the About page and in the project.
+
+#### Scenario: Another district reuses a draft
+- **WHEN** a district wants to adapt a draft message
+- **THEN** the About page tells them they may, with credit
+
+### Requirement: Visitor privacy
+The site SHALL NOT use cookies, analytics, trackers or third-party scripts, fonts or images. The About page SHALL say so.
+
+#### Scenario: Page load
+- **WHEN** a visitor loads any page
+- **THEN** the browser contacts only the site itself until the visitor follows an outside link
+
+### Requirement: Accessibility
+The site SHALL meet WCAG 2.1 Level AA in light and dark mode:
+- text and status labels SHALL meet 4.5:1 contrast
+- every control SHALL work by keyboard with a visible focus outline
+- at 360 pixels wide, nothing SHALL scroll sideways
+
+#### Scenario: Keyboard only
+- **WHEN** a visitor uses only the keyboard
+- **THEN** they can search, filter, open an incident, copy a draft and return to the board
+
+#### Scenario: Dark mode
+- **WHEN** the visitor's device uses dark mode
+- **THEN** every status label still meets 4.5:1 contrast
+
+#### Scenario: Phone
+- **WHEN** the site is viewed 360 pixels wide
+- **THEN** the columns stack, and nothing scrolls sideways
+
+### Requirement: Only the site is published
+Visitors SHALL be able to reach only the website's own files. Planning documents, scripts and automation settings SHALL NOT be served.
+
+#### Scenario: Probing for internal files
+- **WHEN** a visitor requests a script or workflow file by its path on the site
+- **THEN** the site returns "not found"
+
+### Requirement: Browser security protections
+The site SHALL send headers that do the following:
+- allow scripts and data only from the site itself
+- block other sites from embedding it
+- stop browsers from guessing file types
+- send no referrer information to outside links
+
+#### Scenario: Injected outside script
+- **WHEN** a page somehow contains a script tag pointing to another site
+- **THEN** the browser refuses to load it
