@@ -25,7 +25,7 @@ jobs:
     outputs:
       run_date: ${{ steps.date.outputs.today }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false   # no write token left on disk for the AI to find
 
@@ -34,6 +34,7 @@ jobs:
         run: echo "today=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
 
       - name: Research and update incident data
+        id: claude
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -44,7 +45,20 @@ jobs:
           claude_args: >-
             --max-turns 60
             --allowedTools "Read,WebSearch,WebFetch,Edit(public/data/incidents.json)"
-            --disallowedTools "Bash,Write,NotebookEdit,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//home/**),Read(//tmp/**),Read(.git/**)"
+            --disallowedTools "Bash,Write,NotebookEdit,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//tmp/**),Read(//home/runner/.*/**),Read(//home/runner/work/_temp/**),Read(//home/runner/work/_actions/**),Read(.git/**)"
+
+      # A run where the AI was blocked and changed nothing is a broken run, not a quiet day.
+      # List any blocked actions, and fail so the maintainer gets GitHub's failure email.
+      - name: Check that the research step was not blocked
+        env:
+          EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          denials="$(jq -c '[.[] | select(.type == "result") | .permission_denials[]? | {tool: .tool_name, input: .tool_input}]' "$EXEC_FILE" 2>/dev/null || echo '[]')"
+          echo "Blocked actions: $denials"
+          if [ "$denials" != "[]" ] && git diff --quiet -- public/data/incidents.json; then
+            echo "::error::The research step was blocked and made no changes. See 'Blocked actions' above."
+            exit 1
+          fi
 
       - name: Fail if anything other than the data file changed
         run: |
@@ -56,7 +70,7 @@ jobs:
           fi
 
       - name: Hand the data file to the publish job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: incidents
           path: public/data/incidents.json
@@ -69,10 +83,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Get the researched data
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: incidents
           path: ${{ runner.temp }}/new

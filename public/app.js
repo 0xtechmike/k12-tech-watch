@@ -113,6 +113,7 @@ function entryItem(i) {
     el("span", { class: "sev-text" }, meter(i.severity), " ", sevText(i.severity)),
     el("span", {}, i.sector),
     i.k12_relevant ? el("span", { class: "tag" }, "K-12 relevant") : null,
+    i.started ? el("span", {}, `Started ${fmtDate(i.started)}`) : null,
     el("span", {}, `Updated ${fmtDate(i.last_updated)}`),
     changedInLastUpdate(i) ? el("span", { class: "tag tag-change" }, i.change === "new" ? "New" : "Updated") : null,
   );

@@ -14,7 +14,7 @@ School technology leaders usually learn about vendor breaches, cloud outages and
 - rates how serious it is for schools
 - lists next steps
 - notes possible reporting obligations
-- offers draft messages for staff and families
+- offers draft messages for staff and for families and the wider community
 
 It grew out of a private tracker that one district technology director has kept since November 2026. This change turns that tracker into a shared resource.
 

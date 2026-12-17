@@ -158,15 +158,15 @@ The daily update SHALL NOT delete incidents. Corrections SHALL be made in place,
 - **THEN** it leaves the board and the archive, and its link shows "Withdrawn on [date]: [reason]"
 
 ### Requirement: Safe draft communications
-Draft communications SHALL be labeled by audience (Staff, Families or Board). They SHALL use bracketed placeholders, such as [Name] and [Title], for district details. Web addresses, email addresses and phone numbers SHALL appear only as placeholders or on a domain the incident already cites as a source.
+Draft communications SHALL be labeled by audience (Staff, Community or Board). They SHALL use bracketed placeholders, such as [Name] and [Title], for district details. Web addresses, email addresses and phone numbers SHALL appear only as placeholders or on a domain the incident already cites as a source.
 
 #### Scenario: Unofficial support number
 - **WHEN** a web page urges readers to call a support number not on the vendor's official site
 - **THEN** the draft uses "[vendor support contact]" instead of that number
 
-#### Scenario: Staff draft
+#### Scenario: Staff and community drafts
 - **WHEN** a K-12-relevant incident is added
-- **THEN** it has a staff draft with a subject line, body and signature placeholder
+- **THEN** it has a staff draft and a community draft for families and the wider school community, each with a subject line, body and signature placeholder
 
 ### Requirement: Reporting guidance for every state
 Reporting guidance SHALL do all of the following:

@@ -161,11 +161,13 @@ def check_incident(inc, n, problems):
     if inc.get("k12_relevant") is True:
         if not any(d.get("audience") == "Staff" for d in drafts):
             problems.append(f"{where}: K-12-relevant incidents need a staff draft")
+        if not any(d.get("audience") == "Community" for d in drafts):
+            problems.append(f"{where}: K-12-relevant incidents need a community draft")
         if isinstance(reporting, dict) and not reporting.get("items"):
             problems.append(f"{where}: K-12-relevant incidents need reporting notes")
     for d in drafts:
-        if d.get("audience") not in ("Staff", "Families", "Board"):
-            problems.append(f"{where}: draft audience must be Staff, Families or Board")
+        if d.get("audience") not in ("Staff", "Community", "Board"):
+            problems.append(f"{where}: draft audience must be Staff, Community or Board")
         body = f"{d.get('title', '')}\n{d.get('body', '')}"
         for m in EMAIL_IN_TEXT.finditer(body):
             problems.append(f"{where}: draft contains an email address ({m.group(0)}); use a [placeholder]")

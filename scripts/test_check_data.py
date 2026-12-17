@@ -116,6 +116,15 @@ class CheckData(unittest.TestCase):
         i["resolved_on"] = None
         self.assertFailsWith(d, "resolved incidents need resolved_on")
 
+    def test_k12_without_community_draft(self):
+        d = self.broken(); i = first_k12(d)
+        i["draft_comms"] = [x for x in i["draft_comms"] if x["audience"] != "Community"]
+        self.assertFailsWith(d, "need a community draft")
+
+    def test_draft_unknown_audience(self):
+        d = self.broken(); first_k12(d)["draft_comms"][0]["audience"] = "Families"
+        self.assertFailsWith(d, "draft audience must be")
+
     def test_k12_without_staff_draft(self):
         d = self.broken(); first_k12(d)["draft_comms"] = []
         self.assertFailsWith(d, "need a staff draft")

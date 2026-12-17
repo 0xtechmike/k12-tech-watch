@@ -87,7 +87,8 @@ Rate impact on a typical U.S. school district, not on the affected organization.
 
 ## Draft communications
 
-- Add a Staff draft for every K-12-relevant incident. Add Families or Board drafts when they would help.
+- Add a Staff draft and a Community draft (for families and the wider school community) to every K-12-relevant incident. Add a Board draft when it would help.
+- Write Community drafts in plain, calm language with no technical jargon. Say what happened, whether families need to do anything, and where to ask questions. Never tell families their information was exposed unless the source confirms it. If a message only makes sense in some situations, say so in the title, for example "(use if families ask)".
 - Each draft has a subject line, a body and a signature placeholder: `[Name], [Title]`.
 - Use bracketed placeholders for anything district-specific: `[help desk contact]`, `[school name]`, `[LMS name]`.
 - **Do not include web addresses, email addresses or phone numbers** unless they are on the official site of an organization already cited in the incident's sources. When in doubt, use a placeholder such as `[vendor support contact]`.
@@ -123,7 +124,7 @@ Rate impact on a typical U.S. school district, not on the affected organization.
   "affected": "Systems or data affected, or Not yet known",
   "reporting": {"summary": "...", "items": [{"jurisdiction": "Federal", "text": "...", "source": {"title": "...", "url": "https://..."}}]},
   "next_steps": ["Actions any district can take"],
-  "draft_comms": [{"audience": "Staff | Families | Board", "title": "...", "body": "Subject: ...\n\n...\n\n[Name], [Title]"}],
+  "draft_comms": [{"audience": "Staff | Community | Board", "title": "...", "body": "Subject: ...\n\n...\n\n[Name], [Title]"}],
   "updates": [{"date": "YYYY-MM-DD", "text": "What changed"}],
   "sources": [{"title": "Outlet or organization", "url": "https://..."}]
 }

@@ -14,7 +14,7 @@ Every page SHALL say the following in its footer:
 - reporting notes are not legal advice
 - no personal information is recorded
 
-The footer SHALL link to the About page.
+The footer SHALL link to the About page and credit the publisher, TechMinded Inc, with a link to its website.
 
 #### Scenario: Any page
 - **WHEN** a visitor views the board or any detail page

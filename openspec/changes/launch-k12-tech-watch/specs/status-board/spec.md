@@ -23,7 +23,7 @@ Each card SHALL show:
 - the severity as "[number] · [label]"
 - the sector
 - a "K-12 relevant" tag when it applies
-- the last-updated date
+- the start date and the last-updated date
 
 Selecting a card SHALL open that incident's detail page.
 

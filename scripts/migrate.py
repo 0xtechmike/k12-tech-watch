@@ -121,6 +121,42 @@ def staff_draft_nearby_attack(event_line):
     }
 
 
+def community_draft_nearby_attack():
+    return {
+        "audience": "Community",
+        "title": "Community notice: how we protect district systems (after recent school cyberattacks)",
+        "body": (
+            "Subject: How we protect student and family information\n\n"
+            "Dear families and community members,\n\n"
+            "You may have seen news about cyberattacks that disrupted several school districts, in some cases closing schools "
+            "for days. [District name] has not been affected. We want to share what we do to protect student and family "
+            "information and keep schools running:\n"
+            "- [Summary of protections, for example: multi-factor sign-in for staff, regular backups kept offline, ongoing staff training.]\n"
+            "- We have plans to keep schools open and communicate with you if our systems are ever disrupted.\n\n"
+            "How you can help:\n"
+            "- Be cautious of unexpected emails, texts or calls that claim to be from the district and ask for passwords, payments or personal information.\n"
+            "- If you are unsure whether a message is from us, contact [school office contact] directly.\n\n"
+            "If we ever have a technology disruption, we will share updates through [backup communication channel].\n\n"
+            "[Name], [Title]"
+        ),
+    }
+
+
+def community_draft_resolved_outage(service, window, effect):
+    return {
+        "audience": "Community",
+        "title": f"Community notice: {service} disruption (resolved; use if families noticed it)",
+        "body": (
+            f"Subject: {service} disruption (resolved)\n\n"
+            "Dear families and community members,\n\n"
+            f"{service} had a service disruption {window}. {effect} The provider reports that service has been restored "
+            "and has not reported any effect on student or family information.\n\n"
+            "If you still have trouble, please contact [school office or help desk contact].\n\n"
+            "[Name], [Title]"
+        ),
+    }
+
+
 def staff_draft_resolved_outage(service, window):
     return {
         "audience": "Staff",
@@ -200,9 +236,9 @@ I.append(record(
             "- Refer CSS Profile deadline questions to [counseling office].\n"
             "- Point families to College Board's official update page rather than social media.\n\n"
             "[Name], [Title]")},
-        {"audience": "Families", "title": "Family notice: College Board security incident", "body": (
+        {"audience": "Community", "title": "Community notice: College Board security incident", "body": (
             "Subject: Information about the College Board security incident\n\n"
-            "Dear families,\n\n"
+            "Dear families and community members,\n\n"
             "College Board, which runs the SAT and AP programs, has reported unauthorized activity affecting some user accounts. "
             "New accounts can be created again, but the CSS Profile financial-aid application is still unavailable. Please contact "
             "each college directly about CSS Profile deadlines.\n\n"
@@ -265,6 +301,17 @@ I.append(record(
             "- Be wary of messages about Turnitin or \"similarity reports\" that ask you to sign in, click a link or open a file. Sign in only through [LMS name] or turnitin.com.\n"
             "- Forward any message that looks like a breach notice to [technology department contact] rather than acting on it.\n"
             "- Please do not tell students or families their information was exposed. We will share confirmed information when we have it.\n\n"
+            "[Name], [Title]")},
+        {"audience": "Community", "title": "Community notice: Turnitin security incident (use if families ask)", "body": (
+            "Subject: Turnitin security incident\n\n"
+            "Dear families and community members,\n\n"
+            "Turnitin, a service [some of our teachers / our district] use to review student writing, has reported that attackers "
+            "had access to some of its systems between Oct. 1 and Nov. 23. Turnitin says names and email addresses may have "
+            "been exposed and that it has no indication student papers were accessed.\n\n"
+            "We are reviewing the information Turnitin has provided and will contact you directly if we learn that your "
+            "child's information was involved.\n\n"
+            "In the meantime, be cautious of emails about Turnitin that ask you or your child to sign in, click a link or "
+            "share personal information. Questions can go to [technology department or school office contact].\n\n"
             "[Name], [Title]")},
     ],
     updates=[
@@ -332,6 +379,15 @@ I.append(record(
             "We are applying urgent security updates to some district servers in response to a widespread Microsoft "
             "vulnerability. You may notice brief interruptions to [affected services] on [date/time]. No action is needed "
             "from you. Please report anything unusual to [help desk contact].\n\n"
+            "[Name], [Title]")},
+        {"audience": "Community", "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)", "body": (
+            "Subject: Brief interruptions to [affected services] for security updates\n\n"
+            "Dear families and community members,\n\n"
+            "We are applying urgent security updates to some district systems in response to a widespread Microsoft "
+            "vulnerability affecting organizations worldwide. You may notice brief interruptions to [affected services, such as "
+            "the district website or parent portal] on [date/time]. [We have found no sign that district systems were "
+            "compromised. / We are reviewing our systems and will share any confirmed information.]\n\n"
+            "No action is needed from you. Questions can go to [school office or help desk contact].\n\n"
             "[Name], [Title]")},
     ],
     updates=[
@@ -423,9 +479,9 @@ I.append(record(
         "Prepare family messages in advance so you can send them quickly.",
     ],
     draft_comms=[
-        {"audience": "Families", "title": "Family notice: threat received (template)", "body": (
+        {"audience": "Community", "title": "Community notice: threat received (template)", "body": (
             "Subject: Update on today's [school name] threat\n\n"
-            "Dear families,\n\n"
+            "Dear families and community members,\n\n"
             "This morning, [school name] received a [phoned / emailed] threat. We followed our safety procedures and "
             "[evacuated / held students in place] while [police department] searched the building. Police found nothing "
             "dangerous and have determined the threat was a hoax. [Classes resumed at time / Students were dismissed at time.]\n\n"
@@ -458,6 +514,7 @@ I.append(record(
 
 NEARBY_STAFF = staff_draft_nearby_attack(
     "Several school districts have recently had their networks disrupted by cyberattacks, in some cases closing schools for days.")
+NEARBY_COMMUNITY = community_draft_nearby_attack()
 
 
 def district(id, title, status, region, started, date_text, status_note, briefing, facts, cause, affected, updates, sources, extra_steps=()):
@@ -474,7 +531,7 @@ def district(id, title, status, region, started, date_text, status_note, briefin
             "Review your incident-response plan, including who contacts your cyber insurer and law enforcement.",
             *extra_steps,
         ],
-        draft_comms=[NEARBY_STAFF], updates=updates, sources=sources,
+        draft_comms=[NEARBY_STAFF, NEARBY_COMMUNITY], updates=updates, sources=sources,
     )
 
 
@@ -631,7 +688,9 @@ I.append(record(
         "Bookmark your key vendors' status pages so you can check them before opening support tickets.",
         "Read Microsoft's post-incident review when it is published.",
     ],
-    draft_comms=[staff_draft_resolved_outage("Our student information system", "on Saturday, Dec. 13, caused by a Microsoft Azure cloud outage")],
+    draft_comms=[staff_draft_resolved_outage("Our student information system", "on Saturday, Dec. 13, caused by a Microsoft Azure cloud outage"),
+                 community_draft_resolved_outage("Our student information system", "on Saturday, Dec. 13, caused by a Microsoft Azure cloud outage",
+                                                 "The parent portal and mobile app may have been slow or unavailable during that time.")],
     updates=[
         upd("2026-12-13", "Azure storage failures begin at 17:20 UTC; PowerSchool reports intermittent availability."),
         upd("2026-12-14", "Microsoft reports mitigation at 04:30 UTC; preliminary review due within 72 hours."),
@@ -746,7 +805,9 @@ I.append(record(
     affected="iCloud sign-in, Apple Pay and the App Store.",
     reporting=reporting_outage(),
     next_steps=["No action needed now. If app deployments to managed iPads failed on Nov. 17, retry them."],
-    draft_comms=[staff_draft_resolved_outage("Apple iCloud and the App Store", "on Nov. 17")],
+    draft_comms=[staff_draft_resolved_outage("Apple iCloud and the App Store", "on Nov. 17"),
+                 community_draft_resolved_outage("Apple iCloud and the App Store", "on Nov. 17",
+                                                 "Some school-managed iPads may have been unable to download or update apps during that time.")],
     updates=[upd("2026-11-17", "Services disrupted and restored the same day; Apple cites an internal software update.")],
     sources=[src("Fortune", "https://fortune.com/2026/12/01/us-system-outages-microsoft-faa-chase-nsa-ai-patching/")],
 ))
@@ -768,7 +829,9 @@ I.append(record(
     reporting=reporting_outage(),
     next_steps=["Review the post-incident report (incidents MO1550821 and EX1550543) in your Microsoft 365 admin center under Service health > History.",
                 "Confirm staff know your backup communication channel when email and Teams are down."],
-    draft_comms=[staff_draft_resolved_outage("Microsoft Outlook and Teams", "from Nov. 12 to Nov. 13")],
+    draft_comms=[staff_draft_resolved_outage("Microsoft Outlook and Teams", "from Nov. 12 to Nov. 13"),
+                 community_draft_resolved_outage("Microsoft Outlook and Teams", "from Nov. 12 to Nov. 13",
+                                                 "Some district emails and online class meetings may have been delayed or unavailable during that time.")],
     updates=[upd("2026-11-12", "Widespread outages begin."),
              upd("2026-11-13", "Customer impact ends."),
              upd("2026-11-14", "Resolved after the mail backlog clears."),
