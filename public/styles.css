@@ -292,7 +292,22 @@ p { margin: 0; }
 @media (max-width: 44rem) { .reporting li { grid-template-columns: minmax(0, 1fr); } }
 
 .draft { border: 1px solid var(--rule); border-radius: 4px; margin-top: 0.75rem; }
-.draft summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; padding: 0.8rem 1rem; min-height: 2.75rem; }
+.draft summary {
+  cursor: pointer; list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "for title toggle"; align-items: baseline; gap: 0.2rem 0.75rem; padding: 0.8rem 1rem; min-height: 2.75rem;
+}
+.draft summary::-webkit-details-marker { display: none; }
+.draft summary:hover { background: var(--band); }
+.draft .for { grid-area: for; }
+.draft-title { grid-area: title; }
+.draft-toggle { grid-area: toggle; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--link); font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
+.draft-toggle::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.15em) rotate(45deg); }
+.draft[open] .draft-toggle::after { transform: translateY(0.1em) rotate(-135deg); }
+.draft .when-open, .draft[open] .when-closed { display: none; }
+.draft[open] .when-open { display: inline; }
+@media (max-width: 36rem) {
+  .draft summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "for toggle" "title title"; }
+}
 .draft .for { font-weight: 800; }
 .draft-title { color: var(--muted); }
 .draft[open] summary { border-bottom: 1px solid var(--rule); }
@@ -339,4 +354,5 @@ p { margin: 0; }
   .site-header nav, .controls, .copy, .back, .skip, .jump { display: none; }
   body { background: #fff; color: #000; }
   .draft { break-inside: avoid; }
+  .draft-toggle { display: none; }
 }

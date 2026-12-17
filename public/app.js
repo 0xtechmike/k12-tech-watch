@@ -364,7 +364,9 @@ function renderDetail(main, id) {
     const btn = el("button", { type: "button", class: "copy" }, "Copy draft");
     btn.addEventListener("click", () => copyDraft(btn, pre));
     return el("details", { class: "draft", open: n === 0 },
-      el("summary", {}, el("span", { class: "for" }, d.audience), el("span", { class: "draft-title" }, d.title)),
+      el("summary", {}, el("span", { class: "for" }, d.audience), el("span", { class: "draft-title" }, d.title),
+        el("span", { class: "draft-toggle", "aria-hidden": "true" },
+          el("span", { class: "when-closed" }, "Show draft"), el("span", { class: "when-open" }, "Hide draft"))),
       el("div", { class: "draft-body" }, pre, btn));
   });
   const timeline = (i.updates || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
