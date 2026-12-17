@@ -376,6 +376,7 @@ function renderDetail(main, id) {
       : el("p", { class: "note" }, "Draft messages are added when an incident is likely to affect schools.")],
     ["reporting", "State or federal reporting",
       el("p", {}, rep.summary || "Not yet known."),
+      el("p", { class: "note" }, "General information, not legal advice. Requirements vary by state and contract; confirm yours with counsel."),
       rep.items && rep.items.length ? el("ul", { class: "reporting" }, rep.items.map((r) => el("li", {},
         el("span", { class: "jurisdiction" }, r.jurisdiction), el("span", {}, r.text,
         r.source ? [" (", sourceLink(r.source), ")"] : null)))) : null],

@@ -7,18 +7,18 @@ The site-wide information that makes EdTech Security Watcher trustworthy and reu
 ## ADDED Requirements
 
 ### Requirement: Disclaimer on every page
-Every page SHALL say the following in its footer:
-- content is compiled from public sources
-- entries are researched and written by AI and published without review beforehand
-- draft communications are starting points to review before sending
-- reporting notes are not legal advice
-- no personal information is recorded
-
-The footer SHALL link to the About page and credit the publisher, TechMinded Inc, with a link to its website.
+Every page SHALL say in its footer, in one short line, that entries are written by AI from public sources, are published before a person reviews them, and should be checked against their sources before acting. The footer SHALL link to the About page, which carries the full policies, and SHALL credit the publisher, TechMinded Inc, with a link to its website.
 
 #### Scenario: Any page
 - **WHEN** a visitor views the board or any detail page
 - **THEN** the disclaimer and a link to the About page appear in the footer
+
+### Requirement: Notes beside drafts and reporting
+Each incident page SHALL note beside its drafts that they are templates to review before sending, and beside its reporting notes that they are general information, not legal advice.
+
+#### Scenario: Reporting section
+- **WHEN** a visitor reads an incident's reporting notes
+- **THEN** a note beside them says they are not legal advice
 
 ### Requirement: About page with editorial policies
 An About page SHALL cover:
