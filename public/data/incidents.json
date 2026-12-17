@@ -1,6 +1,314 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "incidents": [
+    {
+      "id": "palo-alto-networks-2026-12-09",
+      "title": "Palo Alto Networks firewalls: exploited SAML sign-in flaw (CVE-2026-0342) can crash GlobalProtect VPN",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: an actively exploited flaw in Palo Alto Networks firewalls, which many districts use. On firewalls that use single sign-on (SAML) for GlobalProtect VPN or administrator sign-in, an attacker who has not signed in can crash the firewall, cutting off internet and VPN access. Palo Alto rates the urgency as its highest.",
+      "started": "2026-12-09",
+      "date_text": "Disclosed Dec. 9, 2026; added to CISA's catalog Dec. 10; ongoing",
+      "added": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "resolved_on": null,
+      "status_note": "Palo Alto says it has seen exploit attempts on unpatched firewalls. Hotfixes are listed for all supported versions, and its Dec. 14 advisory update removed the remaining release-date estimates (Palo Alto Networks). CISA gave federal agencies until Dec. 24 to fix it (Security Affairs, citing CISA).",
+      "briefing": "Palo Alto Networks has disclosed a flaw in how its PAN-OS firewall software checks single sign-on (SAML) responses. An attacker who has not signed in can send a crafted response that makes the firewall restart repeatedly and drop into maintenance mode, or make the firewall send requests to internal systems. Only firewalls with a SAML sign-in profile actively used for GlobalProtect VPN, the management interface, Captive Portal or authentication rules are exposed. Districts that use single sign-on, for example through Microsoft Entra ID or Google, for VPN or firewall sign-in should install the hotfix now.",
+      "facts": [
+        "CVE-2026-0342 is rated 8.3 (High) under CVSS 4.0. Palo Alto lists its exploit status as \"attacked\" and says it \"has become aware of exploit attempts on unpatched PAN-OS devices without mitigations applied\" (Palo Alto Networks).",
+        "Affected: PAN-OS 10.2, 11.1, 11.2, 12.1 and 12.2 before the listed hotfixes, and some Prisma Access versions. Cloud NGFW is not affected (Palo Alto Networks).",
+        "Prisma Access customers are protected by default threat signatures; those who still need an update can ask Palo Alto support to schedule one (Palo Alto Networks).",
+        "Workaround until patched: switch GlobalProtect, management, Captive Portal and authentication-rule sign-in from SAML to another sign-in profile, and limit management access to trusted internal addresses (Palo Alto Networks).",
+        "Threat Prevention signatures (Threat IDs 510056, 510059 and 510060) block some attack paths but not Captive Portal (Palo Alto Networks).",
+        "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 10 (CISA).",
+        "Palo Alto has not said who is behind the attempts or whether any were successful. No education-sector victims have been named."
+      ],
+      "stated_cause": "Palo Alto Networks: improper checking of cryptographic signatures in PAN-OS SAML sign-in. Attackers have not been identified.",
+      "affected": "PAN-OS firewalls and Panorama with a SAML sign-in profile assigned to GlobalProtect, the management interface, Captive Portal or authentication policy; some Prisma Access versions. Cloud NGFW is not affected.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a firewall was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's catalog deadlines bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts, and CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Check whether any Palo Alto firewall or Panorama, including ones run for you by a vendor or regional service agency, uses SAML single sign-on for GlobalProtect VPN, administrator sign-in, Captive Portal or authentication rules.",
+        "Install the fixed PAN-OS hotfix for your version from Palo Alto's advisory.",
+        "If you can't patch right away, move those services to a non-SAML sign-in profile and limit management access to trusted internal addresses.",
+        "Plan for a possible firewall restart during the update, and schedule it outside school hours if you can.",
+        "After patching, check firewall logs for unexpected restarts or maintenance-mode events since early December."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: possible VPN interruption for firewall security updates",
+          "body": "Subject: Remote access (VPN) security updates\n\nHello,\n\nWe are applying an urgent security update to district firewall equipment in response to a vulnerability that attackers are trying to use. Remote access through [VPN name] and internet access may be briefly unavailable on [date/time]. If you rely on remote access, please plan around this window.\n\nIf you have trouble connecting afterward, contact [help desk contact]. Never approve a sign-in request you did not start.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)",
+          "body": "Subject: Brief interruptions to [affected services] for security updates\n\nDear families and community members,\n\nWe are applying urgent security updates to district network equipment in response to a vulnerability affecting organizations worldwide. You may notice brief interruptions to [affected services] on [date/time]. [We have found no sign that district systems were affected. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-09",
+          "text": "Palo Alto Networks publishes its advisory and reports exploit attempts against unpatched firewalls."
+        },
+        {
+          "date": "2026-12-10",
+          "text": "CISA adds CVE-2026-0342 to its Known Exploited Vulnerabilities catalog."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "Palo Alto updates its advisory, removing the remaining hotfix release-date estimates."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "Added to this site."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Palo Alto Networks security advisory",
+          "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+        },
+        {
+          "title": "CISA alert (Dec. 10)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "SecurityWeek",
+          "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/"
+        },
+        {
+          "title": "Security Affairs",
+          "url": "https://securityaffairs.com/205223/hacking/u-s-cisa-adds-jetbrains-teamcity-fortinet-and-palo-alto-networks-pan-os-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-17"
+    },
+    {
+      "id": "fortinet-fortimanager-2026-12-09",
+      "title": "Fortinet FortiManager and FortiAnalyzer: critical sign-in bypass (CVE-2026-147577) under active attack",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: an actively exploited flaw in Fortinet's firewall management consoles, used by districts and regional networks that run Fortinet firewalls. An attacker who has not signed in can run commands, and CISA gave federal agencies three days to fix it.",
+      "started": "2026-12-09",
+      "date_text": "Disclosed Dec. 9, 2026; added to CISA's catalog Dec. 10; ongoing",
+      "added": "2026-12-17",
+      "last_updated": "2026-12-17",
+      "resolved_on": null,
+      "status_note": "Fixes are available. Fortinet says the flaw has been exploited against FortiManager, and CISA set a Dec. 13 deadline for federal agencies (Fortinet, Security Affairs citing CISA).",
+      "briefing": "Fortinet says attackers are exploiting a critical flaw in the web administration interface of FortiManager and FortiAnalyzer, the tools used to manage and log fleets of FortiGate firewalls. An attacker who has not signed in can send crafted web requests to run commands on the device. Because FortiManager holds settings and credentials for the firewalls it manages, Fortinet says a compromised unit should be treated as a possible data-theft risk. Districts and regional service agencies that run these products should update and check for signs of compromise.",
+      "facts": [
+        "CVE-2026-147577 is rated 9.6 (Critical). Fortinet says it was \"found being exploited in the wild\" on FortiManager (Fortinet).",
+        "Affected: FortiManager and FortiAnalyzer 8.0.1 through 8.0.2 and 7.6.8, including the cloud versions. Fixed: 8.0.3 and 7.6.9 or later. Versions 7.4 and 7.2 are not affected (Fortinet).",
+        "Workarounds: allow administrator access only from approved addresses, set trusted hosts for every administrator account, or turn off the HTTP/HTTPS admin interface (Fortinet).",
+        "Fortinet's signs of compromise include an unexpected file ending in \"_auth_keys.bak\" in the device's /tmp folder and an unexpected administrator account (Fortinet).",
+        "Fortinet recommends urgently changing credentials for managed devices if a FortiManager was compromised (Fortinet).",
+        "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 10 (CISA).",
+        "Fortinet has not said who is behind the attacks. No education-sector victims have been named."
+      ],
+      "stated_cause": "Fortinet: improper authentication in the FortiManager and FortiAnalyzer web administration interface. Attackers have not been identified.",
+      "affected": "FortiManager and FortiAnalyzer (including cloud versions) 8.0.1–8.0.2 and 7.6.8. FortiGate firewalls themselves are not listed as affected, but their settings and credentials may be at risk if a managing FortiManager is compromised.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a device was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's catalog deadlines bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts, and CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Find out whether you, a managed-service provider or your regional service agency runs FortiManager or FortiAnalyzer on version 8.0.1–8.0.2 or 7.6.8.",
+        "Update to 8.0.3 or 7.6.9 or later.",
+        "Make sure the admin interface can be reached only from approved internal addresses, and set trusted hosts for every administrator.",
+        "Check for the signs of compromise in Fortinet's advisory, including unexpected administrator accounts and unexpected files in /tmp.",
+        "If you find signs of compromise, change credentials for the firewalls the device manages and contact your cyber insurer."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: possible brief network interruptions for security updates",
+          "body": "Subject: Security updates to district network equipment\n\nHello,\n\nWe are applying urgent security updates to district network management systems in response to a vulnerability that attackers are actively using. You may notice brief interruptions to [affected services] on [date/time]. No action is needed from you. Please report anything unusual to [help desk contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)",
+          "body": "Subject: Brief interruptions to [affected services] for security updates\n\nDear families and community members,\n\nWe are applying urgent security updates to district network equipment in response to a vulnerability affecting organizations worldwide. You may notice brief interruptions to [affected services] on [date/time]. [We have found no sign that district systems were affected. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-09",
+          "text": "Fortinet publishes advisory FG-IR-26-290 and says the flaw has been exploited against FortiManager."
+        },
+        {
+          "date": "2026-12-10",
+          "text": "CISA adds CVE-2026-147577 to its Known Exploited Vulnerabilities catalog, with a Dec. 13 federal deadline."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "Added to this site."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Fortinet PSIRT advisory FG-IR-26-290",
+          "url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+        },
+        {
+          "title": "CISA alert (Dec. 10)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "SecurityWeek",
+          "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+        },
+        {
+          "title": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-17"
+    },
+    {
+      "id": "oxnard-union-high-school-district-2026-12-04",
+      "title": "Oxnard Union High School District (Calif.): cyber incident involving student information system",
+      "status": "ADDRESSING",
+      "sector": "K-12 district",
+      "region": "California",
+      "scope": "state",
+      "states": [
+        "CA"
+      ],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: one district's systems disrupted and possible student data exposure under investigation; other districts are not directly affected.",
+      "started": "2026-12-04",
+      "date_text": "From about Dec. 4, 2026; systems restored by mid-December; investigation ongoing",
+      "added": "2026-12-17",
+      "last_updated": "2026-12-14",
+      "resolved_on": null,
+      "status_note": "The district says all platforms are restored but it has not yet determined whether personal data was compromised. It is working with local and federal law enforcement and a forensic team (district update).",
+      "briefing": "Oxnard Union High School District, which serves about 16,600 students in Oxnard and Camarillo, Calif., took parts of its network offline after a cybersecurity incident that the superintendent said appears to involve its student information system. Teachers lost email and classroom tools for several days, but schools stayed open. The superintendent said the district was verifying reports that personal data was downloaded, and that the party claiming responsibility had contacted some students and staff. The district says all platforms are now restored and it will offer credit monitoring if it becomes necessary.",
+      "facts": [
+        "Teachers lost access to email, internal systems and Google tools, and some took attendance on paper; classes continued (Ventura County Star).",
+        "The superintendent said on Dec. 8 that the district hired a third-party forensic team and is \"currently verifying the legitimacy\" of reports that personal data was accessed and downloaded from the student information system (Ventura County Star).",
+        "Students received messages with links that appeared to threaten the release of data (Ventura County Star). These are claims by the attackers; the district has not confirmed that data was taken.",
+        "The district says all platforms are restored and it has not determined whether any personal data was compromised (district update).",
+        "The district says it will offer one year of free credit monitoring if it becomes necessary, and advised families to consider a fraud alert or credit freeze (district update).",
+        "No ransomware group has been publicly confirmed as responsible."
+      ],
+      "stated_cause": "Superintendent: activity that appears to involve the district's student information system. How the attackers got in has not been stated.",
+      "affected": "District network, staff email and classroom tools (now restored). Whether student or staff data was taken is not yet known.",
+      "reporting": {
+        "summary": "This incident is at another district. Districts that suffer a similar attack may have state reporting and notification duties, which vary by state; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Ransomware, extortion and threat emails can be reported to the FBI's Internet Crime Complaint Center or local field office.",
+            "source": {
+              "title": "FBI IC3",
+              "url": "https://www.ic3.gov/"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Review who can sign in to your student information system as an administrator, and require multi-factor sign-in for every such account.",
+        "Plan how you would respond if attackers contacted students or staff directly, including a message telling them not to reply or click links.",
+        "Confirm you have offline copies of emergency contacts and attendance rosters.",
+        "Review your incident-response plan, including who contacts your cyber insurer and law enforcement."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder: messages from people claiming to have school data",
+          "body": "Subject: What to do if you receive a suspicious message about district data\n\nHello,\n\nIn recent school cyberattacks, attackers have contacted students and staff directly, claiming to hold stolen data. If you or a student receives a message like this:\n- Do not reply, click links or open attachments.\n- Take a screenshot and report it to [help desk contact] right away.\n- Do not share it on social media.\n\nPlease also never approve a sign-in request you did not start, and report anything suspicious quickly.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect student information (after recent school cyberattacks)",
+          "body": "Subject: How we protect student and family information\n\nDear families and community members,\n\nYou may have seen news about cyberattacks on school districts, including some where attackers contacted students directly. [District name] has not been affected. We want to share what we do to protect student information:\n- [Summary of protections, for example: multi-factor sign-in for staff, regular backups kept offline, ongoing staff training.]\n\nHow you can help:\n- If you or your child receives a message from someone claiming to have school data, do not reply or click any links. Contact [school office contact].\n- Be cautious of unexpected messages asking for passwords, payments or personal information.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-04",
+          "text": "Staff lose access to district systems; the district sends a first notice to families (Ventura County Star)."
+        },
+        {
+          "date": "2026-12-08",
+          "text": "Superintendent says systems were taken offline as a precaution, a forensic team is working, and reports of data being downloaded are being verified (Ventura County Star)."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "District says all platforms are restored, it has not determined whether personal data was compromised, and it will offer credit monitoring if needed (district update)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ventura County Star via Yahoo News",
+          "url": "https://www.yahoo.com/news/us/articles/oxnard-union-cyber-attack-takes-192310132.html"
+        },
+        {
+          "title": "Oxnard Union HSD: security incident update",
+          "url": "https://www.oxnardunion.org/communications/news/news-details/~board/district-news/post/security-incident-update-credit-monitoring-services"
+        },
+        {
+          "title": "Oxnard Union HSD: cybersecurity update",
+          "url": "https://www.oxnardunion.org/important-cybersecurity-update"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-17"
+    },
     {
       "id": "cisco-2026-12-16",
       "title": "Cisco ASA and FTD firewalls: critical VPN flaw (CVE-2026-131524) under active attack",
@@ -777,11 +1085,11 @@
       "severity": 3,
       "severity_why": "3 Moderate: an ongoing campaign aimed at schools in several states. Every threat so far has been a hoax, but each forced evacuations or closures.",
       "started": "2026-12-02",
-      "date_text": "Dec. 2 to Dec. 15, 2026; ongoing",
+      "date_text": "Dec. 2 to Dec. 16, 2026; ongoing",
       "added": "2026-12-02",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-16",
       "resolved_on": null,
-      "status_note": "Continuing. On Dec. 15, several western Oklahoma districts locked down or evacuated after phoned bomb threats; all were cleared, and the FBI and Oklahoma State Bureau of Investigation were briefed (News 9).",
+      "status_note": "Continuing. On Dec. 16, Del City High School in Oklahoma canceled classes after a threat came in through the 911 system. Police found no devices and said the call matched a wave of hoax threats against Oklahoma schools (News 9).",
       "briefing": "Since early December, schools in several states have received emailed or phoned bomb threats and \"swatting\" calls. Police have found no explosives in any case, but schools have evacuated or closed. Threats have included emailed messages to Islamic schools and mosques and phoned threats to public schools. Districts should be ready to assess and respond to a threat with law enforcement.",
       "facts": [
         "Dec. 2–3: emailed threats against North Carolina mosques closed two Islamic schools. Police called them not credible. FBI Charlotte reported an increase in swatting.",
@@ -789,6 +1097,7 @@
         "Dec. 9–10: emailed bomb threats reached 54 mosques and Islamic schools in several states. Philadelphia police found no credible threat.",
         "Dec. 14: phoned threats evacuated schools in Dixon, Ill. (police called it swatting) and Cameron Parish, La. The Louisiana sheriff's office said numerous school systems statewide received the same or similar call.",
         "Dec. 15: Hollis, Cheyenne, Shattuck, Erick and Laverne public schools in western Oklahoma evacuated or locked down after bomb threats and threatening calls. All sites were cleared. Officials said other Oklahoma schools received similar calls and have not said whether the threats are connected (News 9).",
+        "Dec. 16: Del City High School (Mid-Del Public Schools, Okla.) canceled classes after a 911 threat claiming explosives were on campus. Police said the call came from an out-of-state area code, found no devices, and said there was \"no credible threat.\" The superintendent said the district believed the threat was part of a swatting trend across Oklahoma schools (News 9).",
         "Senders have claimed affiliation with groups. These claims are unverified."
       ],
       "stated_cause": "Police in each case: hoax threats. Senders and callers have not been identified.",
@@ -848,9 +1157,17 @@
         {
           "date": "2026-12-15",
           "text": "Phoned bomb threats prompt lockdowns and evacuations at several western Oklahoma districts; all cleared (News 9)."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Del City High School in Oklahoma cancels classes after a 911 bomb threat; police find nothing and link the call to a wave of hoax threats against Oklahoma schools (News 9)."
         }
       ],
       "sources": [
+        {
+          "title": "News 9 (Del City, Dec. 16)",
+          "url": "https://www.news9.com/oklahoma-city-news/del-city-high-school-cancels-classes-school-threat"
+        },
         {
           "title": "News 9 (western Oklahoma)",
           "url": "https://www.news9.com/oklahoma-city-news/western-oklahoma-schools-bomb-threats-lockdowns"
@@ -873,7 +1190,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-17"
     },
     {
       "id": "silver-creek-school-corporation-2026-12-14",
