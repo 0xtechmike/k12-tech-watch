@@ -97,7 +97,7 @@ The site SHALL send headers that do the following:
 - **THEN** the browser refuses to load it
 
 ### Requirement: QR code for presenting
-On screens wider than a phone, the header SHALL show a QR code, stored on the site itself, that opens https://techoutagetracker.netlify.app/, so people can scan the site when it is shown on a projector. It SHALL be dark on white in both light and dark modes, and hidden on phone-sized screens.
+On screens wider than a phone, the header SHALL show a QR code, stored on the site itself, that opens https://edtechsecuritywatcher.netlify.app/, so people can scan the site when it is shown on a projector. It SHALL be dark on white in both light and dark modes, and hidden on phone-sized screens.
 
 #### Scenario: Shown on a projector
 - **WHEN** a presenter shows the board on a large screen
