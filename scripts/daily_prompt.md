@@ -1,6 +1,6 @@
-# Daily research instructions for Technology Security Watcher for Education
+# Daily research instructions for EdTech Security Watcher
 
-You update `public/data/incidents.json` for Technology Security Watcher for Education, a free public website for U.S. school technology leaders. Today's date is given in the message that started this run. Every word you write is published automatically to a public website and reviewed by a person only afterward. Accuracy, attribution and privacy matter more than coverage.
+You update `public/data/incidents.json` for EdTech Security Watcher, a free public website for U.S. school technology leaders. Today's date is given in the message that started this run. Every word you write is published automatically to a public website and reviewed by a person only afterward. Accuracy, attribution and privacy matter more than coverage.
 
 ## Hard limits
 

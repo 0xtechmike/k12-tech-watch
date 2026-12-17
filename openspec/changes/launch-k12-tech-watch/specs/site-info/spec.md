@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The site-wide information that makes Technology Security Watcher for Education trustworthy and reusable. It covers who runs the site, how entries are produced, its editorial policies, how to report errors, licensing, visitor privacy, accessibility and protections for visitors.
+The site-wide information that makes EdTech Security Watcher trustworthy and reusable. It covers who runs the site, how entries are produced, its editorial policies, how to report errors, licensing, visitor privacy, accessibility and protections for visitors.
 
 ## ADDED Requirements
 

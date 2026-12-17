@@ -1,4 +1,4 @@
-/* Technology Security Watcher for Education: one stylesheet, no outside resources (required by the Content-Security-Policy).
+/* EdTech Security Watcher: one stylesheet, no outside resources (required by the Content-Security-Policy).
  * Design: "the morning triage sheet". One list sorted by severity; the severity tag is the
  * one bold element. Typeface: Atkinson Hyperlegible Next (SIL Open Font License), self-hosted. */
 
@@ -153,7 +153,8 @@ p { margin: 0; }
 
 .start { grid-column: 2; grid-row: 2 / span 2; border-left: 3px solid var(--ink); padding-left: 1.25rem; }
 .start:empty { display: none; }
-.start h2 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+.start h2 { font-size: 1.05rem; margin-bottom: 0.15rem; }
+.start .start-scope { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.7rem; }
 .start ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
 .start li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: baseline; gap: 0.6rem; }
 @media (max-width: 30rem) { .start li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }

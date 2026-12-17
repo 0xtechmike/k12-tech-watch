@@ -43,7 +43,7 @@ Each incident SHALL have its own link that opens straight to its detail page. Th
 
 #### Scenario: Back to the board
 - **WHEN** the visitor returns to the board
-- **THEN** the tab title returns to "Technology Security Watcher for Education"
+- **THEN** the tab title returns to "EdTech Security Watcher"
 
 #### Scenario: Unknown link
 - **WHEN** a link names an incident that does not exist

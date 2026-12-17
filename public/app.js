@@ -1,4 +1,4 @@
-/* Technology Security Watcher for Education: board, incident pages and About-page definitions.
+/* EdTech Security Watcher: board, incident pages and About-page definitions.
  *
  * Safety: every piece of incident text is placed with textContent, never as HTML,
  * and only http(s) links become clickable. The Content-Security-Policy blocks
@@ -23,7 +23,7 @@ const SEVERITY = {
   1: { label: "FYI", crit: "No expected school impact; tracked for context." },
 };
 const STALE_AFTER_DAYS = 2;
-const SITE_TITLE = "Technology Security Watcher for Education";
+const SITE_TITLE = "EdTech Security Watcher";
 
 // ---------------------------------------------------------------- small helpers
 
@@ -123,6 +123,13 @@ function whereText(i) {
 const filters = { q: "", state: initialState(), k12: false, sev3: false, changed: false };
 
 function visible(list) { return list.filter((i) => !i.withdrawn); }
+/** "Read these first" lists only incidents added to the tracker in the last week, counted from the briefing date. */
+const RECENT_DAYS = 7;
+function addedRecently(i) {
+  const days = (Date.parse(DATA.generated) - Date.parse(i.added)) / 86400000;
+  return days >= 0 && days < RECENT_DAYS;
+}
+
 function changedInLastUpdate(i) { return Boolean(i.changed_on) && i.changed_on === DATA.generated; }
 
 function matches(i) {
@@ -250,12 +257,15 @@ function paintBriefing(all) {
     ? `Includes national and worldwide incidents that can affect any district.`
     : "Choose your state to hide other states' local incidents.";
 
-  const urgent = active.filter((i) => i.severity >= 4).sort(bySeverityThenNewest);
+  const urgent = active.filter((i) => i.severity >= 4 && addedRecently(i)).sort(bySeverityThenNewest);
   const changed = inState.filter(changedInLastUpdate).length;
   document.getElementById("start").replaceChildren(...[
-    urgent.length ? el("h2", {}, urgent.length === 1 ? "Read this one first" : "Read these first") : null,
-    urgent.length ? el("ul", {}, urgent.map((i) => el("li", {},
-      sevTag(i.severity, "mini"), el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title)))) : null,
+    el("h2", {}, urgent.length === 1 ? "Read this one first" : "Read these first"),
+    el("p", { class: "start-scope" }, `Severity 4 and 5, added in the past ${RECENT_DAYS} days.`),
+    urgent.length
+      ? el("ul", {}, urgent.map((i) => el("li", {},
+        sevTag(i.severity, "mini"), el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title))))
+      : el("p", {}, `Nothing rated severity 4 or 5 was added in the past ${RECENT_DAYS} days.`),
     changed ? el("p", { class: "note" }, `${plural(changed, "incident was", "incidents were")} added or changed in today's update.`) : null,
   ].filter(Boolean));
 }

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The home page of Technology Security Watcher for Education. It shows every active incident under its status, so a school technology leader can see at a glance what is happening, what changed since yesterday, and what to read first.
+The home page of EdTech Security Watcher. It shows every active incident under its status, so a school technology leader can see at a glance what is happening, what changed since yesterday, and what to read first.
 
 ## ADDED Requirements
 
@@ -92,8 +92,16 @@ All incident text on the board SHALL be shown as plain text, never as markup or 
 - **THEN** the card shows those characters literally, and no script runs
 
 ### Requirement: Morning briefing
-The top of the home page SHALL give a one-line headline of how many incidents are live and being addressed, worded for the chosen state when one is set (for example, "For New York schools: 3 live incidents and 3 being addressed."). Beside it, a "Read these first" list SHALL link every active incident rated severity 4 or 5.
+The top of the home page SHALL give a one-line headline of how many incidents are live and being addressed, worded for the chosen state when one is set (for example, "For New York schools: 3 live incidents and 3 being addressed."). Beside it, a "Read these first" list SHALL link every active incident rated severity 4 or 5 that was added to the tracker in the past 7 days, counted from the briefing date. Older urgent incidents stay in their status group.
 
 #### Scenario: Urgent incident
-- **WHEN** a severity-5 incident is live
+- **WHEN** a severity-5 incident was added two days ago and is live
 - **THEN** it is listed under "Read these first" with its severity tag
+
+#### Scenario: Older urgent incident
+- **WHEN** a severity-5 incident was added three weeks ago and is still live
+- **THEN** it is not under "Read these first", and it still appears in Live now
+
+#### Scenario: Quiet week
+- **WHEN** nothing rated 4 or 5 was added in the past 7 days
+- **THEN** the list says so instead of disappearing
