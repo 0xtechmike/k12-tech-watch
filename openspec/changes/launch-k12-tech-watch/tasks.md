@@ -35,7 +35,7 @@
 
 - [x] 4.1 Initialize git locally, with no remote yet, and confirm the private tracker file is ignored. Verify that `git status` doesn't list it.
 - [x] 4.2 Scan every file to be committed, including `openspec/`, `.agents/` and `.claude/`, for personal information, district names and credential patterns. Verify that the scan finds nothing, and record the terms searched.
-- [ ] 4.3 Add `README.md` (with the removal runbook), `LICENSE` (MIT for code, with a CC BY 4.0 notice for content), and GitHub issue forms for corrections and suggestions that carry the personal-information warning. Remove `SPEC.md`. Verify that the files render correctly on GitHub after task 5.2.
+- [x] 4.3 Add `README.md` (with the removal runbook), `LICENSE` (MIT for code, with a CC BY 4.0 notice for content), and GitHub issue forms for corrections and suggestions that carry the personal-information warning. Remove `SPEC.md`. Verify that the files render correctly on GitHub after task 5.2.
 - [x] 4.4 The maintainer reviews the launch data and the About page. Verify with the maintainer's sign-off.
 
 ## 5. Repository and hosting
