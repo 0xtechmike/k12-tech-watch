@@ -6,43 +6,43 @@ The home page of K-12 Tech Watch. It shows every active incident under its statu
 
 ## ADDED Requirements
 
-### Requirement: Status columns
-The home page SHALL show columns for Live, Researching and Addressing, in that order. Each column SHALL show its count and a one-line definition of the status. Status SHALL be shown by text as well as color.
+### Requirement: Status groups
+The home page SHALL show one full-width list of active incidents, grouped as Live now, Being researched and Being addressed, in that order. Each group SHALL show its count and a one-line definition of the status, and its rows SHALL each begin with a severity tag showing the level number and label. Status and severity SHALL be shown by text as well as color.
 
 #### Scenario: Board loads
 - **WHEN** a visitor opens the home page
-- **THEN** they see three labeled columns with counts, each holding a card for every incident in that status
+- **THEN** they see three labeled groups with counts, each holding a row for every incident in that status
 
-#### Scenario: Empty column
+#### Scenario: Empty group
 - **WHEN** no incident is in Researching
-- **THEN** that column says "Nothing here right now"
+- **THEN** that group says "Nothing is being researched right now."
 
-### Requirement: Incident cards
-Each card SHALL show:
+### Requirement: Incident rows
+Each row SHALL show:
+- the severity tag, with the level number and label
 - the title and the first lines of the briefing
-- the severity as "[number] · [label]"
-- the sector
+- where the incident applies (a state, national or worldwide) and the sector
 - a "K-12 relevant" tag when it applies
 - the start date and the last-updated date
 
-Selecting a card SHALL open that incident's detail page.
+Selecting anywhere on a row SHALL open that incident's detail page.
 
-#### Scenario: Open a card
-- **WHEN** a visitor selects a card by mouse, touch or keyboard
+#### Scenario: Open a row
+- **WHEN** a visitor selects a row by mouse, touch or keyboard
 - **THEN** the incident's detail page opens
 
-### Requirement: Card order
-Cards in each column SHALL be sorted by severity, highest first, then by start date, newest first.
+### Requirement: Row order
+Rows in each group SHALL be sorted by severity, highest first, then by start date, newest first.
 
 #### Scenario: Two live incidents
 - **WHEN** Live holds a severity-4 incident from last week and a severity-3 incident from today
 - **THEN** the severity-4 incident appears first
 
 ### Requirement: New and updated markers
-Cards for incidents added in the latest update SHALL show a "New" tag. Cards for incidents changed in the latest update SHALL show an "Updated" tag. The board SHALL offer a "Changed in last update" filter.
+Rows for incidents added in the latest update SHALL show a "New today" tag. Rows for incidents changed in the latest update SHALL show an "Updated today" tag. The board SHALL offer a "Changed today" filter.
 
 #### Scenario: Morning check
-- **WHEN** a visitor applies "Changed in last update"
+- **WHEN** a visitor applies "Changed today"
 - **THEN** only incidents added or changed in the latest update remain
 
 ### Requirement: Search and filters
@@ -60,18 +60,18 @@ Filters SHALL combine, and SHALL update the board and archive without reloading 
 
 #### Scenario: Search a vendor
 - **WHEN** a visitor types "Turnitin"
-- **THEN** only incidents that mention Turnitin remain in the columns and the archive
+- **THEN** only incidents that mention Turnitin remain in the groups and the archive
 
 #### Scenario: Nothing matches
 - **WHEN** a search matches no incidents
-- **THEN** each column says "Nothing here right now"
+- **THEN** each group says that nothing is there right now
 
 ### Requirement: Resolved archive
-Resolved incidents SHALL NOT appear in the columns. They SHALL be listed in a collapsed "Resolved / archive" section, sorted by the date they were resolved, newest first, and each SHALL link to its detail page.
+Resolved incidents SHALL NOT appear in the status groups. They SHALL be listed in a collapsed "Resolved" section, sorted by the date they were resolved, newest first, and each SHALL link to its detail page.
 
 #### Scenario: Incident resolves
 - **WHEN** an incident becomes Resolved in the daily update
-- **THEN** once the site refreshes, it is gone from its column and at the top of the archive
+- **THEN** once the site refreshes, it is gone from its group and at the top of the archive
 
 ### Requirement: Last-updated notice and stale-data warning
 The page SHALL show the date of the latest update. If that update is more than 2 days old, a banner SHALL warn that the information may be out of date.
@@ -86,3 +86,10 @@ All incident text on the board SHALL be shown as plain text, never as markup or 
 #### Scenario: Data contains markup
 - **WHEN** an incident title contains `<script>alert(1)</script>`
 - **THEN** the card shows those characters literally, and no script runs
+
+### Requirement: Morning briefing
+The top of the home page SHALL give a one-line headline of how many incidents are live and being addressed, worded for the chosen state when one is set (for example, "For New York schools: 3 live incidents and 3 being addressed."). Beside it, a "Read these first" list SHALL link every active incident rated severity 4 or 5.
+
+#### Scenario: Urgent incident
+- **WHEN** a severity-5 incident is live
+- **THEN** it is listed under "Read these first" with its severity tag

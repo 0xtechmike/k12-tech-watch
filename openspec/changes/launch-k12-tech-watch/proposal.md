@@ -90,7 +90,7 @@ It grew out of a private tracker that one district technology director has kept 
 
 ### New capabilities
 - `incident-records`: what an incident contains, statuses, the severity rubric, inclusion criteria, sourcing, privacy, corrections, and rules for draft messages and reporting notes
-- `status-board`: the home page, with status columns, sorting, search, filters, "new and updated" markers, a stale-data warning and the archive
+- `status-board`: the home page, with a morning briefing, incidents grouped by status, sorting, search, filters, "new and updated" markers, a stale-data warning and the archive
 - `incident-detail`: the page for one incident
 - `daily-update`: the automated morning research, check and publish cycle
 - `site-info`: the About page, editorial policies, disclaimer, contact and corrections channel, licensing, visitor privacy and accessibility

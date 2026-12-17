@@ -6,22 +6,23 @@ The page for a single incident. It gives a school technology leader everything n
 
 ## ADDED Requirements
 
-### Requirement: Sections in a fixed order
-The detail page SHALL show the status and title first. Next comes a summary block:
-- severity, shown as "[n] of 5 ([label])", with its reason
-- sector and region
-- when it happened
-- status note
-- last-updated date
+### Requirement: Page header and summary
+The detail page SHALL open with a large severity tag, the status, where the incident applies, the sector, the title and the status note. Beside it, an "At a glance" block SHALL show the severity as "[n] of 5 ([label])" with its reason, when it happened, the region, the last-updated date, and "On this page" links to Next steps, Draft communications, reporting, Timeline and Sources.
 
-Then these sections, in order:
+#### Scenario: Jump to drafts
+- **WHEN** a visitor selects "Draft communications" under "On this page"
+- **THEN** the page scrolls to the drafts and moves keyboard focus to that heading
+
+### Requirement: Sections in a fixed order
+Actions come before background. The detail page SHALL show these sections in this order:
+
 1. Briefing
-2. Facts
-3. Stated cause
-4. Systems or data affected
-5. State or federal reporting
-6. Next steps
-7. Draft communications
+2. Next steps
+3. Draft communications
+4. State or federal reporting
+5. Facts
+6. Stated cause
+7. Systems or data affected
 8. Timeline
 9. Sources
 

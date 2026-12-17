@@ -74,15 +74,13 @@ function safeHref(url) {
 function sentence(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
 
-function meter(level, large) {
-  const lvl = SEVERITY[level] ? level : 0;
-  const m = el("span", { class: `meter s${lvl}${large ? " large" : ""}`, "aria-hidden": "true" });
-  for (let i = 0; i < 5; i++) m.append(el("i"));
-  return m;
-}
-function sevText(level) {
+/** The severity tag: a colored block with the level number and its label. */
+function sevTag(level, size) {
   const s = SEVERITY[level];
-  return s ? `Severity ${level} · ${s.label}` : "Severity not yet rated";
+  return el("span", { class: `sev sev-${s ? level : 0}${size ? ` sev-${size}` : ""}` },
+    el("span", { class: "vh" }, "Severity "),
+    el("b", {}, s ? String(level) : "?"),
+    el("span", { class: "sev-label" }, s ? s.label : "Not rated"));
 }
 
 // ---------------------------------------------------------------- data
@@ -142,47 +140,29 @@ const bySeverityThenNewest = (a, b) => (b.severity || 0) - (a.severity || 0) || 
 
 // ---------------------------------------------------------------- board
 
+function changeFlag(i) {
+  return changedInLastUpdate(i) ? el("span", { class: "flag flag-change" }, i.change === "new" ? "New today" : "Updated today") : null;
+}
+
 function entryItem(i) {
   const st = STATUS[i.status];
-  const meta = el("p", { class: "entry-meta" },
-    el("span", { class: "sev-text" }, meter(i.severity), " ", sevText(i.severity)),
-    el("span", {}, i.sector),
-    el("span", {}, whereText(i)),
-    i.k12_relevant ? el("span", { class: "tag" }, "K-12 relevant") : null,
-    i.started ? el("span", {}, `Started ${fmtDate(i.started)}`) : null,
-    el("span", {}, `Updated ${fmtDate(i.last_updated)}`),
-    changedInLastUpdate(i) ? el("span", { class: "tag tag-change" }, i.change === "new" ? "New" : "Updated") : null,
-  );
-  return el("li", {}, el("article", { class: `entry ${st ? st.css : ""}` },
-    el("h3", {}, el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title)),
-    el("p", { class: "entry-brief" }, i.briefing),
-    meta,
+  return el("li", {}, el("article", { class: `row ${st ? st.css : ""}` },
+    sevTag(i.severity),
+    el("div", { class: "row-body" },
+      el("h3", {}, el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title), changeFlag(i)),
+      el("p", { class: "row-brief" }, i.briefing),
+      el("p", { class: "row-meta" },
+        el("span", { class: "where" }, whereText(i)),
+        el("span", {}, i.sector),
+        i.k12_relevant ? el("span", { class: "flag" }, "K-12 relevant") : null)),
+    el("p", { class: "row-dates" },
+      i.started ? el("span", {}, `Started ${fmtDate(i.started)}`) : null,
+      el("span", {}, `Updated ${fmtDate(i.last_updated)}`)),
   ));
 }
 
 function renderBoardSkeleton(main) {
-  const active = visible(DATA.incidents).filter((i) => ACTIVE.includes(i.status));
-  const counts = Object.fromEntries(ACTIVE.map((s) => [s, active.filter((i) => i.status === s).length]));
-  const urgent = active.filter((i) => i.severity >= 4).sort(bySeverityThenNewest);
-  const changed = visible(DATA.incidents).filter(changedInLastUpdate).length;
-
-  const parts = [`${plural(counts.LIVE, "live incident", "live incidents")}`];
-  if (counts.RESEARCHING) parts.push(`${counts.RESEARCHING} being researched`);
-  parts.push(`${counts.ADDRESSING} being addressed`);
-  const line = `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}.`;
-
-  const briefing = el("section", { class: "briefing", "aria-labelledby": "briefing-line" },
-    el("p", { class: "briefing-date" }, `Briefing for ${fmtDate(DATA.generated, true)}`),
-    el("h1", { class: "briefing-line", id: "briefing-line" }, sentence(line)),
-    urgent.length ? el("div", { class: "attention" },
-      el("h2", {}, urgent.length === 1 ? "Read this one first:" : "Read these first:"),
-      el("ul", {}, urgent.map((i) => el("li", {},
-        el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title), ` (${SEVERITY[i.severity].label})`))),
-    ) : null,
-    changed ? el("p", { class: "note attention" }, `${plural(changed, "incident was", "incidents were")} added or changed in the latest update.`) : null,
-  );
-
-  const search = el("input", { type: "search", id: "q", autocomplete: "off", value: filters.q });
+  const search = el("input", { type: "search", id: "q", autocomplete: "off", value: filters.q, placeholder: "Vendor, product or district" });
   const toggle = (id, label, key) => {
     const box = el("input", { type: "checkbox", id, checked: filters[key] });
     box.addEventListener("change", () => { filters[key] = box.checked; paintBoard(); });
@@ -194,79 +174,106 @@ function renderBoardSkeleton(main) {
     el("option", { value: "" }, "All states"),
     STATES.map(([code, name]) => el("option", { value: code }, name)));
   stateSelect.value = filters.state;
-  const stateHelp = el("p", { class: "help", id: "f-state-help" });
-  const paintStateHelp = () => {
-    quickNY.hidden = filters.state === "NY";
-    stateHelp.textContent = filters.state
-      ? `Showing ${STATE_NAME[filters.state]} incidents plus national and worldwide ones that can affect any district.`
-      : "Choose your state to hide other states' local incidents.";
-  };
-  stateSelect.addEventListener("change", () => {
-    filters.state = stateSelect.value; rememberState(filters.state); paintStateHelp(); paintBoard();
-  });
   const quickNY = el("button", { type: "button", class: "quick" }, "Show New York");
+  stateSelect.addEventListener("change", () => {
+    filters.state = stateSelect.value; rememberState(filters.state); paintBoard();
+  });
   quickNY.addEventListener("click", () => { stateSelect.value = "NY"; stateSelect.dispatchEvent(new Event("change")); stateSelect.focus(); });
-  paintStateHelp();
 
-  const controls = el("div", { class: "controls" },
+  const briefing = el("section", { class: "briefing", "aria-labelledby": "briefing-line" },
+    el("p", { class: "briefing-date" }, `Briefing for ${fmtDate(DATA.generated, true)}`),
+    el("h1", { class: "briefing-line", id: "briefing-line" }),
     el("div", { class: "state" },
       el("label", { for: "f-state" }, "Your state"),
-      el("div", { class: "state-row" }, stateSelect, quickNY),
-      stateHelp),
-    el("div", { class: "search" }, el("label", { for: "q" }, "Search incidents, vendors and sectors"), search),
-    el("fieldset", { class: "toggles" }, el("legend", {}, "Filters"),
-      toggle("f-k12", "K-12 relevant only", "k12"),
+      stateSelect, quickNY,
+      el("p", { class: "help", id: "f-state-help" })),
+    el("div", { class: "start", id: "start" }),
+  );
+
+  const controls = el("div", { class: "controls" },
+    el("div", { class: "search" }, el("label", { for: "q" }, "Search"), search),
+    el("fieldset", { class: "toggles" }, el("legend", {}, "Show only"),
+      toggle("f-k12", "K-12 relevant", "k12"),
       toggle("f-sev", "Severity 3 and above", "sev3"),
-      toggle("f-changed", "Changed in last update", "changed")),
+      toggle("f-changed", "Changed today", "changed")),
+    el("p", { class: "result-count", id: "result-count", role: "status", "aria-live": "polite" }),
   );
 
   main.replaceChildren(
     briefing,
     controls,
-    el("p", { class: "result-count", id: "result-count", role: "status", "aria-live": "polite" }),
     el("div", { class: "board", id: "board" }),
     el("details", { class: "archive", id: "archive" }, el("summary", { id: "archive-summary" }), el("ol", { id: "archive-list" })),
   );
   paintBoard();
 }
 
+/** Headline, state note and "start with these" follow the state choice only, not the other filters. */
+function paintBriefing(all) {
+  const inState = all.filter((i) => !filters.state || i.scope !== "state" || (i.states || []).includes(filters.state));
+  const active = inState.filter((i) => ACTIVE.includes(i.status));
+  const counts = Object.fromEntries(ACTIVE.map((s) => [s, active.filter((i) => i.status === s).length]));
+  const parts = [plural(counts.LIVE, "live incident", "live incidents")];
+  if (counts.RESEARCHING) parts.push(`${counts.RESEARCHING} being researched`);
+  parts.push(`${counts.ADDRESSING} being addressed`);
+  const line = `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+  document.getElementById("briefing-line").textContent = filters.state
+    ? `For ${STATE_NAME[filters.state]} schools: ${line}.`
+    : `${sentence(line)}.`;
+
+  document.querySelector(".quick").hidden = filters.state === "NY";
+  document.getElementById("f-state-help").textContent = filters.state
+    ? `Includes national and worldwide incidents that can affect any district.`
+    : "Choose your state to hide other states' local incidents.";
+
+  const urgent = active.filter((i) => i.severity >= 4).sort(bySeverityThenNewest);
+  const changed = inState.filter(changedInLastUpdate).length;
+  document.getElementById("start").replaceChildren(...[
+    urgent.length ? el("h2", {}, urgent.length === 1 ? "Read this one first" : "Read these first") : null,
+    urgent.length ? el("ul", {}, urgent.map((i) => el("li", {},
+      sevTag(i.severity, "mini"), el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title)))) : null,
+    changed ? el("p", { class: "note" }, `${plural(changed, "incident was", "incidents were")} added or changed in today's update.`) : null,
+  ].filter(Boolean));
+}
+
+const SECTION_TITLE = { LIVE: "Live now", RESEARCHING: "Being researched", ADDRESSING: "Being addressed" };
+const EMPTY_TEXT = { LIVE: "No live incidents right now.", RESEARCHING: "Nothing is being researched right now.", ADDRESSING: "Nothing is being addressed right now." };
+
 function paintBoard() {
   const all = visible(DATA.incidents);
   const shown = all.filter(matches);
+  paintBriefing(all);
 
   document.getElementById("board").replaceChildren(...ACTIVE.map((s) => {
     const st = STATUS[s];
     const list = shown.filter((i) => i.status === s).sort(bySeverityThenNewest);
-    return el("section", { class: `column ${st.css}`, "aria-labelledby": `col-${s}` },
-      el("div", { class: "column-head" },
-        el("h2", { id: `col-${s}` }, st.label, el("span", { class: "count" }, `(${list.length})`)),
+    return el("section", { class: `group ${st.css}`, "aria-labelledby": `col-${s}` },
+      el("div", { class: "group-head" },
+        el("h2", { id: `col-${s}` }, SECTION_TITLE[s], el("span", { class: "count" }, String(list.length))),
         el("p", {}, st.def)),
-      list.length ? el("ol", { class: "entries" }, list.map(entryItem)) : el("p", { class: "empty" }, "Nothing here right now."),
+      list.length ? el("ol", { class: "rows" }, list.map(entryItem)) : el("p", { class: "empty" }, EMPTY_TEXT[s]),
     );
   }));
 
   const resolved = shown.filter((i) => i.status === "RESOLVED")
     .sort((a, b) => String(b.resolved_on || b.last_updated).localeCompare(String(a.resolved_on || a.last_updated)));
-  document.getElementById("archive-summary").textContent = `Resolved / archive (${resolved.length})`;
+  document.getElementById("archive-summary").textContent = `Resolved (${resolved.length})`;
   document.getElementById("archive-list").replaceChildren(...(resolved.length ? resolved.map((i) => el("li", {},
-    el("span", { class: "when" }, fmtDate(i.resolved_on || i.last_updated)),
+    sevTag(i.severity, "mini"),
     el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title),
-    el("span", { class: "sector" }, i.sector),
-  )) : [el("li", {}, el("span", { class: "note" }, "Nothing here right now."))]));
+    el("span", { class: "when" }, `Resolved ${fmtDate(i.resolved_on || i.last_updated)}`),
+  )) : [el("li", { class: "empty" }, "Nothing here right now.")]));
 
   const activeShown = shown.filter((i) => ACTIVE.includes(i.status)).length;
   const activeAll = all.filter((i) => ACTIVE.includes(i.status)).length;
   const filtered = filters.q || filters.state || filters.k12 || filters.sev3 || filters.changed;
   document.getElementById("result-count").textContent = filtered
     ? `Showing ${activeShown} of ${activeAll} active incidents and ${resolved.length} resolved.`
-    : "";
+    : `${activeAll} active incidents and ${resolved.length} resolved.`;
 }
 
 // ---------------------------------------------------------------- incident page
 
-function section(title, ...content) {
-  return el("section", {}, el("h2", {}, title), ...content);
-}
 function list(items, empty, ordered) {
   return items && items.length ? el(ordered ? "ol" : "ul", {}, items.map((t) => el("li", {}, t))) : el("p", { class: "note" }, empty || "Not yet known.");
 }
@@ -314,47 +321,66 @@ function renderDetail(main, id) {
   document.title = `${i.title} | ${SITE_TITLE}`;
 
   const rep = i.reporting || {};
-  const drafts = (i.draft_comms || []).map((d) => {
+  const drafts = (i.draft_comms || []).map((d, n) => {
     const pre = el("pre", {}, d.body);
     const btn = el("button", { type: "button", class: "copy" }, "Copy draft");
     btn.addEventListener("click", () => copyDraft(btn, pre));
-    return el("section", { class: "draft" }, el("h3", {}, d.title), el("p", { class: "for" }, `For: ${d.audience}`), pre, btn);
+    return el("details", { class: "draft", open: n === 0 },
+      el("summary", {}, el("span", { class: "for" }, d.audience), el("span", { class: "draft-title" }, d.title)),
+      el("div", { class: "draft-body" }, pre, btn));
   });
   const timeline = (i.updates || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
+  const parts = [
+    ["briefing", "Briefing", el("p", { class: "lead" }, i.briefing)],
+    ["next-steps", "Next steps", list(i.next_steps, "No specific steps yet.")],
+    ["drafts", "Draft communications", drafts.length ? [el("p", { class: "note" }, "Templates to adapt. Fill in the bracketed parts and check them against your own policies before sending."), ...drafts]
+      : el("p", { class: "note" }, "Draft messages are added when an incident is likely to affect schools.")],
+    ["reporting", "State or federal reporting",
+      el("p", {}, rep.summary || "Not yet known."),
+      rep.items && rep.items.length ? el("ul", { class: "reporting" }, rep.items.map((r) => el("li", {},
+        el("span", { class: "jurisdiction" }, r.jurisdiction), el("span", {}, r.text,
+        r.source ? [" (", sourceLink(r.source), ")"] : null)))) : null],
+    ["facts", "Facts", list(i.facts)],
+    ["cause", "Stated cause", el("p", {}, i.stated_cause || "Not yet known.")],
+    ["affected", "Systems or data affected", el("p", {}, i.affected || "Not yet known.")],
+    ["timeline", "Timeline", timeline.length ? el("ol", { class: "timeline" }, timeline.map((u) =>
+      el("li", {}, el("time", { datetime: u.date }, fmtDate(u.date)), u.text))) : el("p", { class: "note" }, "No updates yet.")],
+    ["sources", "Sources", list((i.sources || []).map(sourceLink), "No sources listed.")],
+  ];
+  const jump = el("nav", { class: "jump", "aria-label": "On this page" },
+    el("ul", {}, parts.filter(([id]) => ["next-steps", "drafts", "reporting", "timeline", "sources"].includes(id))
+      .map(([id, title]) => el("li", {}, el("a", { href: `#/i/${encodeURIComponent(i.id)}`, "data-target": id }, title)))));
+  jump.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-target]");
+    if (!a) return;
+    e.preventDefault();  // the hash is the route, so scroll without changing it
+    const target = document.getElementById(a.dataset.target);
+    target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    target.querySelector("h2").focus({ preventScroll: true });
+  });
+
   main.replaceChildren(back, el("div", { class: `detail ${st.css}` },
     el("header", { class: "detail-head" },
-      el("span", { class: "badge" }, st.label),
-      el("h1", { tabindex: "-1" }, i.title)),
+      sevTag(i.severity, "large"),
+      el("div", { class: "detail-title" },
+        el("p", { class: "detail-kicker" },
+          el("span", { class: "badge" }, st.label), el("span", {}, whereText(i)), el("span", {}, i.sector), changeFlag(i)),
+        el("h1", { tabindex: "-1" }, i.title),
+        el("p", { class: "deck" }, i.status_note))),
 
     el("aside", { class: "glance", "aria-labelledby": "glance-h" },
       el("h2", { id: "glance-h" }, "At a glance"),
-      el("p", { class: "glance-sev" }, meter(i.severity, true), `${i.severity} of 5 (${(SEVERITY[i.severity] || {}).label || "not rated"})`),
-      el("p", { class: "glance-why" }, sentence(String(i.severity_why || "").replace(/^\d\s+\w+:\s*/, ""))),
       el("dl", {},
-        el("dt", {}, "Sector and region"), el("dd", {}, `${i.sector}; ${i.region}`),
+        el("dt", {}, "Severity"), el("dd", {}, `${i.severity} of 5 (${(SEVERITY[i.severity] || {}).label || "not rated"}). `,
+          sentence(String(i.severity_why || "").replace(/^\d\s+\w+:\s*/, ""))),
         el("dt", {}, "When"), el("dd", {}, i.date_text),
-        el("dt", {}, "Where it stands"), el("dd", {}, i.status_note),
+        el("dt", {}, "Where"), el("dd", {}, i.region),
         el("dt", {}, "Last updated"), el("dd", {}, fmtDate(i.last_updated))),
-    ),
+      jump),
 
-    el("div", { class: "article" },
-      section("Briefing", el("p", { class: "lead" }, i.briefing)),
-      section("Facts", list(i.facts)),
-      section("Stated cause", el("p", {}, i.stated_cause || "Not yet known.")),
-      section("Systems or data affected", el("p", {}, i.affected || "Not yet known.")),
-      section("State or federal reporting",
-        el("p", {}, rep.summary || "Not yet known."),
-        rep.items && rep.items.length ? el("ul", {}, rep.items.map((r) => el("li", {},
-          el("span", { class: "jurisdiction" }, `${r.jurisdiction}: `), r.text,
-          r.source ? [" ", "(", sourceLink(r.source), ")"] : null))) : null),
-      section("Next steps", list(i.next_steps, "No specific steps yet.")),
-      section("Draft communications", drafts.length ? drafts
-        : el("p", { class: "note" }, "Draft messages are added when an incident is likely to affect schools.")),
-      section("Timeline", timeline.length ? el("ol", { class: "timeline" }, timeline.map((u) =>
-        el("li", {}, el("time", { datetime: u.date }, fmtDate(u.date)), u.text))) : el("p", { class: "note" }, "No updates yet.")),
-      section("Sources", list((i.sources || []).map(sourceLink), "No sources listed.")),
-    ),
+    el("div", { class: "article" }, parts.map(([id, title, ...content]) =>
+      el("section", { id }, el("h2", { tabindex: "-1" }, title), ...content))),
   ));
 }
 
@@ -411,7 +437,7 @@ function fillAboutPage() {
   if (sevList) {
     for (const level of [5, 4, 3, 2, 1]) {
       const s = SEVERITY[level];
-      sevList.append(el("dt", {}, meter(level), `${level} · ${s.label}`), el("dd", {}, s.crit));
+      sevList.append(el("dt", {}, sevTag(level, "mini"), s.label), el("dd", {}, s.crit));
     }
   }
 }
