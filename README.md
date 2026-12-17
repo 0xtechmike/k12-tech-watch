@@ -1,4 +1,4 @@
-# K-12 Tech Watch
+# Technology Security Watcher for Education
 
 A free daily briefing on technology outages, data breaches and security risks that affect schools, written for school technology leaders. Each entry explains what happened in plain language, rates how serious it is for schools, lists next steps, notes possible reporting obligations, and offers draft messages for staff and families.
 

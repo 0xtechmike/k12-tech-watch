@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the launch data for K-12 Tech Watch: public/data/incidents.json.
+"""Build the launch data for Technology Security Watcher for Education: public/data/incidents.json.
 
 The launch records below were written by hand from the maintainer's private tracker,
 then reviewed against the incident-records spec:

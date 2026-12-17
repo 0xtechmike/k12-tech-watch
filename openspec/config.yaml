@@ -2,7 +2,7 @@ schema: spec-driven
 skillsScope: project
 
 context: |
-  K-12 Tech Watch is a free public website for school technology leaders across the U.S.
+  Technology Security Watcher for Education is a free public website for school technology leaders across the U.S.
   It tracks technology outages, data breaches and security risks that may affect schools.
   The maintainer is not a programmer, and these planning documents are public and shared
   with peers: write proposals, specs and tasks in plain, professional English, with no

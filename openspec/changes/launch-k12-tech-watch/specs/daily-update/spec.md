@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The automated morning cycle that keeps K-12 Tech Watch current. An AI research step finds new and changed incidents. A separate check, with no AI involved, verifies the result before anything is published. Each day's changes can be viewed and undone.
+The automated morning cycle that keeps Technology Security Watcher for Education current. An AI research step finds new and changed incidents. A separate check, with no AI involved, verifies the result before anything is published. Each day's changes can be viewed and undone.
 
 ## ADDED Requirements
 

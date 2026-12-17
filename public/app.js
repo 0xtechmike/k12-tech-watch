@@ -1,4 +1,4 @@
-/* K-12 Tech Watch: board, incident pages and About-page definitions.
+/* Technology Security Watcher for Education: board, incident pages and About-page definitions.
  *
  * Safety: every piece of incident text is placed with textContent, never as HTML,
  * and only http(s) links become clickable. The Content-Security-Policy blocks
@@ -23,7 +23,7 @@ const SEVERITY = {
   1: { label: "FYI", crit: "No expected school impact; tracked for context." },
 };
 const STALE_AFTER_DAYS = 2;
-const SITE_TITLE = "K-12 Tech Watch";
+const SITE_TITLE = "Technology Security Watcher for Education";
 
 // ---------------------------------------------------------------- small helpers
 
@@ -190,22 +190,46 @@ function renderBoardSkeleton(main) {
     el("div", { class: "start", id: "start" }),
   );
 
+  const viewArchive = el("button", { type: "button", class: "link-button", id: "view-archive" });
+  viewArchive.addEventListener("click", openArchive);
+
   const controls = el("div", { class: "controls" },
     el("div", { class: "search" }, el("label", { for: "q" }, "Search"), search),
     el("fieldset", { class: "toggles" }, el("legend", {}, "Show only"),
       toggle("f-k12", "K-12 relevant", "k12"),
       toggle("f-sev", "Severity 3 and above", "sev3"),
       toggle("f-changed", "Changed today", "changed")),
-    el("p", { class: "result-count", id: "result-count", role: "status", "aria-live": "polite" }),
+    el("div", { class: "result-line" },
+      el("p", { class: "result-count", id: "result-count", role: "status", "aria-live": "polite" }),
+      viewArchive),
   );
 
   main.replaceChildren(
     briefing,
     controls,
     el("div", { class: "board", id: "board" }),
-    el("details", { class: "archive", id: "archive" }, el("summary", { id: "archive-summary" }), el("ol", { id: "archive-list" })),
+    el("details", { class: "archive", id: "archive" },
+      el("summary", { id: "archive-summary" }),
+      el("p", { class: "archive-note" }, "Incidents that are over, newest first. Each page keeps its full record, drafts and sources."),
+      el("ol", { id: "archive-list" })),
   );
+  document.getElementById("archive").addEventListener("toggle", labelArchive);
   paintBoard();
+}
+
+/** The archive button says what it will do: show or hide. */
+function labelArchive() {
+  const box = document.getElementById("archive");
+  const n = box.dataset.count || "0";
+  document.getElementById("archive-summary").textContent = box.open ? "Hide resolved incidents" : `Show resolved incidents (${n})`;
+}
+
+/** Open the archive from the shortcut near the top and move to it. */
+function openArchive() {
+  const box = document.getElementById("archive");
+  box.open = true;
+  box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  document.getElementById("archive-summary").focus({ preventScroll: true });
 }
 
 /** Headline, state note and "start with these" follow the state choice only, not the other filters. */
@@ -257,7 +281,11 @@ function paintBoard() {
 
   const resolved = shown.filter((i) => i.status === "RESOLVED")
     .sort((a, b) => String(b.resolved_on || b.last_updated).localeCompare(String(a.resolved_on || a.last_updated)));
-  document.getElementById("archive-summary").textContent = `Resolved (${resolved.length})`;
+  document.getElementById("archive").dataset.count = String(resolved.length);
+  labelArchive();
+  const viewArchive = document.getElementById("view-archive");
+  viewArchive.hidden = !resolved.length;
+  viewArchive.textContent = `See resolved incidents (${resolved.length})`;
   document.getElementById("archive-list").replaceChildren(...(resolved.length ? resolved.map((i) => el("li", {},
     sevTag(i.severity, "mini"),
     el("a", { href: `#/i/${encodeURIComponent(i.id)}` }, i.title),

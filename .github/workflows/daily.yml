@@ -1,4 +1,4 @@
-# K-12 Tech Watch daily update.
+# Technology Security Watcher for Education daily update.
 # Job 1 (research): the AI reads the project and the web and edits only the incident data file.
 #   It has read-only repository access, no stored git credentials and no shell.
 # Job 2 (publish): plain code, no AI. It checks the new data and saves it as one dated change.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The home page of K-12 Tech Watch. It shows every active incident under its status, so a school technology leader can see at a glance what is happening, what changed since yesterday, and what to read first.
+The home page of Technology Security Watcher for Education. It shows every active incident under its status, so a school technology leader can see at a glance what is happening, what changed since yesterday, and what to read first.
 
 ## ADDED Requirements
 
@@ -67,11 +67,15 @@ Filters SHALL combine, and SHALL update the board and archive without reloading 
 - **THEN** each group says that nothing is there right now
 
 ### Requirement: Resolved archive
-Resolved incidents SHALL NOT appear in the status groups. They SHALL be listed in a collapsed "Resolved" section, sorted by the date they were resolved, newest first, and each SHALL link to its detail page.
+Resolved incidents SHALL NOT appear in the status groups. They SHALL be listed in a collapsed archive at the bottom of the board, opened with a "Show resolved incidents ([count])" button, sorted by the date they were resolved, newest first, and each SHALL link to its detail page. A "See resolved incidents" shortcut beside the result count SHALL open the archive and move to it.
 
 #### Scenario: Incident resolves
 - **WHEN** an incident becomes Resolved in the daily update
 - **THEN** once the site refreshes, it is gone from its group and at the top of the archive
+
+#### Scenario: Find old incidents
+- **WHEN** a visitor selects "See resolved incidents" near the top of the board
+- **THEN** the archive opens and the page moves to it
 
 ### Requirement: Last-updated notice and stale-data warning
 The page SHALL show the date of the latest update. If that update is more than 2 days old, a banner SHALL warn that the information may be out of date.

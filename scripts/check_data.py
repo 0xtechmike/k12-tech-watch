@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check K-12 Tech Watch incident data before it is published.
+"""Check Technology Security Watcher for Education incident data before it is published.
 
 Usage:
   python3 scripts/check_data.py public/data/incidents.json [--previous PATH]

@@ -1,4 +1,4 @@
-# Proposal: Launch K-12 Tech Watch
+# Proposal: Launch Technology Security Watcher for Education
 
 ## Summary
 
@@ -8,7 +8,7 @@ School technology leaders usually learn about vendor breaches, cloud outages and
 2. **What should I do?**
 3. **What do I tell people?**
 
-**K-12 Tech Watch** is a free public website that answers them. It is updated automatically every morning before the school day. Each entry:
+**Technology Security Watcher for Education** is a free public website that answers them. It is updated automatically every morning before the school day. Each entry:
 
 - explains what happened in plain language
 - rates how serious it is for schools
