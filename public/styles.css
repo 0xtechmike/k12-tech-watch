@@ -114,6 +114,12 @@ p { margin: 0; }
 .site-name:hover { text-decoration: underline; }
 .site-tagline { color: var(--muted); font-size: 0.95rem; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.header-actions { display: flex; align-items: center; gap: 1.25rem; }
+/* QR code for showing the site on a projector; always dark on white so phones can read it in dark mode too. */
+.site-qr { margin: 0; display: grid; justify-items: center; gap: 0.2rem; }
+.site-qr img { display: block; width: 84px; height: 84px; background: #fff; border-radius: 4px; padding: 3px; }
+.site-qr figcaption { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+@media (max-width: 44rem) { .site-qr { display: none; } }
 
 .stale { background: var(--banner-bg); color: var(--banner-ink); padding: 0.7rem 0; font-weight: 700; }
 

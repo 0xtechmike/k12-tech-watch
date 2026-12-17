@@ -95,3 +95,14 @@ The site SHALL send headers that do the following:
 #### Scenario: Injected outside script
 - **WHEN** a page somehow contains a script tag pointing to another site
 - **THEN** the browser refuses to load it
+
+### Requirement: QR code for presenting
+On screens wider than a phone, the header SHALL show a QR code, stored on the site itself, that opens https://techoutagetracker.netlify.app/, so people can scan the site when it is shown on a projector. It SHALL be dark on white in both light and dark modes, and hidden on phone-sized screens.
+
+#### Scenario: Shown on a projector
+- **WHEN** a presenter shows the board on a large screen
+- **THEN** a person can scan the header QR code with a phone to open the site
+
+#### Scenario: Visiting on a phone
+- **WHEN** a visitor opens the site on a phone
+- **THEN** the QR code is hidden
