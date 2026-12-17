@@ -116,6 +116,34 @@ class CheckData(unittest.TestCase):
         i["resolved_on"] = None
         self.assertFailsWith(d, "resolved incidents need resolved_on")
 
+    def test_no_duplicate_warnings_for_launch_data(self):
+        self.assertEqual(check_data.possible_duplicates(DATA, DATA), [])
+
+    def _new_copy(self, d, src_id, new_id, **changes):
+        src = next(x for x in d["incidents"] if x["id"] == src_id)
+        dup = copy.deepcopy(src); dup.update(id=new_id, **changes)
+        d["incidents"].append(dup)
+        return dup
+
+    def test_duplicate_same_organization(self):
+        d = self.broken()
+        self._new_copy(d, "turnitin-2026-11-23", "turnitin-2026-11-25", started="2026-11-25",
+                       title="Turnitin notifies institutions of exposure")
+        w = check_data.possible_duplicates(d, DATA)
+        self.assertTrue(any("turnitin-2026-11-25" in x and "same organization" in x for x in w), w)
+
+    def test_duplicate_similar_title_different_id(self):
+        d = self.broken()
+        self._new_copy(d, "college-board-2026-11-27", "collegeboard-2026-11-28", started="2026-11-28")
+        w = check_data.possible_duplicates(d, DATA)
+        self.assertTrue(any("collegeboard-2026-11-28" in x and "similar title" in x for x in w), w)
+
+    def test_separate_resolved_event_not_flagged(self):
+        d = self.broken()
+        self._new_copy(d, "apple-2026-11-17", "apple-2026-12-16", started="2026-12-16",
+                       title="Apple Music outage", status="LIVE")
+        self.assertEqual(check_data.possible_duplicates(d, DATA), [])
+
     def test_bad_scope(self):
         d = self.broken(); d["incidents"][0]["scope"] = "regional"
         self.assertFailsWith(d, "scope must be")

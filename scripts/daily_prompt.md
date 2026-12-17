@@ -22,7 +22,7 @@ You update `public/data/incidents.json` for K-12 Tech Watch, a free public websi
 
    If there is nothing new, leave the incident unchanged.
 3. **Search for new incidents** in every category under "What to look for", using "Where to look". Work through the whole list every run, even when early searches find plenty. Prefer primary sources.
-4. **Check for duplicates.** If a new report describes an incident that is already tracked, update the existing incident. Never add a second record for the same event.
+4. **Check for duplicates.** Before adding an incident, search the data file for the organization's name and for the affected product. If a new report describes an incident that is already tracked, including a later disclosure, a new victim count or a different start date for the same event, update the existing incident. Never add a second record for the same event. If you add an incident from the same organization as an existing one, say in your research notes why it is a separate event. The publish step flags likely duplicates for the maintainer.
 5. **Add each new incident with every field** listed under Record format.
 6. **Check your work** against the checklist at the end.
 7. **Write research notes as your final message.** They appear in the run summary on GitHub for the maintainer's review. List:

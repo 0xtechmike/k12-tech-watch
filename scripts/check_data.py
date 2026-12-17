@@ -189,6 +189,63 @@ def check_incident(inc, n, problems):
             problems.append(f"{where}: draft contains a phone number ({m.group(0)}); use a [placeholder]")
 
 
+# ---------------------------------------------------------------- possible duplicates
+# Not a publishing rule: two incidents can legitimately involve the same organization
+# (two separate outages a week apart). These are warnings for the maintainer to review.
+
+DUPLICATE_WINDOW_DAYS = 14
+TITLE_OVERLAP = 0.5
+STOPWORDS = set("""a an and the of for to in on at by with from after over under into is are was
+were be been its it this that as or new says say reported report reports incident incidents
+outage outages breach breaches attack attacks cyberattack security issue issues data
+service services school schools district districts public""".split())
+
+
+def org_key(incident_id):
+    """The organization part of an ID: 'microsoft-365-2026-11-12' -> 'microsoft-365'."""
+    return re.sub(r"-\d{4}-\d{2}-\d{2}$", "", str(incident_id))
+
+
+def title_words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", str(title).lower()) if w not in STOPWORDS and len(w) > 2}
+
+
+def days_apart(a, b):
+    try:
+        return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    except (TypeError, ValueError):
+        return None
+
+
+def possible_duplicates(data, previous):
+    """Warn about incidents added in this update that may repeat one already tracked.
+
+    A new incident is flagged when an existing one (or another new one) has the same
+    organization in its ID and is still open or started within two weeks, or has a
+    closely matching title and started within two weeks.
+    """
+    old_ids = {i.get("id") for i in (previous or {}).get("incidents", []) if isinstance(i, dict)}
+    live = [i for i in data.get("incidents", []) if isinstance(i, dict) and "withdrawn" not in i]
+    warnings = []
+    for new in (i for i in live if i.get("id") not in old_ids):
+        for other in live:
+            if other is new or (other.get("id") not in old_ids and other.get("id", "") > new.get("id", "")):
+                continue  # compare each pair of new incidents once
+            gap = days_apart(new.get("started"), other.get("started"))
+            near = gap is not None and gap <= DUPLICATE_WINDOW_DAYS
+            reasons = []
+            if org_key(new.get("id")) == org_key(other.get("id")) and (near or other.get("status") != "RESOLVED"):
+                reasons.append("same organization")
+            a, b = title_words(new.get("title")), title_words(other.get("title"))
+            if a and b and near and len(a & b) / len(a | b) >= TITLE_OVERLAP:
+                reasons.append("similar title")
+            if reasons:
+                warnings.append(f"New incident {new.get('id')} may duplicate {other.get('id')} "
+                                f"({' and '.join(reasons)}; started {gap if gap is not None else '?'} days apart). "
+                                "If it is the same event, merge it into the existing incident.")
+    return warnings
+
+
 def check(data, previous=None):
     problems = []
     if not isinstance(data, dict) or not isinstance(data.get("incidents"), list):

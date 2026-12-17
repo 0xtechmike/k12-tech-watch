@@ -52,6 +52,13 @@ Each run SHALL end with research notes in the GitHub run summary listing the sou
 - **WHEN** a possible incident is reported only by a blog
 - **THEN** it is not added, and the research notes list it with the reason "only one blog source"
 
+### Requirement: Possible duplicates flagged
+The publish step SHALL flag each newly added incident that shares an organization with an open incident, or with one that started within 14 days, or that has a closely matching title and started within 14 days. Flags SHALL appear on the run's summary page and SHALL NOT block publishing.
+
+#### Scenario: Same breach added twice
+- **WHEN** the AI adds "turnitin-2026-12-16" while "turnitin-2026-11-23" is still open
+- **THEN** the run summary lists it as a possible duplicate of "turnitin-2026-11-23", and the update still publishes
+
 ### Requirement: Active incidents re-checked
 Each run SHALL check every incident that is not Resolved. For each one with news, it SHALL add a dated timeline entry, set the last-updated date to that entry's date, and change the status when the facts support it.
 

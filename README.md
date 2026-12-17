@@ -53,6 +53,8 @@ To preview the site, serve the `public/` folder, for example `python3 -m http.se
 { "id": "example-org-2026-12-01", "withdrawn": { "date": "2026-12-20", "reason": "The reported incident was a hoax." } }
 ```
 
+**Review each daily run.** Open the run in GitHub (Actions, then "Daily update") and read its summary page: the AI's research notes, then "Possible duplicates to review". A possible duplicate does not stop publishing. If it is the same event, merge it: copy any new facts, timeline entries and sources into the original incident, then withdraw the duplicate with the reason "Duplicate of [original ID]."
+
 **Remove personal information completely.** If personal information was ever published:
 1. Remove it from the data file and commit.
 2. Rewrite the repository history to remove it from earlier commits (GitHub's guide: "Removing sensitive data from a repository"), then force-push.

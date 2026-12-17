@@ -10,6 +10,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -92,6 +93,16 @@ def main():
             print(" -", p)
         return 1
     print(f"OK: {len(new['incidents'])} incidents ready to publish for {args.date}")
+
+    # Possible duplicates don't stop publishing; they are flagged for the maintainer's review.
+    warnings = check_data.possible_duplicates(new, previous)
+    for w in warnings:
+        print(f"::warning title=Possible duplicate::{w}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("## Possible duplicates to review\n\n")
+            f.write("".join(f"- {w}\n" for w in warnings) if warnings else "None found.\n")
     return 0
 
 
