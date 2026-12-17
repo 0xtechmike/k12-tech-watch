@@ -43,8 +43,8 @@
 - [x] 5.1 The maintainer creates an empty public GitHub repository for the project. Verify that it can be reached for pushing.
 - [x] 5.2 Commit and push. Verify that the files appear on GitHub and that the private tracker file does not.
 - [ ] 5.3 The maintainer turns on secret scanning and push protection, adds the `ANTHROPIC_API_KEY` secret, and sets a monthly spending cap in the Anthropic console. Verify each setting on its settings page.
-- [ ] 5.4 The maintainer connects the repository to Netlify, with publish folder `public/` and no build command. Verify that the Netlify address shows the board, and that requesting `/scripts/check_data.py` returns "not found".
-- [ ] 5.5 Check the live headers. Verify that the deployed site sends the Content-Security-Policy, nosniff and referrer headers.
+- [x] 5.4 The maintainer connects the repository to Netlify, with publish folder `public/` and no build command. Verify that the Netlify address shows the board, and that requesting `/scripts/check_data.py` returns "not found".
+- [x] 5.5 Check the live headers. Verify that the deployed site sends the Content-Security-Policy, nosniff and referrer headers.
 - [ ] 5.6 Confirm that GitHub's failure emails reach the maintainer. Verify by running a deliberately failing manual run and checking that the email arrives.
 
 ## 6. First runs

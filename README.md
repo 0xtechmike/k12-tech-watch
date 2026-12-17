@@ -2,7 +2,9 @@
 
 A free daily briefing on technology outages, data breaches and security risks that affect schools, written for school technology leaders. Each entry explains what happened in plain language, rates how serious it is for schools, lists next steps, notes possible reporting obligations, and offers draft messages for staff and families.
 
-Read [About and policies](public/about.html) for how entries are produced, what gets tracked, the severity rubric and the corrections policy.
+**Live site: https://techoutagetracker.netlify.app/**
+
+Read [About and policies](https://techoutagetracker.netlify.app/about.html) for how entries are produced, what gets tracked, the severity rubric and the corrections policy.
 
 ## Report a correction or suggest an incident
 
