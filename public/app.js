@@ -523,7 +523,36 @@ function fillAboutPage() {
   }
 }
 
+// ---------------------------------------------------------------- light and dark theme
+
+/** The header switch. theme.js has already applied the saved choice or the device setting. */
+function setupThemeToggle() {
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const saved = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
+  const apply = (theme) => {
+    root.setAttribute("data-theme", theme);
+    if (button) button.setAttribute("aria-pressed", String(theme === "dark"));
+  };
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  if (button) {
+    button.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked: the switch still works for this visit */ }
+      apply(next);
+    });
+  }
+  // With no saved choice, keep following the device if its setting changes.
+  system.addEventListener("change", (e) => { if (!saved()) apply(e.matches ? "dark" : "light"); });
+  // Print in light so pages are readable on paper, then restore.
+  let before = null;
+  window.addEventListener("beforeprint", () => { before = root.getAttribute("data-theme"); root.setAttribute("data-theme", "light"); });
+  window.addEventListener("afterprint", () => { if (before) root.setAttribute("data-theme", before); });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupThemeToggle();
   if (document.body.dataset.page === "about") fillAboutPage();
   else startBoard();
 });

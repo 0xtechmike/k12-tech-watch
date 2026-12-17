@@ -6,6 +6,7 @@
   <title>EdTech Security Watcher</title>
   <meta name="description" content="A free, daily briefing on technology outages, data breaches and security risks that affect schools, with plain-language summaries, next steps and draft messages for staff and families.">
   <link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -19,6 +20,10 @@
         <p class="site-tagline">Outages, breaches and security risks, explained for school technology leaders.</p>
       </div>
       <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+          Dark mode
+        </button>
         <nav class="site-nav" aria-label="Site">
           <a href="./" aria-current="page">Board</a>
           <a href="about.html">About and policies</a>

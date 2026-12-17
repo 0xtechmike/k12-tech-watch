@@ -106,3 +106,14 @@ On screens wider than a phone, the header SHALL show a QR code, stored on the si
 #### Scenario: Visiting on a phone
 - **WHEN** a visitor opens the site on a phone
 - **THEN** the QR code is hidden
+
+### Requirement: Light and dark theme switch
+The header SHALL offer a "Dark mode" switch on every page. Until a visitor uses it, the site SHALL follow the device's light or dark setting. A visitor's choice SHALL be remembered in their browser, apply on every page, and be applied before the page draws so the wrong theme never flashes. Printing SHALL always use the light theme.
+
+#### Scenario: Turn on dark mode
+- **WHEN** a visitor on a light-mode device turns on "Dark mode"
+- **THEN** the site switches to dark, and stays dark on later visits and on the About page
+
+#### Scenario: No choice made
+- **WHEN** a visitor has never used the switch
+- **THEN** the site matches their device's setting
