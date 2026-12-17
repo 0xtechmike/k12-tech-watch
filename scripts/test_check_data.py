@@ -116,6 +116,20 @@ class CheckData(unittest.TestCase):
         i["resolved_on"] = None
         self.assertFailsWith(d, "resolved incidents need resolved_on")
 
+    def test_bad_scope(self):
+        d = self.broken(); d["incidents"][0]["scope"] = "regional"
+        self.assertFailsWith(d, "scope must be")
+
+    def test_state_scope_needs_state(self):
+        d = self.broken(); i = next(x for x in d["incidents"] if x["scope"] == "state")
+        i["states"] = []
+        self.assertFailsWith(d, "must list at least one state")
+
+    def test_bad_state_code(self):
+        d = self.broken(); i = next(x for x in d["incidents"] if x["scope"] == "state")
+        i["states"] = ["New York"]
+        self.assertFailsWith(d, "two-letter state codes")
+
     def test_k12_without_community_draft(self):
         d = self.broken(); i = first_k12(d)
         i["draft_comms"] = [x for x in i["draft_comms"] if x["audience"] != "Community"]

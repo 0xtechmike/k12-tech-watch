@@ -21,17 +21,59 @@ You update `public/data/incidents.json` for K-12 Tech Watch, a free public websi
    - change the status if the facts support it
 
    If there is nothing new, leave the incident unchanged.
-3. **Search for new incidents** that meet the inclusion criteria below:
-   - outages and breaches
-   - ransomware and other attacks on schools and districts
-   - incidents at edtech vendors: student information systems, learning management systems, testing, assessment and classroom platforms
-   - threats aimed at schools, such as bomb-threat emails, swatting calls and phishing campaigns
-   - CISA, FBI and MS-ISAC advisories
-
-   Prefer primary sources.
+3. **Search for new incidents** in every category under "What to look for", using "Where to look". Work through the whole list every run, even when early searches find plenty. Prefer primary sources.
 4. **Check for duplicates.** If a new report describes an incident that is already tracked, update the existing incident. Never add a second record for the same event.
 5. **Add each new incident with every field** listed under Record format.
 6. **Check your work** against the checklist at the end.
+7. **Write research notes as your final message.** They appear in the run summary on GitHub for the maintainer's review. List:
+   - the categories and sources you checked, and anything you could not reach
+   - each incident you added or updated, in one line
+   - each candidate you considered but did not add, with the reason (for example "only one blog source", "retail outage", "district not confirmed")
+
+   The notes follow the same privacy rules as the data: no personal information.
+
+## What to look for
+
+Cover all of these every run:
+
+1. **Attacks on schools.** Ransomware, data breaches, network outages, email account takeovers and payment fraud at public, charter and private K-12 schools and districts, regional service agencies (such as New York's BOCES and Regional Information Centers), and state education agencies.
+2. **Incidents at school vendors.** Breaches, outages and security problems at products schools rely on, for example:
+   - student information systems (PowerSchool, Infinite Campus, Skyward and others)
+   - learning management and classroom tools (Google Classroom, Canvas, Schoology, Seesaw and others)
+   - sign-in and rostering services (Clever, ClassLink and others)
+   - assessment and testing platforms, including state testing vendors during testing windows
+   - web filtering, device management and student-safety tools
+   - school communication, transportation, food service, payment, HR and finance systems
+   - school website and mass-notification providers
+3. **Actively exploited flaws in technology common in schools.** Check CISA's Known Exploited Vulnerabilities catalog for new additions, plus vendor alerts for zero-day attacks. Focus on:
+   - firewalls, VPNs and remote access (Fortinet, Cisco, Palo Alto Networks, SonicWall, Ivanti, Citrix and others)
+   - Microsoft (Windows, Exchange, SharePoint, Entra ID), Google (Chrome, ChromeOS, Workspace) and Apple (iOS, iPadOS, macOS)
+   - virtualization, backup and file-transfer software, and remote-support tools used by IT teams
+4. **Outages of services schools depend on.** Google Workspace, Microsoft 365, Zoom, the major clouds (AWS, Azure, Google Cloud), Cloudflare and other internet infrastructure, and major AI and communication platforms. Include an outage only if it lasted long enough, or happened at a time, to matter to schools.
+5. **Threats and scams aimed at schools.** Phishing and impersonation campaigns, payroll-diversion and fake-invoice fraud, bomb-threat and swatting waves, and warnings about AI-generated impersonation.
+6. **Government advisories.** CISA, FBI (IC3 public service announcements), MS-ISAC and the U.S. Department of Education, and state agencies, when they name schools, education or software common in schools.
+
+**New York.** The project's maintainer works in New York, so check New York sources every run: the State Education Department's data privacy pages, New York school districts, BOCES and Regional Information Centers, New York City Public Schools, and New York news outlets. Include New York incidents that meet the inclusion criteria. Apply the same standards as everywhere else.
+
+## Where to look
+
+Search for news from the past two days. Try several phrasings, for example:
+- "school district" with cyberattack, ransomware, data breach, network outage, phishing or "systems down"
+- "student data" breach, edtech breach, and each major school vendor's name with breach or outage
+- "actively exploited", "zero-day" and "Known Exploited Vulnerabilities"
+- "school" with bomb threat, swatting, or scam
+- "New York" with school district cyber, BOCES, or "data privacy"
+
+Check these pages directly:
+- CISA advisories: https://www.cisa.gov/news-events/cybersecurity-advisories
+- CISA Known Exploited Vulnerabilities catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- FBI IC3 public service announcements: https://www.ic3.gov/PSA
+- Google Workspace status: https://www.google.com/appsstatus/dashboard/
+- Microsoft 365 status: https://status.cloud.microsoft/
+- NYSED data privacy and security: https://www.nysed.gov/data-privacy-security
+- the official status pages of the vendors named above, when news suggests a problem
+
+Useful news sources include The Record, BleepingComputer, SecurityWeek, StateScoop and EdScoop, K-12 Dive, Education Week, The 74 and local news outlets. Cite the original report where you can.
 
 ## Inclusion criteria
 
@@ -108,7 +150,9 @@ Rate impact on a typical U.S. school district, not on the affected organization.
   "title": "Organization: plain description",
   "status": "LIVE | RESEARCHING | ADDRESSING | RESOLVED",
   "sector": "K-12 district | Edtech / testing | Cloud | ...",
-  "region": "Where it applies",
+  "region": "Where it applies, in words",
+  "scope": "state | national | worldwide",
+  "states": ["NY"],
   "k12_relevant": true,
   "severity": 3,
   "severity_why": "3 Moderate: ...",
@@ -130,6 +174,7 @@ Rate impact on a typical U.S. school district, not on the affected organization.
 }
 ```
 
+- `scope` drives the board's state filter. Use "state" for incidents tied to particular states (one district, a state agency, a regional vendor) and list their two-letter codes in `states`. Use "national" for U.S.-wide incidents and "worldwide" for global ones; their `states` list is empty. Visitors who choose a state see that state's incidents plus every national and worldwide incident.
 - The ID is the organization name and start date, in lowercase with hyphens. It never changes after it is published.
 - Never remove an incident. Fix errors in place and add a timeline entry beginning "Correction:".
 

@@ -9,7 +9,7 @@ Defines what an incident record contains and the editorial rules every record fo
 ### Requirement: Record contents
 Each incident SHALL have:
 - an ID, title and status
-- sector, region and a K-12-relevant flag
+- sector, region, scope and a K-12-relevant flag
 - severity with a reason
 - start date and a date description
 - last-updated date and status note
@@ -22,6 +22,17 @@ A field with nothing known SHALL say "Not yet known" rather than be left out.
 #### Scenario: New incident with gaps
 - **WHEN** an incident is added before its cause is known
 - **THEN** every field is present, and the stated cause reads "Not yet known"
+
+### Requirement: Where an incident applies
+Each incident SHALL have a scope of state, national or worldwide. State-scoped incidents SHALL list the two-letter codes of the states involved; national and worldwide incidents SHALL list none.
+
+#### Scenario: One district's attack
+- **WHEN** a district in Ohio reports a cyberattack
+- **THEN** its scope is "state" and its states list is ["OH"]
+
+#### Scenario: Global outage
+- **WHEN** a cloud service fails worldwide
+- **THEN** its scope is "worldwide" and it appears under every state in the board's state filter
 
 ### Requirement: Stable IDs
 Each incident ID SHALL be the organization name and start date, in lowercase with hyphens (for example `college-board-2026-11-27`). IDs SHALL be unique and SHALL NOT change after publication, so shared links keep working.

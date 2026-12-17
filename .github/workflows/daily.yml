@@ -19,7 +19,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
     outputs:
@@ -43,18 +43,24 @@ jobs:
             Today's date is ${{ steps.date.outputs.today }} (Eastern time).
             Follow the instructions in scripts/daily_prompt.md exactly.
           claude_args: >-
-            --max-turns 60
+            --max-turns 120
             --allowedTools "Read,WebSearch,WebFetch,Edit(public/data/incidents.json)"
             --disallowedTools "Bash,Write,NotebookEdit,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//tmp/**),Read(//home/runner/.*/**),Read(//home/runner/work/_temp/**),Read(//home/runner/work/_actions/**),Read(.git/**)"
 
       # A run where the AI was blocked and changed nothing is a broken run, not a quiet day.
       # List any blocked actions, and fail so the maintainer gets GitHub's failure email.
-      - name: Check that the research step was not blocked
+      - name: Post research notes and check that the research step was not blocked
         env:
           EXEC_FILE: ${{ steps.claude.outputs.execution_file }}
         run: |
           denials="$(jq -c '[.[] | select(.type == "result") | .permission_denials[]? | {tool: .tool_name, input: .tool_input}]' "$EXEC_FILE" 2>/dev/null || echo '[]')"
           echo "Blocked actions: $denials"
+          {
+            echo "## Research notes"
+            jq -r '[.[] | select(.type == "result")][0].result // "No research notes were written."' "$EXEC_FILE" 2>/dev/null || echo "No research notes were found."
+            echo
+            echo "Blocked actions: \`$denials\`"
+          } >> "$GITHUB_STEP_SUMMARY"
           if [ "$denials" != "[]" ] && git diff --quiet -- public/data/incidents.json; then
             echo "::error::The research step was blocked and made no changes. See 'Blocked actions' above."
             exit 1

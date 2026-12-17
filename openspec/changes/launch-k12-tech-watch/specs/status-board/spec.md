@@ -47,11 +47,16 @@ Cards for incidents added in the latest update SHALL show a "New" tag. Cards for
 
 ### Requirement: Search and filters
 The page SHALL offer:
+- a "Your state" filter, with a one-click "Show New York" shortcut, that shows the chosen state's incidents plus every national and worldwide incident; the choice is remembered in the visitor's browser and can be shared as a link (`?state=NY`)
 - a text search across title, briefing, sector, region and affected systems
 - a "K-12 relevant only" filter
 - a "Severity 3 and above" filter
 
 Filters SHALL combine, and SHALL update the board and archive without reloading the page.
+
+#### Scenario: Choose a state
+- **WHEN** a visitor chooses New York
+- **THEN** New York incidents and all national and worldwide incidents remain, and incidents tied only to other states are hidden
 
 #### Scenario: Search a vendor
 - **WHEN** a visitor types "Turnitin"

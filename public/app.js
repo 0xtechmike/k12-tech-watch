@@ -88,12 +88,47 @@ function sevText(level) {
 // ---------------------------------------------------------------- data
 
 let DATA = null;
-const filters = { q: "", k12: false, sev3: false, changed: false };
+
+const STATES = [
+  ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"],
+  ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"],
+  ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"],
+  ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"],
+  ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"],
+  ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"],
+  ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"],
+  ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"],
+  ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"],
+  ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"], ["PR", "Puerto Rico"],
+];
+const STATE_NAME = Object.fromEntries(STATES);
+const STATE_KEY = "k12tw-state";
+
+// The state filter can come from the link (?state=NY) or from this browser's last choice.
+function initialState() {
+  const fromLink = (new URLSearchParams(location.search).get("state") || "").toUpperCase();
+  if (STATE_NAME[fromLink]) return fromLink;
+  try { const saved = localStorage.getItem(STATE_KEY) || ""; return STATE_NAME[saved] ? saved : ""; } catch { return ""; }
+}
+function rememberState(code) {
+  try { code ? localStorage.setItem(STATE_KEY, code) : localStorage.removeItem(STATE_KEY); } catch { /* storage blocked */ }
+  const url = new URL(location.href);
+  code ? url.searchParams.set("state", code) : url.searchParams.delete("state");
+  history.replaceState(null, "", url);
+}
+function whereText(i) {
+  if (i.scope === "national") return "National";
+  if (i.scope === "worldwide") return "Worldwide";
+  return (i.states || []).map((c) => STATE_NAME[c] || c).join(", ") || i.region;
+}
+
+const filters = { q: "", state: initialState(), k12: false, sev3: false, changed: false };
 
 function visible(list) { return list.filter((i) => !i.withdrawn); }
 function changedInLastUpdate(i) { return Boolean(i.changed_on) && i.changed_on === DATA.generated; }
 
 function matches(i) {
+  if (filters.state && i.scope === "state" && !(i.states || []).includes(filters.state)) return false;
   if (filters.k12 && !i.k12_relevant) return false;
   if (filters.sev3 && !(i.severity >= 3)) return false;
   if (filters.changed && !changedInLastUpdate(i)) return false;
@@ -112,6 +147,7 @@ function entryItem(i) {
   const meta = el("p", { class: "entry-meta" },
     el("span", { class: "sev-text" }, meter(i.severity), " ", sevText(i.severity)),
     el("span", {}, i.sector),
+    el("span", {}, whereText(i)),
     i.k12_relevant ? el("span", { class: "tag" }, "K-12 relevant") : null,
     i.started ? el("span", {}, `Started ${fmtDate(i.started)}`) : null,
     el("span", {}, `Updated ${fmtDate(i.last_updated)}`),
@@ -154,7 +190,29 @@ function renderBoardSkeleton(main) {
   };
   search.addEventListener("input", () => { filters.q = search.value.trim(); paintBoard(); });
 
+  const stateSelect = el("select", { id: "f-state", "aria-describedby": "f-state-help" },
+    el("option", { value: "" }, "All states"),
+    STATES.map(([code, name]) => el("option", { value: code }, name)));
+  stateSelect.value = filters.state;
+  const stateHelp = el("p", { class: "help", id: "f-state-help" });
+  const paintStateHelp = () => {
+    quickNY.hidden = filters.state === "NY";
+    stateHelp.textContent = filters.state
+      ? `Showing ${STATE_NAME[filters.state]} incidents plus national and worldwide ones that can affect any district.`
+      : "Choose your state to hide other states' local incidents.";
+  };
+  stateSelect.addEventListener("change", () => {
+    filters.state = stateSelect.value; rememberState(filters.state); paintStateHelp(); paintBoard();
+  });
+  const quickNY = el("button", { type: "button", class: "quick" }, "Show New York");
+  quickNY.addEventListener("click", () => { stateSelect.value = "NY"; stateSelect.dispatchEvent(new Event("change")); stateSelect.focus(); });
+  paintStateHelp();
+
   const controls = el("div", { class: "controls" },
+    el("div", { class: "state" },
+      el("label", { for: "f-state" }, "Your state"),
+      el("div", { class: "state-row" }, stateSelect, quickNY),
+      stateHelp),
     el("div", { class: "search" }, el("label", { for: "q" }, "Search incidents, vendors and sectors"), search),
     el("fieldset", { class: "toggles" }, el("legend", {}, "Filters"),
       toggle("f-k12", "K-12 relevant only", "k12"),
@@ -198,7 +256,7 @@ function paintBoard() {
 
   const activeShown = shown.filter((i) => ACTIVE.includes(i.status)).length;
   const activeAll = all.filter((i) => ACTIVE.includes(i.status)).length;
-  const filtered = filters.q || filters.k12 || filters.sev3 || filters.changed;
+  const filtered = filters.q || filters.state || filters.k12 || filters.sev3 || filters.changed;
   document.getElementById("result-count").textContent = filtered
     ? `Showing ${activeShown} of ${activeAll} active incidents and ${resolved.length} resolved.`
     : "";

@@ -49,7 +49,7 @@ The scheduled workflow runs two separate jobs.
 - Has read-only repository permission. Checkout uses `persist-credentials: false`, so no write token is on disk.
 - Runs `anthropics/claude-code-action` with only Read, Edit, WebSearch and WebFetch. There is no shell and no git.
 - The run date is passed into the prompt by the workflow.
-- Has limits: `--max-turns`, `timeout-minutes: 30`, and full output logging off, because Actions logs on a public repository are public.
+- Has limits: `--max-turns`, `timeout-minutes: 45`, and full output logging off, because Actions logs on a public repository are public.
 - Uploads the edited data file as a build artifact.
 - The API key is given only to the action step. The AI's Read tool is limited to the repository folder.
 

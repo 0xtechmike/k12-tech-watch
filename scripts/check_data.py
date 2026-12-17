@@ -19,10 +19,13 @@ from urllib.parse import urlparse
 
 STATUSES = {"LIVE", "RESEARCHING", "ADDRESSING", "RESOLVED"}
 REQUIRED = [
-    "id", "title", "status", "sector", "region", "k12_relevant", "severity", "severity_why",
+    "id", "title", "status", "sector", "region", "scope", "states", "k12_relevant", "severity", "severity_why",
     "started", "date_text", "added", "last_updated", "status_note", "briefing", "facts",
     "stated_cause", "affected", "reporting", "next_steps", "draft_comms", "updates", "sources",
 ]
+SCOPES = {"state", "national", "worldwide"}
+US_STATES = set("""AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY
+NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AS MP""".split())
 DATE_FIELDS = ["started", "added", "last_updated", "resolved_on"]
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-\d{2}-\d{2}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -119,6 +122,14 @@ def check_incident(inc, n, problems):
         problems.append(f"{where}: severity reason must start with its level, e.g. '{sev} ...'")
     if not isinstance(inc.get("k12_relevant"), bool):
         problems.append(f"{where}: k12_relevant must be true or false")
+
+    scope, states = inc.get("scope"), inc.get("states")
+    if scope not in SCOPES:
+        problems.append(f"{where}: scope must be state, national or worldwide")
+    if not isinstance(states, list) or any(s not in US_STATES for s in states):
+        problems.append(f"{where}: states must be a list of two-letter state codes, such as [\"NY\"]")
+    elif scope == "state" and not states:
+        problems.append(f"{where}: incidents with scope 'state' must list at least one state")
 
     for field in DATE_FIELDS:
         if field in inc and inc[field] is not None and not is_iso_date(inc[field]):

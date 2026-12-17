@@ -171,9 +171,24 @@ def staff_draft_resolved_outage(service, window):
     }
 
 
+# Where each incident applies, for the board's state filter.
+# "state" incidents list the two-letter codes of the states involved; national and
+# worldwide incidents show up under every state.
+STATE_CODES = {"Indiana": "IN", "Ohio": "OH", "Pennsylvania": "PA", "Tennessee": "TN", "Connecticut": "CT", "New York": "NY"}
+NATIONAL_IDS = {"college-board-2026-11-27", "cisa-fbi-ai-attack-frameworks-2026-11-13", "school-threat-hoaxes-2026-12-02"}
+
+
+def scope_for(rec):
+    if rec["region"] in STATE_CODES:
+        return "state", [STATE_CODES[rec["region"]]]
+    if rec["id"] in NATIONAL_IDS:
+        return "national", []
+    return "worldwide", []
+
+
 def record(**kw):
     base = {
-        "id": None, "title": None, "status": None, "sector": None, "region": None,
+        "id": None, "title": None, "status": None, "sector": None, "region": None, "scope": None, "states": [],
         "k12_relevant": False, "severity": None, "severity_why": None,
         "started": None, "date_text": None, "added": None, "last_updated": None, "resolved_on": None,
         "status_note": None, "briefing": None, "facts": [], "stated_cause": NOT_KNOWN,
@@ -181,6 +196,7 @@ def record(**kw):
         "updates": [], "sources": [],
     }
     base.update(kw)
+    base["scope"], base["states"] = scope_for(base)
     dates = sorted(u["date"] for u in base["updates"])
     base["last_updated"] = dates[-1]
     base["added"] = base["added"] or dates[0]

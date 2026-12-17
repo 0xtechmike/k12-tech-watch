@@ -18,12 +18,17 @@ The update SHALL run automatically every day, aiming to finish by 7 a.m. Eastern
 - **THEN** the second run waits or is skipped, and the two never overlap
 
 ### Requirement: Research scope
-Each run SHALL research everything since the last successful update (at least the past 24 hours), favoring primary sources:
-- outages and breaches that meet the inclusion criteria
-- attacks on schools
-- edtech vendor incidents
-- threats aimed at schools
-- CISA, FBI and MS-ISAC advisories
+Each run SHALL research everything since the last successful update (at least the past 24 hours), favoring primary sources and covering every category:
+- attacks on schools and education agencies
+- school vendor incidents
+- exploited flaws in technology common in schools
+- outages of services schools depend on
+- threats and scams aimed at schools
+- government advisories
+
+#### Scenario: Exploited firewall flaw
+- **WHEN** CISA adds a firewall flaw that many districts' firewalls have to its Known Exploited Vulnerabilities catalog
+- **THEN** a K-12-relevant incident is added with patching steps
 
 #### Scenario: Missed day
 - **WHEN** yesterday's run failed
@@ -32,6 +37,20 @@ Each run SHALL research everything since the last successful update (at least th
 #### Scenario: New edtech breach
 - **WHEN** a learning platform used by schools announces a breach
 - **THEN** a K-12-relevant incident is added, with every field filled in and a staff draft
+
+### Requirement: New York sources
+Each run SHALL check New York sources (the State Education Department's data privacy pages, New York districts, BOCES and Regional Information Centers, and New York news), applying the same inclusion criteria as everywhere else.
+
+#### Scenario: New York district incident
+- **WHEN** a New York district publicly confirms a network outage from a cyberattack
+- **THEN** an incident is added with scope "state" and states ["NY"]
+
+### Requirement: Research notes
+Each run SHALL end with research notes in the GitHub run summary listing the sources checked, the incidents added or updated, and the candidates left out with reasons. The notes SHALL contain no personal information.
+
+#### Scenario: Candidate left out
+- **WHEN** a possible incident is reported only by a blog
+- **THEN** it is not added, and the research notes list it with the reason "only one blog source"
 
 ### Requirement: Active incidents re-checked
 Each run SHALL check every incident that is not Resolved. For each one with news, it SHALL add a dated timeline entry, set the last-updated date to that entry's date, and change the status when the facts support it.
@@ -91,10 +110,10 @@ Each day's published changes SHALL be saved as one dated change in the project's
 - **THEN** they can see exactly what that run changed, and undo it
 
 ### Requirement: Cost and time limits
-Each run SHALL stop after 30 minutes and after a set maximum number of AI steps. API spending SHALL be capped monthly at the provider.
+Each run SHALL stop after 45 minutes and after a set maximum number of AI steps. API spending SHALL be capped monthly at the provider.
 
 #### Scenario: Runaway research
-- **WHEN** a run reaches 30 minutes
+- **WHEN** a run reaches 45 minutes
 - **THEN** it stops, publishes nothing, and is marked failed
 
 ### Requirement: Credentials kept secret
