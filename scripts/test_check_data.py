@@ -187,6 +187,45 @@ class CheckData(unittest.TestCase):
         finally:
             path.unlink()
 
+STATE_LINKS = json.loads((pathlib.Path(__file__).resolve().parent.parent / "public" / "data" / "state-reporting.json").read_text())
+
+
+class CheckStateLinks(unittest.TestCase):
+    def broken(self):
+        d = copy.deepcopy(STATE_LINKS)
+        return d, d["states"]["NY"]["links"][0]
+
+    def assertFailsWith(self, data, fragment):
+        problems = check_data.check_state_links(data)
+        self.assertTrue(any(fragment in p for p in problems), f"expected '{fragment}' in {problems}")
+
+    def test_published_links_pass(self):
+        self.assertEqual(check_data.check_state_links(STATE_LINKS), [])
+
+    def test_new_york_has_education_link(self):
+        kinds = [l["kind"] for l in STATE_LINKS["states"]["NY"]["links"]]
+        self.assertIn("education", kinds)
+
+    def test_non_government_site(self):
+        d, link = self.broken(); link["url"] = "https://example.com/report"
+        self.assertFailsWith(d, "official government site")
+
+    def test_plain_http(self):
+        d, link = self.broken(); link["url"] = "http://www.nysed.gov/report"
+        self.assertFailsWith(d, "must use https")
+
+    def test_unknown_kind(self):
+        d, link = self.broken(); link["kind"] = "vendor"
+        self.assertFailsWith(d, "kind must be one of")
+
+    def test_unknown_state(self):
+        d = copy.deepcopy(STATE_LINKS); d["states"]["ZZ"] = {"links": []}
+        self.assertFailsWith(d, "unknown state code")
+
+    def test_phone_number_in_note(self):
+        d, link = self.broken(); link["note"] = "Call 518-555-0100 to report."
+        self.assertFailsWith(d, "no email addresses or phone numbers")
+
 
 if __name__ == "__main__":
     unittest.main()

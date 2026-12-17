@@ -86,6 +86,7 @@ function sevTag(level, size) {
 // ---------------------------------------------------------------- data
 
 let DATA = null;
+let STATE_LINKS = null;
 
 const STATES = [
   ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"],
@@ -315,6 +316,33 @@ function paintBoard() {
 function list(items, empty, ordered) {
   return items && items.length ? el(ordered ? "ol" : "ul", {}, items.map((t) => el("li", {}, t))) : el("p", { class: "note" }, empty || "Not yet known.");
 }
+const KIND_LABEL = { education: "Student data breach reporting", cyber: "Cyber incident reporting", attorney_general: "Attorney general breach notice" };
+
+/** Where schools in the visitor's chosen state report incidents, from data/state-reporting.json. */
+function stateReporting() {
+  if (!STATE_LINKS) return null;
+  const box = (...kids) => el("div", { class: "your-state" }, ...kids);
+  if (!filters.state) {
+    return box(el("h3", {}, "Your state's reporting links"),
+      el("p", {}, "Choose your state on the board to see where your state's schools report data breaches and cyber incidents. ",
+        el("a", { href: "#/" }, "Choose your state")));
+  }
+  const name = STATE_NAME[filters.state];
+  const entry = STATE_LINKS.states && STATE_LINKS.states[filters.state];
+  const links = ((entry && entry.links) || []).filter((l) => safeHref(l.url));
+  if (!links.length) {
+    return box(el("h3", {}, `Reporting in ${name}`),
+      el("p", {}, `We have not found an official reporting page for ${name} yet. Check with your state education department, and use the correction link at the bottom of the page if you know of one.`));
+  }
+  return box(el("h3", {}, `Reporting in ${name}`),
+    el("ul", { class: "state-links" }, links.map((l) => el("li", {},
+      el("span", { class: "kind" }, KIND_LABEL[l.kind] || "State agency"),
+      el("a", { href: safeHref(l.url), target: "_blank", rel: "noopener noreferrer" }, l.title),
+      el("span", { class: "agency" }, l.agency),
+      l.note ? el("p", {}, l.note) : null))),
+    STATE_LINKS.checked ? el("p", { class: "note" }, `Links reviewed ${fmtDate(STATE_LINKS.checked)}. Requirements change, so confirm on the agency's page. Change your state on the board.`) : null);
+}
+
 function sourceLink(s) {
   const href = safeHref(s && s.url);
   return href ? el("a", { href, target: "_blank", rel: "noopener noreferrer" }, s.title || href) : el("span", {}, `${(s && s.title) || "Source"} (link unavailable)`);
@@ -379,6 +407,7 @@ function renderDetail(main, id) {
     ["reporting", "State or federal reporting",
       el("p", {}, rep.summary || "Not yet known."),
       el("p", { class: "note" }, "General information, not legal advice. Requirements vary by state and contract; confirm yours with counsel."),
+      stateReporting(),
       rep.items && rep.items.length ? el("ul", { class: "reporting" }, rep.items.map((r) => el("li", {},
         el("span", { class: "jurisdiction" }, r.jurisdiction), el("span", {}, r.text,
         r.source ? [" (", sourceLink(r.source), ")"] : null)))) : null],
@@ -450,6 +479,16 @@ function showStaleBanner() {
   }
 }
 
+/** The state links are a nice-to-have: if they fail to load, the reporting section simply leaves them out. */
+async function loadStateLinks() {
+  try {
+    const res = await fetch("data/state-reporting.json", { cache: "no-cache" });
+    return res.ok ? await res.json() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function startBoard() {
   const main = document.getElementById("main");
   try {
@@ -463,6 +502,7 @@ async function startBoard() {
     return;
   }
   showStaleBanner();
+  STATE_LINKS = await loadStateLinks();
   window.addEventListener("hashchange", route);
   route();
 }

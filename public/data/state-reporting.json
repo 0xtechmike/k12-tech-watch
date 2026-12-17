@@ -1,0 +1,1013 @@
+{
+  "checked": "2026-12-17",
+  "states": {
+    "AK": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Alaska State Legislature (statute text)",
+          "title": "Alaska Personal Information Protection Act, AS 45.48",
+          "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=45.48.010&secEnd=45.48.090",
+          "note": "Under AS 45.48, written notice to the attorney general is part of the process only when a covered person decides, after investigation, not to notify residents because harm is not reasonably likely.",
+          "verified": "search"
+        }
+      ]
+    },
+    "AL": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Alabama Attorney General's Office",
+          "title": "Notify the Attorney General of a data breach",
+          "url": "https://www.alabamaag.gov/data-breach-notification/",
+          "note": "AG page says certain entities must notify the AG when a breach of sensitive personally identifying information is reasonably likely to cause substantial harm; online form provided.",
+          "verified": "search"
+        }
+      ]
+    },
+    "AR": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Arkansas Department of Education",
+          "title": "Commissioner's Memo RT-22-001: Required reporting of cyber security incidents to Legislative Audit",
+          "url": "https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=4848",
+          "note": "ADE memo telling districts about the Act 260 requirement to report security incidents to the Legislative Auditor within five business days.",
+          "verified": "search"
+        },
+        {
+          "kind": "education",
+          "agency": "Arkansas Division of Elementary and Secondary Education",
+          "title": "Cyber Incident Response Team",
+          "url": "https://dese.ade.arkansas.gov/Offices/District-Operations/cybersecurity/cyber-incident-response-team",
+          "note": "Districts facing a cyber threat can activate the DESE Cyber Incident Response Team through their DIS Field Technician or Co-op Technology Coordinator.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Arkansas Legislative Audit",
+          "title": "Information Security Incident Report form",
+          "url": "https://incident.arklegaudit.gov/",
+          "note": "Act 260 of 2021 requires a public entity to send the Legislative Auditor an initial written report of a security incident within five business days of learning of it, with regular updates.",
+          "verified": "search"
+        }
+      ]
+    },
+    "AZ": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Arizona Attorney General's Office",
+          "title": "Notify the Attorney General of a data breach",
+          "url": "https://www.azag.gov/consumer/data-breach/notification-form",
+          "note": "AG online form for a person that owns or licenses computerized data and experiences a breach to notify the AG; page says notifications submitted with the form are confidential.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Arizona Attorney General's Office",
+          "title": "Data privacy and data breach reporting",
+          "url": "https://www.azag.gov/consumer/data-breach",
+          "note": "AG page says notification generally must be provided within 45 days.",
+          "verified": "search"
+        }
+      ]
+    },
+    "CA": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "California Department of Education",
+          "title": "Cal-CSIC cyberattack reporting notice for LEAs (PDF)",
+          "url": "https://www.cde.ca.gov/ls/et/rd/documents/calcsicreportingcyberatt.pdf",
+          "note": "Education Code 35265-35267 requires school districts, county offices of education and charter schools to report cyberattacks affecting more than 500 pupils or personnel to Cal-CSIC.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "California Governor's Office of Emergency Services (Cal-CSIC)",
+          "title": "Report a cyberattack to Cal-CSIC",
+          "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/cyberattacks/",
+          "note": "Under AB 2355, school districts, county offices of education and charter schools must report any cyberattack affecting more than 500 pupils or personnel to Cal-CSIC.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "California Department of Justice, Office of the Attorney General",
+          "title": "Data security breach reporting",
+          "url": "https://oag.ca.gov/privacy/databreach/reporting",
+          "note": "A sample copy of a breach notice sent to more than 500 California residents from a single breach must be submitted electronically to the Attorney General.",
+          "verified": "search"
+        }
+      ]
+    },
+    "CO": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Colorado Attorney General",
+          "title": "Report a data breach",
+          "url": "https://coag.gov/data-breach-notification-report-form/",
+          "note": "AG online Data Breach Reporting Form.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Colorado Attorney General",
+          "title": "Data protection laws FAQ for businesses and government agencies",
+          "url": "https://coag.gov/resources/data-protection-laws/",
+          "note": "AG guidance says breaches reasonably believed to affect 500 or more Colorado residents require notice to the Attorney General; Colorado's timeframe is 30 days.",
+          "verified": "search"
+        }
+      ]
+    },
+    "CT": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Connecticut Office of the Attorney General",
+          "title": "Reporting a data breach",
+          "url": "https://portal.ct.gov/ag/sections/privacy/reporting-a-data-breach",
+          "note": "Under CGS 36a-701b, the AG must be notified no later than affected residents, and resident notice is due without unreasonable delay and no later than 60 days from discovery.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Connecticut Office of the Attorney General",
+          "title": "Data breach report submission form",
+          "url": "https://portal.ct.gov/ag/data-breach-form/data-breach-report-submission-form",
+          "note": "AG online form for initial breach reports.",
+          "verified": "search"
+        }
+      ]
+    },
+    "DC": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Attorney General for the District of Columbia",
+          "title": "Requirements of the District's data breach notification law",
+          "url": "https://oag.dc.gov/about-oag/laws-legal-opinions/requirements-districts-data-breach-notification",
+          "note": "Written notice to OAG is required if a breach affects 50 or more DC residents, no later than notice to residents.",
+          "verified": "search"
+        }
+      ]
+    },
+    "DE": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Delaware Department of Justice",
+          "title": "Data security breaches",
+          "url": "https://attorneygeneral.delaware.gov/fraud/cpu/securitybreachnotification/",
+          "note": "Notice to residents is due within 60 days of discovery, and breaches affecting more than 500 Delaware residents also require notice to the Attorney General.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Delaware Department of Justice",
+          "title": "Security breach notice to the Delaware Attorney General (online form)",
+          "url": "https://attorneygeneral.delaware.gov/fraud/cpu/securitybreachnotification/form/",
+          "note": "Online form for notifying the Delaware Attorney General of a data security breach.",
+          "verified": "search"
+        }
+      ]
+    },
+    "FL": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Florida Office of the Attorney General",
+          "title": "Data security (Florida Information Protection Act)",
+          "url": "https://www.myfloridalegal.com/consumer-protection/how-to-protect-yourself-data-security",
+          "note": "AG page says the Florida Information Protection Act of 2014 requires notice to consumers within 30 days and notice to the Attorney General for a breach affecting 500 or more individuals.",
+          "verified": "search"
+        }
+      ]
+    },
+    "GA": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Georgia Department of Education",
+          "title": "School safety plan guide: cyber incident reporting (PDF)",
+          "url": "https://lor2.gadoe.org/gadoe/file/c225026d-b111-4972-93c5-c91917de98c0/1/School%20Safety%20Plan%20Guide_2026.pdf",
+          "note": "Guide says cyber incident reports must be submitted to GEMA/HS through the State Cybersecurity Portal.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Georgia Emergency Management and Homeland Security Agency",
+          "title": "Report a cybersecurity incident",
+          "url": "https://gema.georgia.gov/get-involved/report-utilagcy-cybersecurity-incident",
+          "note": "GEMA/HS page says under House Bill 156 all utilities and agencies in Georgia are required to submit cyber incidents to GEMA/HS.",
+          "verified": "search"
+        }
+      ]
+    },
+    "HI": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Hawaii Department of Commerce and Consumer Affairs, Office of Consumer Protection",
+          "title": "Security breach notices",
+          "url": "https://cca.hawaii.gov/ocp/notices/security-breach/",
+          "note": "OCP page says businesses and government agencies that own or license Hawaii residents' personal information must give written notice of security breaches under HRS 487N.",
+          "verified": "search"
+        }
+      ]
+    },
+    "IA": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Iowa Office of the Chief Information Officer",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.iowa.gov/cybersecurity-iowa",
+          "note": "State and local government, education entities and nonprofits in Iowa can report a security incident to the OCIO by submitting a Cybersecurity Incident Notification form.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Iowa Attorney General, Consumer Protection Division",
+          "title": "Security breach notifications",
+          "url": "https://www.iowaattorneygeneral.gov/for-consumers/security-breach-notifications",
+          "note": "Under Iowa Code 715C, breaches affecting more than 500 Iowa residents must be reported to the Attorney General within five business days after notice is given to consumers.",
+          "verified": "search"
+        }
+      ]
+    },
+    "ID": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Idaho State Board of Education",
+          "title": "Model student data security policy (PDF)",
+          "url": "https://boardofed.idaho.gov/wp-content/uploads/2026/06/Model-Policy-approved-8-14-14-v2.pdf",
+          "note": "Model policy states that school districts and public charter schools shall immediately notify the State Board and State Superintendent.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Idaho Office of Attorney General",
+          "title": "Security breaches",
+          "url": "https://www.ag.idaho.gov/consumer-protection/security-breaches/",
+          "note": "AG page says Idaho Code 28-51-105(1) requires an Idaho public agency to notify the Attorney General's Office within 24 hours of discovering a breach of its security system.",
+          "verified": "search"
+        }
+      ]
+    },
+    "IL": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Illinois Attorney General",
+          "title": "Report a data breach to the Attorney General",
+          "url": "https://illinoisattorneygeneral.gov/consumer-protection/for-businesses/data-breach/",
+          "note": "Illinois law (Personal Information Protection Act, 815 ILCS 530) requires certain businesses and State agencies that have a data breach to notify the Attorney General as well as affected residents.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Illinois Attorney General",
+          "title": "Data breach notice portal",
+          "url": "https://databreachnoticetoattorneygeneral.illinoisattorneygeneral.gov/",
+          "note": "Online portal where organizations submit data breach notices to the Attorney General and file supplemental updates.",
+          "verified": "search"
+        }
+      ]
+    },
+    "IN": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Indiana Office of Technology",
+          "title": "Report a cyber incident",
+          "url": "https://www.in.gov/cybersecurity/report-a-cyber-incident/",
+          "note": "Indiana Cybersecurity Hub page linking to the state's online cybersecurity incident reporting form.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Indiana Office of Technology (IN-ISAC)",
+          "title": "Cyber incident reporting law",
+          "url": "https://www.in.gov/cybersecurity/in-isac/cyber-incident-reporting-law/",
+          "note": "Under the 2021 reporting law (HEA 1169), school corporations must report cybersecurity incidents to the Indiana Office of Technology; IN.gov pages state the deadline as 48 hours / two business days.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Indiana Office of the Attorney General",
+          "title": "Security breach notification form",
+          "url": "https://www.in.gov/attorneygeneral/consumer-protection-division/id-theft-prevention/security-breaches/security-breach-faqs-and-notification-form-for-businesses/",
+          "note": "FAQs and the security breach notification form used to notify the Indiana Attorney General when Indiana residents are notified of a breach.",
+          "verified": "search"
+        }
+      ]
+    },
+    "KS": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Kansas Information Security Office (KISO)",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.ebit.ks.gov/divisions/information-security-office-kiso/resources/incident-reporting",
+          "note": "Under K.S.A. 75-7244, public entities (any state agency or political subdivision) must notify KISO within 12 hours after discovering a significant cybersecurity incident.",
+          "verified": "search"
+        }
+      ]
+    },
+    "KY": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Kentucky Department of Education",
+          "title": "Data breach best practice guidelines",
+          "url": "https://www.education.ky.gov/districts/tech/Pages/Best-Practice.aspx",
+          "note": "KDE guidance: under KRS 61.931-61.934, Kentucky public schools must notify affected individuals and various state officials, including KDE, of a breach.",
+          "verified": "search"
+        },
+        {
+          "kind": "education",
+          "agency": "Kentucky Department of Education",
+          "title": "Data breach notification procedure (PDF)",
+          "url": "https://www.education.ky.gov/districts/tech/Documents/Data_Breach_Notification_Procedure.pdf",
+          "note": "KDE procedure for districts; states the determined-breach notification form must reach the listed state officials within 72 hours.",
+          "verified": "search"
+        }
+      ]
+    },
+    "LA": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Louisiana Office of the Attorney General",
+          "title": "Report a data security breach",
+          "url": "https://www.ag.state.la.us/Page/DataBreach",
+          "note": "Breach notices can be filed electronically or mailed to the AG's Consumer Protection Section; notice is timely if received within 10 days of notice to Louisiana residents.",
+          "verified": "search"
+        }
+      ]
+    },
+    "MA": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Executive Office of Technology Services and Security (EOTSS)",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.mass.gov/info-details/report-a-cybersecurity-incident",
+          "note": "EOTSS incident reporting; municipalities not served by EOTSS are encouraged (not required) to report incidents to the Commonwealth Security Operations Center.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Massachusetts Attorney General's Office",
+          "title": "Report a data breach to the AGO",
+          "url": "https://www.mass.gov/info-details/reporting-data-breaches-to-the-attorney-generals-office",
+          "note": "Breach notices go to the AGO via an online portal (preferred) or by mail, with a copy of the consumer notice attached.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of Consumer Affairs and Business Regulation (OCABR)",
+          "title": "Report a data breach to OCABR",
+          "url": "https://www.mass.gov/info-details/reporting-data-breaches-to-the-office-of-consumer-affairs-and-business-regulation-ocabr",
+          "note": "Massachusetts requires breach notice to both OCABR and the AGO, as well as affected residents; OCABR provides its own form.",
+          "verified": "search"
+        }
+      ]
+    },
+    "MD": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Maryland Department of Information Technology",
+          "title": "Cyber incident reporting requirements for local governments",
+          "url": "https://doit.maryland.gov/policies/ci/Pages/cybersecurity-incident-reporting-requirements-for-local-governments.aspx",
+          "note": "DoIT policy covering local governments, including local school systems and school boards; incidents go to the Local Emergency Manager and the State Security Operations Center.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Maryland Department of Information Technology",
+          "title": "Report a cybersecurity or privacy incident",
+          "url": "https://doit.maryland.gov/services/cybersecurity/Pages/ReportaCybersecurityIncident.aspx",
+          "note": "",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Attorney General of Maryland",
+          "title": "Security breach notices",
+          "url": "https://oag.maryland.gov/resources-info/Pages/security-breach-notices.aspx",
+          "note": "Maryland law requires businesses to notify affected residents and the Office of the Attorney General; the page describes required content and links to filed notices.",
+          "verified": "search"
+        }
+      ]
+    },
+    "ME": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Maine Department of Education",
+          "title": "Cyber incident response guidance (PDF)",
+          "url": "https://www.maine.gov/doe/sites/maine.gov.doe/files/inline-files/MLTI%20-%20Cyber%20Incidents%20Response%20%20-%201.13.2025.pdf",
+          "note": "Maine DOE guidance for schools; lists the Maine Information and Analysis Center (MIAC) as the contact for reporting cyber incidents.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Maine Attorney General",
+          "title": "Data security breaches",
+          "url": "https://www.maine.gov/ag/consumer-protection/data-security-breaches",
+          "note": "Entities not regulated by another state agency must notify the Maine Attorney General through its Report a Security Breach online service.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Maine Attorney General",
+          "title": "Report a data security breach (online form)",
+          "url": "https://www1.maine.gov/ag/online-services/report-a-data-security-breach",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "MI": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Michigan State Police, Michigan Cyber Command Center (MC3)",
+          "title": "Michigan Cyber Command Center",
+          "url": "https://www.michigan.gov/msp/divisions/intel-ops/cyber/mc3",
+          "note": "MC3 investigates cyber incidents (e.g. ransomware, phishing, business email compromise) involving Michigan businesses, nonprofits and public entities.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Michigan Department of Technology, Management and Budget",
+          "title": "Cyber incident response",
+          "url": "https://www.michigan.gov/en/dtmb/services/cybersecurity/cyber-partners/cyber-incident-response",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "MN": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Minnesota IT Services (MNIT)",
+          "title": "Cybersecurity incident reporting",
+          "url": "https://mn.gov/mnit/about-mnit/security/cir/",
+          "note": "Under Minn. Stat. 16E.36, public agencies including school districts, charter schools, intermediate districts and cooperative units must report cybersecurity incidents to MNIT within 72 hours.",
+          "verified": "search"
+        }
+      ]
+    },
+    "MO": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Missouri Department of Elementary and Secondary Education",
+          "title": "LEA data breach reporting form",
+          "url": "https://dese.mo.gov/media/pdf/data-breach-reporting-form",
+          "note": "Under Section 162.1475 RSMo, districts must report a student data breach to DESE, the State Auditor and affected students' parents or guardians.",
+          "verified": "search"
+        },
+        {
+          "kind": "education",
+          "agency": "Missouri State Auditor",
+          "title": "School district data breach hotline",
+          "url": "https://auditor.mo.gov/SchoolDataBreachHotline/Form",
+          "note": "State Auditor's form for school districts to report a data breach under Section 162.1475 RSMo.",
+          "verified": "search"
+        }
+      ]
+    },
+    "MS": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Mississippi Department of Education, Office of Technology and Strategic Services",
+          "title": "Report a cyber security incident",
+          "url": "https://mdek12.org/OTSS/ISDP/",
+          "note": "MDE Information Security and Data Privacy page: notify OTSS immediately and complete the Cyber Security Incident Reporting Form if you know of an incident.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Mississippi Department of Information Technology Services (ITS)",
+          "title": "Enterprise cybersecurity incident reporting",
+          "url": "https://www.its.ms.gov/services/security/Enterprise-Cybersecurity-Incident-Reporting",
+          "note": "ITS guidelines require state agencies to report cybersecurity incidents by close of the next business day; other governing authorities may report voluntarily.",
+          "verified": "search"
+        }
+      ]
+    },
+    "MT": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Montana Department of Justice, Office of Consumer Protection",
+          "title": "Data breach reporting requirements",
+          "url": "https://dojmt.gov/office-of-consumer-protection/reporting-requirements-for-data-breaches/",
+          "note": "Under MCA 30-14-1704(8), a business notifying Montana residents of a breach must also send an electronic copy of the notice to the Office of Consumer Protection; government agencies are pointed to MCA 2-6-1501 to 1503.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NC": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "North Carolina Department of Public Instruction (NC DPI)",
+          "title": "DPI Technology Services: incident reporting resources",
+          "url": "https://www.dpi.nc.gov/about-dpi/technology-services",
+          "note": "NC DPI's Technology Services page points public school units to the State of NC incident reporting form and lists a K-12 cybersecurity team contact.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "North Carolina Department of Information Technology (NCDIT)",
+          "title": "Cyber incident reporting",
+          "url": "https://it.nc.gov/programs/cybersecurity-risk-management/cyber-incident-reporting",
+          "note": "G.S. 143B-1379(c) requires local government entities, as defined in G.S. 143-800(c)(1), to report cybersecurity incidents to NCDIT.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "North Carolina Department of Information Technology (NCDIT)",
+          "title": "Statewide cybersecurity incident report form",
+          "url": "https://it.nc.gov/programs/cybersecurity-risk-management/statewide-cybersecurity-incident-report-form",
+          "note": "NCDIT's form for local governments, academic institutions and private entities to report cyber incidents; it does not override federal reporting requirements.",
+          "verified": "search"
+        }
+      ]
+    },
+    "ND": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "North Dakota Information Technology (NDIT)",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.ndit.nd.gov/support/report-cybersecurity-incident",
+          "note": "NDIT says cybersecurity incidents must be reported under state law (effective Aug. 1, 2021); N.D.C.C. ch. 54-59.1 requires disclosure in the most expedient time possible.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NE": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Nebraska Attorney General's Office",
+          "title": "Submit a data breach notice",
+          "url": "https://protectthegoodlife.nebraska.gov/data-breach-notification",
+          "note": "Online form for submitting a data breach notice to the Nebraska Attorney General; a paper form is also offered.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NH": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "New Hampshire Department of Justice, Consumer Protection and Antitrust Bureau",
+          "title": "Security breach notifications",
+          "url": "https://www.doj.nh.gov/citizens/consumer-protection-antitrust-bureau/security-breach-notifications",
+          "note": "Under RSA 359-C:20, persons not overseen by a primary regulator notify the Attorney General's office of a security breach; the office posts notices it receives.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NJ": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "New Jersey Cybersecurity and Communications Integration Cell (NJCCIC), NJ Office of Homeland Security and Preparedness",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.cyber.nj.gov/report/incident-reporting/report-a-cybersecurity-incident",
+          "note": "P.L. 2023, c.19 requires public agencies, including school districts, to report cybersecurity incidents to NJOHSP/NJCCIC within 72 hours of reasonably believing one occurred.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "New Jersey Cybersecurity and Communications Integration Cell (NJCCIC)",
+          "title": "Incident reporting overview",
+          "url": "https://www.cyber.nj.gov/report/incident-reporting",
+          "note": "NJCCIC's incident reporting page for submitting initial and supplemental cyber incident reports.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NM": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "New Mexico Department of Information Technology, Office of Cybersecurity",
+          "title": "Cybersecurity incident reporting (DoIT)",
+          "url": "https://www.doit.nm.gov/programs/cybersecurity",
+          "note": "DoIT says the State CISO's Order No. 2025-01 establishes a cybersecurity incident reporting process that agencies and political subdivisions must comply with.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "New Mexico Chief Information Security Officer",
+          "title": "CISO Order No. 2025-01 (incident reporting)",
+          "url": "https://www.doit.nm.gov/files/docs/CISO_Order_No.2025-01.pdf",
+          "note": "Official order establishing New Mexico's cybersecurity incident reporting requirements for public entities.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NV": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Nevada Department of Public Safety, Office of Cyber Defense Coordination",
+          "title": "Office of Cyber Defense Coordination",
+          "url": "https://www.dps.nv.gov/divisions/cyber-defense-coordination/",
+          "note": "The office says it works with governments and non-profits in Nevada, including helping them report cybersecurity concerns.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Nevada Attorney General",
+          "title": "Notice regarding data breaches",
+          "url": "https://www.ag.nv.gov/ag-topics/notice-regarding-data-breaches/",
+          "note": "Data collectors may elect to send notice of a data breach to the Nevada Attorney General by email; the page describes this as optional.",
+          "verified": "search"
+        }
+      ]
+    },
+    "NY": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "New York State Education Department, Privacy Office",
+          "title": "Educational agencies: report a data incident",
+          "url": "https://www.nysed.gov/data-privacy-security/educational-agencies-report-data-incident",
+          "note": "Education Law 2-d and Part 121 require reporting a breach or unauthorized release to the Chief Privacy Officer within 10 calendar days of discovery, and notifying affected parents within 60.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "NYS Division of Homeland Security and Emergency Services",
+          "title": "Cybersecurity incident and ransom payment reporting",
+          "url": "https://www.dhses.ny.gov/cybersecurity-incident-and-ransom-payment-reporting",
+          "note": "General Municipal Law 995-b requires school districts and BOCES to report cybersecurity incidents, including ransom demands, within 72 hours, and any ransom payment within 24 hours.",
+          "verified": "search"
+        }
+      ]
+    },
+    "OH": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "CyberOhio / Ohio Homeland Security, Ohio Cyber Integration Center (OCIC)",
+          "title": "Ohio HB 96 local government resource hub",
+          "url": "https://cyber.ohio.gov/priorities/assisting-local-government-entities/ohio-hb-96-new-cybersecurity-requirements-for-public-entities",
+          "note": "CyberOhio resource page on HB 96 cybersecurity requirements for public entities, including incident reporting to the Ohio Cyber Integration Center.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Ohio Auditor of State",
+          "title": "Cybersecurity policy program and incident reporting",
+          "url": "https://ohioauditor.gov/fraud/cybersecurity-policy.html",
+          "note": "Under ORC 9.64, political subdivisions report cybersecurity incidents to the Department of Public Safety (OCIC) within 7 days of discovery and to the Auditor of State within 30 days.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Ohio Homeland Security, Ohio Cyber Integration Center (OCIC)",
+          "title": "Ohio cyber incident reporting guidance (PDF)",
+          "url": "https://dam.assets.ohio.gov/image/upload/cyber.ohio.gov/cyber-sop-2025-2-final.pdf",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "OK": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Oklahoma State Department of Education (OSDE)",
+          "title": "Student data privacy and security",
+          "url": "https://oklahoma.gov/education/services/student-information/privacy-and-security.html",
+          "note": "OSDE's privacy and security page covers student data protection and lists a reporting system for student data security and privacy concerns.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Oklahoma Office of the Attorney General",
+          "title": "Data security breach reporting form",
+          "url": "https://oklahoma.gov/oag/complaints-tiplines/complaints/data-breach.html",
+          "note": "Attorney General's form for reporting a breach exposing Oklahoma residents' personal data; SB 626 (effective Jan. 1, 2026) sets a 500-resident threshold for AG notice.",
+          "verified": "search"
+        }
+      ]
+    },
+    "OR": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Oregon Enterprise Information Services, Cyber Security Services",
+          "title": "State Security Operations Center: report an incident",
+          "url": "https://www.oregon.gov/eis/cyber-security-services/pages/security-operations-center.aspx",
+          "note": "The State SOC contact is for state and local government cyber incident reporting and asks for reports within 24 hours of discovery.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Oregon Department of Justice, Consumer Protection",
+          "title": "Report a data breach",
+          "url": "https://www.doj.state.or.us/consumer-protection/id-theft-data-breaches/data-breaches/",
+          "note": "Businesses and state agencies can report a breach through the DOJ's online Submit Data Breach Notice form; DOJ notice applies when more than 250 Oregon consumers are affected.",
+          "verified": "search"
+        }
+      ]
+    },
+    "PA": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Pennsylvania Office of Attorney General",
+          "title": "Breach of Personal Information Notification Act (BPINA)",
+          "url": "https://www.attorneygeneral.gov/report-a-data-breach/bpina/",
+          "note": "Under BPINA as amended, a public school notifies the district attorney of the county where the breach occurred within 3 business days of determining a breach; AG notice is also required if over 500 PA residents are notified.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Pennsylvania Office of Attorney General",
+          "title": "Report a data breach",
+          "url": "https://www.attorneygeneral.gov/report-a-data-breach/",
+          "note": "Attorney General's page for notifying the office of a breach affecting Pennsylvania residents.",
+          "verified": "search"
+        }
+      ]
+    },
+    "PR": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Puerto Rico Innovation and Technology Service (PRITS)",
+          "title": "Guide to reporting cybersecurity incidents (PDF, Spanish)",
+          "url": "https://docs.pr.gov/files/prits/Guia%20para%20informar%20incidentes%20de%20ciberseguridad.pdf",
+          "note": "PRITS guide for Executive Branch agencies on reporting cybersecurity incidents through the PRITS ServiceDesk.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Puerto Rico Innovation and Technology Service (PRITS)",
+          "title": "Procedure PRITS-SOP-0007: reporting cyber incidents (PDF, Spanish)",
+          "url": "https://docs.pr.gov/files/prits/SOP/PRITS-SOP-0007_Procedimiento_para_informar_incidentes_de_Ciberseguridad.pdf",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "RI": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Rhode Island General Assembly",
+          "title": "State law: report cyber incidents to RI State Police",
+          "url": "https://webserver.rilegislature.gov/PublicLaws/law23/law23375.htm",
+          "note": "R.I. public law (2023) requiring notice to the Rhode Island State Police within 24 hours of detecting a cybersecurity incident.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Rhode Island Office of the Attorney General",
+          "title": "Data breach notifications",
+          "url": "https://riag.ri.gov/news-events/data-breach-notifications",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "SC": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "South Carolina Critical Infrastructure Cybersecurity (SC CIC), SLED",
+          "title": "Report a cyber incident",
+          "url": "https://sccic.sc.gov/form/report-an-incident",
+          "note": "Form for South Carolina critical infrastructure organizations experiencing a cyber incident such as ransomware, malware or account compromise.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "South Carolina Department of Consumer Affairs",
+          "title": "Reporting a security breach",
+          "url": "https://consumer.sc.gov/business-resourceslaws/reporting-security-breach-businesses",
+          "note": "If notice of a breach goes to 1,000 or more SC residents at one time, the Department and national credit reporting agencies must also be notified.",
+          "verified": "search"
+        }
+      ]
+    },
+    "SD": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "South Dakota Fusion Center",
+          "title": "Cyber incident report",
+          "url": "https://fusion.sd.gov/ci.aspx",
+          "note": "",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "South Dakota Attorney General, Consumer Protection",
+          "title": "Security breaches",
+          "url": "https://consumer.sd.gov/fastfacts/securitybreach.aspx",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "TN": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Tennessee Comptroller of the Treasury",
+          "title": "reportCyber: local government breach guidance",
+          "url": "https://comptroller.tn.gov/office-functions/la/resources/cyberaware/cyberaware-resources/reportcyber.html",
+          "note": "Comptroller guidance describing the duty of county and municipal governments to notify residents of a breach of system security.",
+          "verified": "search"
+        }
+      ]
+    },
+    "TX": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Texas Cyber Command",
+          "title": "Report a cybersecurity incident",
+          "url": "https://www.txcc.texas.gov/report-an-incident",
+          "note": "School districts and charter schools report under Texas Education Code 11.175 using the same form as other local governments.",
+          "verified": "search"
+        }
+      ]
+    },
+    "UT": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Utah State Board of Education",
+          "title": "Student data privacy: breach reporting form and requirements",
+          "url": "https://schools.utah.gov/studentdataprivacy/resources",
+          "note": "Lists the USBE Data Breach Reporting Form; under Board rule R277-487, LEAs report significant student data breaches to the Superintendent within ten business days of discovery.",
+          "verified": "search"
+        },
+        {
+          "kind": "education",
+          "agency": "Utah State Board of Education",
+          "title": "Board rule R277-487 (data confidentiality)",
+          "url": "https://schools.utah.gov/adminrules/R277-487",
+          "note": "",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Utah Cyber Center",
+          "title": "Report a breach",
+          "url": "https://cybercenter.utah.gov/Report-a-Breach/",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "VA": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Virginia Fusion Intelligence Center (Virginia State Police)",
+          "title": "Report a cyber incident to the Fusion Center",
+          "url": "https://www.reportcyber.virginia.gov/cyber-incident-form/fusion-center/",
+          "note": "Va. Code 2.2-5514 requires public bodies, including school boards, to report cyber incidents to the Virginia Fusion Intelligence Center within 24 hours of discovery.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Virginia Fusion Center",
+          "title": "Cyber incidents and resources",
+          "url": "https://fusion.vsp.virginia.gov/cyber-incidents-and-resources/",
+          "note": "",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Virginia General Assembly",
+          "title": "Va. Code 2.2-5514: required incident reporting",
+          "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter55.3/section2.2-5514/",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "VT": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Vermont Agency of Education",
+          "title": "School data security breaches and Vermont law (PDF)",
+          "url": "https://education.vermont.gov/sites/aoe/files/documents/edu-school-data-security-breaches-and-vermont-law.pdf",
+          "note": "",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Vermont Attorney General",
+          "title": "Preliminary security breach reporting form",
+          "url": "https://ago.vermont.gov/form/vermont-state-security-breach-preliminary-reporting-form",
+          "note": "Data collectors give the AG a preliminary breach notice within 14 days of discovery; it is kept confidential by statute.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Office of the Vermont Attorney General",
+          "title": "Security breach reporting form",
+          "url": "https://ago.vermont.gov/form/vermont-state-security-breach-reporting-form",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "WA": {
+      "links": [
+        {
+          "kind": "attorney_general",
+          "agency": "Washington State Office of the Attorney General",
+          "title": "Data breach resource center",
+          "url": "https://www.atg.wa.gov/data-breach-resource-center",
+          "note": "If a breach affects more than 500 Washington residents, notice must also go to the AG (online form), no later than 30 days after discovery.",
+          "verified": "search"
+        },
+        {
+          "kind": "attorney_general",
+          "agency": "Washington State Office of the Attorney General",
+          "title": "Washington data breach notification laws",
+          "url": "https://www.atg.wa.gov/washington-s-data-breach-notification-laws",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    },
+    "WI": {
+      "links": [
+        {
+          "kind": "education",
+          "agency": "Wisconsin Department of Public Instruction",
+          "title": "Cyber security resources",
+          "url": "https://dpi.wi.gov/cyber-security/cyber-security-resources",
+          "note": "Lists the Wisconsin Cyber Response Team contact for cyber incidents.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Wisconsin Emergency Management (ReadyWisconsin)",
+          "title": "Cybersecurity incident reporting",
+          "url": "https://readywisconsin.wi.gov/cybersecurity/",
+          "note": "Local governments and K-12 districts report cyber incidents through the state emergency management hotline, staffed at all times.",
+          "verified": "search"
+        }
+      ]
+    },
+    "WV": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "West Virginia Legislature",
+          "title": "W. Va. Code 5A-6C-3: report cyber incidents to the Cybersecurity Office",
+          "url": "https://code.wvlegislature.gov/5A-6C-3/",
+          "note": "County boards of education must report qualified cybersecurity incidents to the state Cybersecurity Office before citizen notification, no later than 10 days after determination.",
+          "verified": "search"
+        }
+      ]
+    },
+    "WY": {
+      "links": [
+        {
+          "kind": "cyber",
+          "agency": "Wyoming Department of Enterprise Technology Services",
+          "title": "Cybersecurity incident reporting",
+          "url": "https://ets.wyo.gov/cybersecurity/incident-response-management/cybersecurity-incident-reporting",
+          "note": "The ETS portal is for state executive-branch entities; other public and private entities report to the Wyoming Office of Homeland Security.",
+          "verified": "search"
+        },
+        {
+          "kind": "cyber",
+          "agency": "Wyoming CARE Team",
+          "title": "Request cyber incident assistance",
+          "url": "https://care.wyo.gov/request-assistance",
+          "note": "",
+          "verified": "search"
+        }
+      ]
+    }
+  }
+}

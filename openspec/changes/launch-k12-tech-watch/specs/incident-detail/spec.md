@@ -84,3 +84,15 @@ All incident text on the detail page, draft communications included, SHALL be sh
 #### Scenario: Draft contains HTML
 - **WHEN** a draft contains `<img src=x onerror=alert(1)>`
 - **THEN** the page shows those characters literally, and nothing runs
+
+### Requirement: Your state's reporting links
+When a visitor has chosen a state, each incident's reporting section SHALL list that state's official pages for reporting a school data breach or cyber incident, each with its agency and a one-sentence note. The links come from `public/data/state-reporting.json`, which people maintain and the daily AI step cannot edit, and SHALL be https pages on .gov or .us sites. With no state chosen, the section SHALL invite the visitor to choose one; with no links on file for the state, it SHALL say so.
+
+#### Scenario: New York visitor
+- **WHEN** a visitor who chose New York opens an incident
+- **THEN** the reporting section links NYSED's data incident reporting page and the DHSES cyber incident reporting page
+
+#### Scenario: State not yet covered
+- **WHEN** a visitor's state has no links on file
+- **THEN** the section says no official page has been found yet and points to the correction form
+

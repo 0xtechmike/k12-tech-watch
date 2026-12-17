@@ -53,6 +53,8 @@ To preview the site, serve the `public/` folder, for example `python3 -m http.se
 { "id": "example-org-2026-12-01", "withdrawn": { "date": "2026-12-20", "reason": "The reported incident was a hoax." } }
 ```
 
+**Keep state reporting links current.** `public/data/state-reporting.json` lists each state's official pages for reporting a school data breach or cyber incident. People maintain it; the daily AI step cannot edit it. After changing it, run `python3 scripts/check_data.py public/data/state-reporting.json --state-links` and update `checked` to the date you reviewed the links. A GitHub Actions workflow ("Check state reporting links") opens every link on the first of each month and whenever the file changes; a broken link fails the run, and its summary lists links to fix or to open by hand. Research notes on each state are in `scripts/state_reporting_review.md`.
+
 **Review each daily run.** Open the run in GitHub (Actions, then "Daily update") and read its summary page: the AI's research notes, then "Possible duplicates to review". A possible duplicate does not stop publishing. If it is the same event, merge it: copy any new facts, timeline entries and sources into the original incident, then withdraw the duplicate with the reason "Duplicate of [original ID]."
 
 **Remove personal information completely.** If personal information was ever published:

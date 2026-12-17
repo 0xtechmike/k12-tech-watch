@@ -279,6 +279,65 @@ def check(data, previous=None):
     return problems
 
 
+# ---------------------------------------------------------------- state reporting links
+
+LINK_KINDS = {"education", "cyber", "attorney_general"}
+MAX_STATE_LINKS = 4
+MAX_NOTE_CHARS = 260
+
+
+# Official state agency sites that do not use .gov or .us. Add one only after confirming it is the agency's own site.
+OFFICIAL_NON_GOV = {"myfloridalegal.com", "gadoe.org", "mdek12.org"}
+
+
+def is_government_host(host):
+    """State and federal agency sites: *.gov (including pr.gov), the older *.us state domains, or a named exception."""
+    return host.endswith(".gov") or host.endswith(".us") or base_domain(host) in OFFICIAL_NON_GOV
+
+
+def check_state_links(data):
+    """Check public/data/state-reporting.json, the hand-maintained list of state reporting pages."""
+    problems = []
+    if not isinstance(data, dict) or not isinstance(data.get("states"), dict):
+        return ["state links: top level must be an object with a 'states' object"]
+    if not is_iso_date(data.get("checked")):
+        problems.append("state links: 'checked' must be a YYYY-MM-DD date")
+    for code, entry in data["states"].items():
+        where = f"state links {code}"
+        if code not in US_STATES:
+            problems.append(f"{where}: unknown state code")
+        links = entry.get("links") if isinstance(entry, dict) else None
+        if not isinstance(links, list):
+            problems.append(f"{where}: 'links' must be a list")
+            continue
+        if len(links) > MAX_STATE_LINKS:
+            problems.append(f"{where}: at most {MAX_STATE_LINKS} links")
+        for n, link in enumerate(links):
+            lw = f"{where} link {n + 1}"
+            if not isinstance(link, dict):
+                problems.append(f"{lw}: must be an object")
+                continue
+            if link.get("kind") not in LINK_KINDS:
+                problems.append(f"{lw}: kind must be one of {sorted(LINK_KINDS)}")
+            for field in ("agency", "title", "url"):
+                if not isinstance(link.get(field), str) or not link[field].strip():
+                    problems.append(f"{lw}: missing {field}")
+            url = link.get("url")
+            if isinstance(url, str) and url:
+                host = check_url(url, lw, problems)
+                if host is not None and urlparse(url).scheme != "https":
+                    problems.append(f"{lw}: link must use https")
+                if host and not is_government_host(host):
+                    problems.append(f"{lw}: link must be an official government site (.gov or .us), not {host}")
+            note = link.get("note", "")
+            if not isinstance(note, str) or len(note) > MAX_NOTE_CHARS:
+                problems.append(f"{lw}: note must be text of at most {MAX_NOTE_CHARS} characters")
+        for path, text in walk_strings(entry, where):
+            if EMAIL_IN_TEXT.search(text) or PHONE_IN_TEXT.search(text):
+                problems.append(f"{path}: no email addresses or phone numbers; link to the official page instead")
+    return problems
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -288,6 +347,15 @@ def main(argv):
     except (OSError, json.JSONDecodeError) as e:
         print(f"FAIL: cannot read {argv[1]}: {e}")
         return 1
+    if "--state-links" in argv:
+        problems = check_state_links(data)
+        if problems:
+            print(f"FAIL: {len(problems)} problem(s)")
+            for p in problems:
+                print(" -", p)
+            return 1
+        print(f"OK: reporting links for {len(data['states'])} states passed all checks")
+        return 0
     previous = None
     if "--previous" in argv:
         prev_path = argv[argv.index("--previous") + 1]
