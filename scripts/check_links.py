@@ -38,15 +38,13 @@ def open_link(url):
                 return "unchecked", f"{last} (site refused an automated visit)"
         except urllib.error.URLError as e:
             reason = e.reason
-            if isinstance(reason, socket.gaierror):
-                return "broken", "site not found"
-            last = str(reason)
+            last = "site not found" if isinstance(reason, socket.gaierror) else str(reason)
         except (TimeoutError, socket.timeout):
             last = "timed out"
         except Exception as e:  # noqa: BLE001 - report anything else rather than crash
             last = type(e).__name__
         time.sleep(3 * (attempt + 1))
-    return "unchecked", last
+    return ("broken" if last == "site not found" else "unchecked"), last
 
 
 def main(argv):

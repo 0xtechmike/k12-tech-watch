@@ -221,10 +221,10 @@
       "links": [
         {
           "kind": "cyber",
-          "agency": "Iowa Office of the Chief Information Officer",
-          "title": "Report a cybersecurity incident",
-          "url": "https://www.iowa.gov/cybersecurity-iowa",
-          "note": "State and local government, education entities and nonprofits in Iowa can report a security incident to the OCIO by submitting a Cybersecurity Incident Notification form.",
+          "agency": "Iowa Department of Management, Information Security",
+          "title": "How to report a cybersecurity incident",
+          "url": "https://iso.iowa.gov/how-report-incident",
+          "note": "",
           "verified": "search"
         },
         {
@@ -674,9 +674,9 @@
         {
           "kind": "cyber",
           "agency": "Ohio Auditor of State",
-          "title": "Cybersecurity policy program and incident reporting",
-          "url": "https://ohioauditor.gov/fraud/cybersecurity-policy.html",
-          "note": "Under ORC 9.64, political subdivisions report cybersecurity incidents to the Department of Public Safety (OCIC) within 7 days of discovery and to the Auditor of State within 30 days.",
+          "title": "Cybersecurity incident reporting form (PDF)",
+          "url": "https://ohioauditor.gov/fraud/docs/CybersecurityReportingForm.pdf",
+          "note": "Under ORC 9.64, political subdivisions, including school districts, report cybersecurity incidents to the Auditor of State; the Auditor's guidance gives the deadline.",
           "verified": "search"
         },
         {
@@ -962,9 +962,9 @@
         {
           "kind": "education",
           "agency": "Wisconsin Department of Public Instruction",
-          "title": "Cyber security resources",
-          "url": "https://dpi.wi.gov/cyber-security/cyber-security-resources",
-          "note": "Lists the Wisconsin Cyber Response Team contact for cyber incidents.",
+          "title": "Cyber security for schools",
+          "url": "https://dpi.wi.gov/cyber-security",
+          "note": "DPI encourages districts to report cybersecurity incidents to the Wisconsin Cyber Response Team, which is staffed 24/7.",
           "verified": "search"
         },
         {
