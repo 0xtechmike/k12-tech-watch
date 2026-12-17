@@ -147,7 +147,7 @@ No notes.
 
 ## OH
 
-No Ohio Department of Education and Workforce breach-reporting route found. ORC 9.64 'political subdivision' coverage of school districts is stated by the Ohio School Boards Association and the Auditor's guidance; statute text itself not opened. Auditor also hosts a reporting form PDF (ohioauditor.gov/fraud/docs/CybersecurityReportingForm.pdf), omitted to stay within 3 links.
+Removed Dec. 17, 2026: the Auditor of State's cybersecurity reporting form (ohioauditor.gov), because the site name did not resolve from GitHub's link check. ORC 9.64 also requires reporting to the Auditor; add the form back once the link opens. No Ohio Department of Education and Workforce breach-reporting route found. ORC 9.64 'political subdivision' coverage of school districts is stated by the Ohio School Boards Association and the Auditor's guidance; statute text itself not opened. Auditor also hosts a reporting form PDF (ohioauditor.gov/fraud/docs/CybersecurityReportingForm.pdf), omitted to stay within 3 links.
 
 ## OK
 
@@ -203,7 +203,7 @@ No OSPI breach-reporting route found (OSPI Protecting Student Privacy page cover
 
 ## WI
 
-No statutory education reporting requirement found; DPI points districts to the Wisconsin Cyber Response Team. DET Report a Security Incident page (det.wi.gov) appears aimed at state agencies, omitted. No AG/DATCP breach page found. Confirmed by search results only.
+Removed Dec. 17, 2026: DPI's cyber security pages (dpi.wi.gov), because they returned 404 to the link check. DPI asks districts to report incidents to the Wisconsin Cyber Response Team; add a DPI link back once one opens. No statutory education reporting requirement found; DPI points districts to the Wisconsin Cyber Response Team. DET Report a Security Incident page (det.wi.gov) appears aimed at state agencies, omitted. No AG/DATCP breach page found. Confirmed by search results only.
 
 ## WV
 

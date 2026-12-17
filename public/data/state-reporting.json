@@ -673,14 +673,6 @@
         },
         {
           "kind": "cyber",
-          "agency": "Ohio Auditor of State",
-          "title": "Cybersecurity incident reporting form (PDF)",
-          "url": "https://ohioauditor.gov/fraud/docs/CybersecurityReportingForm.pdf",
-          "note": "Under ORC 9.64, political subdivisions, including school districts, report cybersecurity incidents to the Auditor of State; the Auditor's guidance gives the deadline.",
-          "verified": "search"
-        },
-        {
-          "kind": "cyber",
           "agency": "Ohio Homeland Security, Ohio Cyber Integration Center (OCIC)",
           "title": "Ohio cyber incident reporting guidance (PDF)",
           "url": "https://dam.assets.ohio.gov/image/upload/cyber.ohio.gov/cyber-sop-2025-2-final.pdf",
@@ -959,14 +951,6 @@
     },
     "WI": {
       "links": [
-        {
-          "kind": "education",
-          "agency": "Wisconsin Department of Public Instruction",
-          "title": "Cyber security for schools",
-          "url": "https://dpi.wi.gov/cyber-security",
-          "note": "DPI encourages districts to report cybersecurity incidents to the Wisconsin Cyber Response Team, which is staffed 24/7.",
-          "verified": "search"
-        },
         {
           "kind": "cyber",
           "agency": "Wisconsin Emergency Management (ReadyWisconsin)",
