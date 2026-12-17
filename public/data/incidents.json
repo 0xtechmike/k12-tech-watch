@@ -2,6 +2,322 @@
   "generated": "2026-12-16",
   "incidents": [
     {
+      "id": "cisco-2026-12-16",
+      "title": "Cisco ASA and FTD firewalls: critical VPN flaw (CVE-2026-131524) under active attack",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: an actively exploited flaw in Cisco firewalls and VPNs, which many districts use. It lets an attacker take over the device without signing in and needs action within 48 hours.",
+      "started": "2026-12-16",
+      "date_text": "Disclosed Dec. 15–16, 2026 (reports differ); Cisco says it learned of exploitation in November; ongoing",
+      "added": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "resolved_on": null,
+      "status_note": "Fixes are available for most versions, and there is no workaround. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 16 and gave federal agencies until Dec. 19 (CISA, The Hacker News).",
+      "briefing": "Cisco has disclosed a maximum-severity flaw in the VPN web server of its Secure Firewall ASA and Firewall Threat Defense (FTD) software. An attacker who has not signed in can send specially crafted web requests to run code with full control of the firewall, or crash it. Cisco says it became aware of attacks in November. Any district with SSL VPN or IKEv2 remote-access VPN turned on should update right away and check the device for signs of compromise.",
+      "facts": [
+        "CVE-2026-131524 is rated CVSS 10.0. It is a heap-based buffer overflow in the VPN web server (Cisco, via The Hacker News).",
+        "A device is vulnerable if it runs an affected release and has SSL VPN enabled, or IKEv2 remote-access VPN with client services enabled (The Hacker News).",
+        "The fix first shipped in Cisco's Sept. 16 hardening release; the flaw received its own CVE and advisory only in December (The Hacker News).",
+        "Some branches, such as ASA 9.18 and earlier, ASA 9.23, FTD 7.2 and earlier, and FTD 7.7 and 10.0, have no direct fix; Cisco says to move to a fixed release (The Hacker News).",
+        "Cisco also disclosed four lower-severity SSL VPN login flaws (CVE-2026-131525, -131526, -131527 and -131529). It says it is not aware of attacks using them, and the September releases do not fix them (The Hacker News).",
+        "Cisco has not said who is behind the attacks or how many organizations were hit (The Hacker News).",
+        "Cisco's cloud-delivered Secure Access was fixed without customer action (The Hacker News)."
+      ],
+      "stated_cause": "Cisco: a heap-based buffer overflow in the ASA and FTD VPN web server. Attackers have not been identified.",
+      "affected": "Cisco Secure Firewall ASA and FTD software with SSL VPN or IKEv2 remote-access VPN (client services) enabled. Secure Firewall Management Center is not affected.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a firewall was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "New York (example)",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations set timelines for educational agencies to report breaches of student data to the NYSED Chief Privacy Officer and notify affected parents.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Find every Cisco ASA or FTD device with SSL VPN or IKEv2 remote-access VPN turned on, including any managed by a vendor or regional service agency.",
+        "Use Cisco's Software Checker and advisory to find your fixed release, and update immediately. There is no workaround.",
+        "Because attacks began before disclosure, review firewall logs and configuration for signs of compromise, even after updating.",
+        "If a device can't be updated right away, consider turning off remote-access VPN until it can, and plan replacement for unsupported versions.",
+        "After updating, reset VPN user passwords if there are any signs of compromise."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Board",
+          "title": "Superintendent and board brief: Cisco firewall vulnerability",
+          "body": "Subject: Brief: critical firewall vulnerability\n\nCisco has disclosed a critical flaw in some of its firewall and VPN software that attackers are actively exploiting. CISA has told federal agencies to fix it within three days.\n\nOur status:\n- Affected devices identified: [number / none]\n- Updated: [date]\n- Signs of compromise found: [none / under review]\n- Remote access interrupted during updates: [yes/no, dates]\n\nNext update: [date].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Staff",
+          "title": "Staff note: possible VPN interruption for security updates",
+          "body": "Subject: Remote access (VPN) security updates\n\nHello,\n\nWe are applying urgent security updates to the district firewall in response to a widespread vulnerability. Remote access through [VPN name] may be unavailable on [date/time]. If you rely on remote access, please plan around this window.\n\nIf you see unexpected sign-in prompts or problems connecting afterward, contact [help desk contact]. Never share your password or approve a sign-in request you did not start.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)",
+          "body": "Subject: Brief interruptions to [affected services] for security updates\n\nDear families and community members,\n\nWe are applying urgent security updates to district network equipment in response to a widespread vulnerability affecting organizations worldwide. You may notice brief interruptions to [affected services] on [date/time]. [We have found no sign that district systems were compromised. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-16",
+          "text": "Cisco discloses an actively exploited CVSS 10.0 flaw in ASA and FTD VPN software; CISA adds it to its exploited-vulnerabilities catalog with a Dec. 19 federal deadline."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cisco security advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+        },
+        {
+          "title": "CISA alert (Dec. 16)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "title": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-16"
+    },
+    {
+      "id": "microsoft-exchange-2026-12-06",
+      "title": "Microsoft Exchange Server: exploited Outlook on the web flaw (CVE-2026-145693) with no permanent fix",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: an actively exploited flaw in on-premises Exchange email servers, which some districts still run. Opening a crafted email can let an attacker read and send mail as the user, and only a temporary mitigation exists.",
+      "started": "2026-12-06",
+      "date_text": "Disclosed Dec. 6, 2026; ongoing (no permanent fix as of Dec. 16)",
+      "added": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "resolved_on": null,
+      "status_note": "Microsoft has released an emergency mitigation but no security update, and has not given a date for one (Microsoft Exchange Team).",
+      "briefing": "Microsoft says attackers are exploiting a flaw in Outlook on the web (OWA) on on-premises Exchange Server. An attacker who has not signed in can send a specially crafted email; if the user views it in Outlook on the web, the attacker's code can run in that user's session and read or send mail as that user. Microsoft has pushed an emergency mitigation, applied automatically on many servers, but no permanent fix yet. Exchange Online (Microsoft 365) is not affected.",
+      "facts": [
+        "CVE-2026-145693 is rated CVSS 9.3; Microsoft classifies it as a spoofing flaw and says \"exploitation has been detected\" (Microsoft, via Cloud Security Alliance).",
+        "Affected: Exchange Server Subscription Edition at every update level. Exchange 2016 and 2019 are also vulnerable, are out of support, and should be considered permanently vulnerable (Microsoft Exchange Team).",
+        "The mitigation is applied automatically by the Exchange Emergency Mitigation Service on servers at the June 2026 update or newer, if the service is on. Disconnected servers can use Microsoft's on-premises mitigation tool (Microsoft Exchange Team).",
+        "The mitigation does not protect Outlook on the web sessions in Internet Explorer or Edge in Internet Explorer mode, and it breaks some features, such as calendar printing (Microsoft Exchange Team).",
+        "Servers where administrators removed and blocked an earlier version of this mitigation may stay unprotected until it is unblocked (Cloud Security Alliance).",
+        "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 7 (Cloud Security Alliance).",
+        "This is separate from the NemesIIS flaw (CVE-2026-142748), which also affects Exchange servers and is tracked in its own entry."
+      ],
+      "stated_cause": "Microsoft: a cross-site-scripting-style spoofing flaw in Outlook on the web. Attackers have not been publicly identified.",
+      "affected": "On-premises Exchange Server Subscription Edition, 2019 and 2016 (Outlook on the web). Exchange Online is not affected.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a mailbox was accessed and student or staff data may have been exposed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "New York (example)",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations set timelines for educational agencies to report breaches of student data to the NYSED Chief Privacy Officer and notify affected parents.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "If you run on-premises Exchange, confirm the Exchange Emergency Mitigation Service is on and use Microsoft's Exchange Health Checker to verify the CVE-2026-145693 mitigation is applied.",
+        "For servers that can't reach Microsoft, apply the mitigation with Microsoft's on-premises mitigation tool, following the Exchange Team's instructions.",
+        "Make sure staff do not open Outlook on the web in Internet Explorer or Edge in Internet Explorer mode.",
+        "Plan to move off Exchange 2016 and 2019, which will not be fixed.",
+        "Watch for Microsoft's permanent security update and install it as soon as it is released."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: email security change (use if you run on-premises Exchange)",
+          "body": "Subject: Email security update\n\nHello,\n\nMicrosoft has warned of a security flaw in the web version of our email (Outlook on the web) that attackers are actively using. We have applied Microsoft's recommended protection.\n\nWhat this means for you:\n- Open web email only in [supported browser], not Internet Explorer.\n- Printing calendars from web email may not work for now.\n- Be cautious with unexpected emails, and report anything suspicious to [help desk contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: email security update (use if families ask)",
+          "body": "Subject: Email security update\n\nDear families and community members,\n\nMicrosoft has warned organizations worldwide about a security flaw in some email server software. We have reviewed our systems and [applied Microsoft's recommended protection / confirmed our email service is not affected]. [We have found no sign that district email was accessed. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. As always, be cautious with unexpected messages that ask for passwords or payments. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-06",
+          "text": "Microsoft discloses the exploited Outlook on the web flaw and releases an emergency mitigation."
+        },
+        {
+          "date": "2026-12-07",
+          "text": "Microsoft updates its automatic mitigation and mitigation tool; CISA adds the flaw to its exploited-vulnerabilities catalog."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Added to this site. Still no permanent security update from Microsoft."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Microsoft Exchange Team blog",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "title": "Microsoft Security Update Guide",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+        },
+        {
+          "title": "Cloud Security Alliance research note",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-exchange-owa-zero-day-cve-2026-145693-2026/"
+        },
+        {
+          "title": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-16"
+    },
+    {
+      "id": "cisa-kev-2026-12-15",
+      "title": "CISA flags exploited flaws in Windows web servers (IIS2Bleed), VMware vCenter and FortiWeb",
+      "status": "LIVE",
+      "sector": "Government advisory",
+      "region": "U.S. and worldwide",
+      "scope": "national",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
+      "started": "2026-12-15",
+      "date_text": "Catalog additions Dec. 15 and Dec. 16, 2026",
+      "added": "2026-12-16",
+      "last_updated": "2026-12-16",
+      "resolved_on": null,
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15 and 22 on Dec. 16 to its Known Exploited Vulnerabilities catalog (CISA).",
+      "briefing": "On Dec. 15 and 16, CISA added 24 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console and Google Chrome. The Cisco firewall flaw in the same batch is tracked in its own entry. Districts should check whether they run these products and patch internet-facing systems first.",
+      "facts": [
+        "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
+        "VMware vCenter Server (CVE-2026-123903): an authentication bypass added Dec. 15. Broadcom fixed it in late November; fixed versions include vCenter 9.1.2 and 9.0.2.0300 (CISA, Field Effect).",
+        "Fortinet FortiWeb (CVE-2026-142383): a path-traversal flaw in the web application firewall (CISA). Check Fortinet's advisory for fixed versions.",
+        "Veeam Service Provider Console (CVE-2026-58072 and -58073): fixed in version 9.3.0.35057 in August. Veeam Backup & Replication is not affected (CISA, Veeam).",
+        "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
+        "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
+      ],
+      "stated_cause": "CISA: evidence of active exploitation. Attackers have not been named.",
+      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; and other listed products.",
+      "reporting": {
+        "summary": "This is guidance, not an incident. If a system was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's deadlines in the catalog bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts.",
+            "source": {
+              "title": "CISA Known Exploited Vulnerabilities catalog",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Confirm Microsoft's December updates are installed and servers restarted on every Windows server running IIS, starting with internet-facing ones. If you can't patch yet, consider turning off HTTP/2 and HTTP/3 on those servers.",
+        "Update VMware vCenter to a fixed release and make sure vCenter is not reachable from the internet.",
+        "If you use FortiWeb, apply Fortinet's fix and restrict access to its management interface.",
+        "Ask managed-service providers that use Veeam Service Provider Console to confirm they run version 9.3 or later.",
+        "Compare the full CISA list with your inventory, including Chrome and Apple devices."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: possible brief service interruptions for security updates",
+          "body": "Subject: Security updates to district systems\n\nHello,\n\nWe are applying urgent security updates to some district servers in response to newly announced vulnerabilities that attackers are using. You may notice brief interruptions to [affected services] on [date/time]. Please also restart your computer and browser when prompted so updates can finish.\n\nReport anything unusual to [help desk contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)",
+          "body": "Subject: Brief interruptions to [affected services] for security updates\n\nDear families and community members,\n\nWe are applying urgent security updates to some district systems in response to vulnerabilities affecting organizations nationwide. You may notice brief interruptions to [affected services, such as the district website or parent portal] on [date/time].\n\nNo action is needed from you. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-15",
+          "text": "CISA adds VMware vCenter Server and ONLYOFFICE Workspace flaws to its exploited-vulnerabilities catalog."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "CISA adds 22 more flaws, including Windows HTTP.sys (IIS2Bleed), Cisco ASA/FTD, FortiWeb and Veeam Service Provider Console."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CISA alert (Dec. 16)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "CISA alert (Dec. 15)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "Orca Security (IIS2Bleed)",
+          "url": "https://orca.security/resources/blog/iis2bleed-windows-http-sys-flaw-chains-memory-leak-into-unauthenticated-rce-on-iis-servers/"
+        },
+        {
+          "title": "BleepingComputer (IIS2Bleed)",
+          "url": "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce"
+        },
+        {
+          "title": "Field Effect (vCenter)",
+          "url": "https://fieldeffect.com/blog/vmware-patches-23-flaws-including-another-critical-vcenter-authentication-bypass"
+        },
+        {
+          "title": "Veeam KB4893",
+          "url": "https://www.veeam.com/kb4893"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-16"
+    },
+    {
       "id": "college-board-2026-11-27",
       "title": "College Board security incident: accounts and CSS Profile",
       "status": "LIVE",
@@ -15,13 +331,15 @@
       "started": "2026-11-27",
       "date_text": "Disclosed Nov. 27, 2026; ongoing",
       "added": "2026-11-27",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-16",
       "resolved_on": null,
-      "status_note": "Partly restored. Account creation is back; CSS Profile and IDOC are still unavailable, with restoration expected over \"the next several weeks\" (College Board).",
-      "briefing": "On Nov. 27, College Board reported unauthorized activity affecting some user accounts. Attackers reached the systems used to create accounts and to submit CSS Profile financial-aid applications. Account creation has been restored, but CSS Profile and IDOC remain down. The Dec. 5 SAT went ahead, and College Board says it has no evidence that scores or test content were accessed.",
+      "status_note": "Accounts fully restored as of Dec. 15. CSS Profile and IDOC are still unavailable; College Board is targeting \"the coming weeks\" for some institutional functions and said it would share more by the end of the week (College Board).",
+      "briefing": "On Nov. 27, College Board reported unauthorized activity affecting some user accounts. Attackers reached the systems used to create accounts and to submit CSS Profile financial-aid applications. College Board says all student and education-professional account functions were restored on Dec. 15, but CSS Profile and IDOC remain down. The Dec. 5 SAT went ahead, and College Board says it has no evidence that scores or test content were accessed.",
       "facts": [
         "Attackers could see basic account information for \"a subset of users\" and in some cases start password resets (College Board).",
         "Student account creation was restored Dec. 11; education-professional account creation on Dec. 10 (College Board).",
+        "On Dec. 15, College Board said all account functions affected by the incident, including professional account settings and dashboards, are available again (College Board).",
+        "College Board is targeting \"the coming weeks\" for some CSS Profile functions for colleges, such as viewing submitted applications (College Board).",
         "The one-time sign-in code is optional for students and required for education professionals as of Dec. 10 (College Board).",
         "About 300,000 students took the Dec. 5 SAT; scores are due Dec. 18 (College Board).",
         "The number of affected users, and whether information beyond basic account details was affected, have not been disclosed."
@@ -90,7 +408,11 @@
         },
         {
           "date": "2026-12-15",
-          "text": "No new College Board update since Dec. 11. Remaining professional account functions were targeted for the week of Dec. 14."
+          "text": "College Board says student and professional accounts are fully restored (4 p.m. EST). CSS Profile and IDOC are still being restored."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Correction: an earlier Dec. 15 note said College Board had posted nothing new since Dec. 11. It posted an update at 4 p.m. EST on Dec. 15, now reflected above."
         }
       ],
       "sources": [
@@ -102,7 +424,9 @@
           "title": "Malwarebytes",
           "url": "https://www.malwarebytes.com/blog/news/2026/11/hackers-trigger-password-resets-in-college-board-breach"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "turnitin-2026-11-23",
@@ -221,9 +545,9 @@
       "started": "2026-12-09",
       "date_text": "Disclosed Dec. 8, 2026; exploited from Dec. 9; ongoing",
       "added": "2026-12-09",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-16",
       "resolved_on": null,
-      "status_note": "Patch available since Dec. 8. Exploitation and ransomware deployment continue. Windows Server 2012 R2 receives no fix.",
+      "status_note": "Patch available since Dec. 8. Exploitation and ransomware deployment continue, though Huntress reports new compromises are down about 98% from the peak. Windows Server 2012 R2 receives no fix.",
       "briefing": "A critical flaw in ASP.NET on the .NET Framework, nicknamed NemesIIS, lets attackers take over web servers running IIS, including Exchange and SharePoint servers. Attackers began exploiting it within hours of Microsoft's Dec. 8 fix, and security firms have since seen it used to install ransomware. CISA has urged immediate patching. Any district running these servers on the internet, directly or through a hosted vendor, should patch, reboot and check for signs of compromise.",
       "facts": [
         "CVE-2026-142748 (CVSS 9.8) affects ASP.NET on .NET Framework 3.5 and 4.x, including default IIS, Exchange and SharePoint. ASP.NET Core and .NET 5+ are not affected (Microsoft).",
@@ -233,6 +557,9 @@
         "Sophos reports two ransomware strains (Weaxor and .sorry) deployed through the flaw, in one case about 22 hours from exploit to encryption.",
         "Huntress counts at least 3,395 affected servers at about 3,066 organizations as of Dec. 12.",
         "Windows Server 2012 R2 receives no fix (Sophos).",
+        "Huntress says new compromises have fallen about 98% from the peak (Help Net Security, Dec. 14).",
+        "A second, separate IIS flaw, CVE-2026-105519 (CVSS 8.1), lets an unauthenticated attacker get around access rules on sites that use ASP.NET Forms sign-in. Microsoft says it is being actively exploited and released an out-of-band fix on Dec. 10; a restart is required (Help Net Security).",
+        "On Dec. 16, CISA added a separate IIS flaw, nicknamed IIS2Bleed (CVE-2026-145705), to its Known Exploited Vulnerabilities catalog. It is tracked in its own entry on this site.",
         "No education-sector victims have been publicly named."
       ],
       "stated_cause": "Microsoft: a vulnerability in ASP.NET on the .NET Framework, fixed in the Dec. 8 update. Reported to Microsoft by Searchlight Cyber and OpenAI.",
@@ -264,6 +591,7 @@
       },
       "next_steps": [
         "Apply Microsoft's Dec. 8 .NET Framework update to every internet-facing IIS, Exchange and SharePoint server, then fully reboot.",
+        "Also install Microsoft's Dec. 10 out-of-band IIS update (CVE-2026-105519) and restart. Microsoft offers a cumulative package that includes both sets of fixes.",
         "Check those servers for web shells and unexpected administrator accounts, using Microsoft's published guidance.",
         "Replace ASP.NET machine keys on any server that may have been compromised.",
         "Isolate or retire any Windows Server 2012 R2 system running IIS, since it receives no fix.",
@@ -296,6 +624,10 @@
           "text": "CISA alert urges immediate patching."
         },
         {
+          "date": "2026-12-10",
+          "text": "Microsoft releases an out-of-band fix for a second, separate IIS flaw (CVE-2026-105519) that it says is being actively exploited; CISA adds it to its catalog the same day (Help Net Security). Added to this entry Dec. 16."
+        },
+        {
           "date": "2026-12-11",
           "text": "Microsoft publishes detection and mitigation guidance; says ARTEX was observed in many attacks."
         },
@@ -306,6 +638,10 @@
         {
           "date": "2026-12-14",
           "text": "Sophos reports Weaxor and .sorry ransomware; Huntress counts at least 3,395 affected servers."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Huntress reports new compromises down about 98% from the peak (via Help Net Security). CISA adds a separate IIS flaw, IIS2Bleed, to its exploited-vulnerabilities catalog; see that entry."
         }
       ],
       "sources": [
@@ -328,8 +664,18 @@
         {
           "title": "SecurityWeek",
           "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+        },
+        {
+          "title": "Help Net Security (Dec. 14)",
+          "url": "https://www.helpnetsecurity.com/2026/12/14/nemesiis-attacks-escalate-to-ransomware/"
+        },
+        {
+          "title": "Help Net Security (Dec. 11, CVE-2026-105519)",
+          "url": "https://www.helpnetsecurity.com/2026/12/11/microsoft-iis-cve-2026-105519-exploitation/"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "cisa-fbi-ai-attack-frameworks-2026-11-13",
@@ -431,17 +777,18 @@
       "severity": 3,
       "severity_why": "3 Moderate: an ongoing campaign aimed at schools in several states. Every threat so far has been a hoax, but each forced evacuations or closures.",
       "started": "2026-12-02",
-      "date_text": "Dec. 2 to Dec. 14, 2026; ongoing",
+      "date_text": "Dec. 2 to Dec. 15, 2026; ongoing",
       "added": "2026-12-02",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-15",
       "resolved_on": null,
-      "status_note": "Continuing. On Dec. 14, Louisiana officials said numerous school systems statewide received the same or similar call.",
+      "status_note": "Continuing. On Dec. 15, several western Oklahoma districts locked down or evacuated after phoned bomb threats; all were cleared, and the FBI and Oklahoma State Bureau of Investigation were briefed (News 9).",
       "briefing": "Since early December, schools in several states have received emailed or phoned bomb threats and \"swatting\" calls. Police have found no explosives in any case, but schools have evacuated or closed. Threats have included emailed messages to Islamic schools and mosques and phoned threats to public schools. Districts should be ready to assess and respond to a threat with law enforcement.",
       "facts": [
         "Dec. 2–3: emailed threats against North Carolina mosques closed two Islamic schools. Police called them not credible. FBI Charlotte reported an increase in swatting.",
         "Dec. 4: five Passaic County, N.J., schools received hoax bomb threats. The sheriff's office rated all five low risk.",
         "Dec. 9–10: emailed bomb threats reached 54 mosques and Islamic schools in several states. Philadelphia police found no credible threat.",
         "Dec. 14: phoned threats evacuated schools in Dixon, Ill. (police called it swatting) and Cameron Parish, La. The Louisiana sheriff's office said numerous school systems statewide received the same or similar call.",
+        "Dec. 15: Hollis, Cheyenne, Shattuck, Erick and Laverne public schools in western Oklahoma evacuated or locked down after bomb threats and threatening calls. All sites were cleared. Officials said other Oklahoma schools received similar calls and have not said whether the threats are connected (News 9).",
         "Senders have claimed affiliation with groups. These claims are unverified."
       ],
       "stated_cause": "Police in each case: hoax threats. Senders and callers have not been identified.",
@@ -497,9 +844,17 @@
         {
           "date": "2026-12-14",
           "text": "Phoned threats evacuate schools in Dixon, Ill., and Cameron Parish, La.; similar calls reported across Louisiana."
+        },
+        {
+          "date": "2026-12-15",
+          "text": "Phoned bomb threats prompt lockdowns and evacuations at several western Oklahoma districts; all cleared (News 9)."
         }
       ],
       "sources": [
+        {
+          "title": "News 9 (western Oklahoma)",
+          "url": "https://www.news9.com/oklahoma-city-news/western-oklahoma-schools-bomb-threats-lockdowns"
+        },
         {
           "title": "Shaw Local (Dixon, Ill.)",
           "url": "https://www.shawlocal.com/sauk-valley/2026/12/15/no-bombs-found-at-dixon-high-school-police-working-to-trace-anonymous-caller-who-made-threat/"
@@ -516,12 +871,14 @@
           "title": "NorthJersey via Yahoo (Passaic County)",
           "url": "https://www.yahoo.com/news/articles/officials-investigate-clear-bomb-threats-210817062.html"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "silver-creek-school-corporation-2026-12-14",
       "title": "Silver Creek School Corporation (Ind.): cyber incident moves classes to e-learning",
-      "status": "LIVE",
+      "status": "ADDRESSING",
       "sector": "K-12 district",
       "region": "Indiana",
       "scope": "state",
@@ -532,15 +889,18 @@
       "severity": 3,
       "severity_why": "3 Moderate: one district's systems disrupted; other districts are not directly affected, but it shows attackers are actively targeting schools.",
       "started": "2026-12-14",
-      "date_text": "From about Dec. 14, 2026; ongoing",
+      "date_text": "From just after midnight Dec. 14, 2026; in-person classes resumed Dec. 16",
       "added": "2026-12-14",
-      "last_updated": "2026-12-15",
+      "last_updated": "2026-12-16",
       "resolved_on": null,
-      "status_note": "Students on e-learning days; recovery \"making headway,\" with no return date stated (district, via WLKY).",
-      "briefing": "Silver Creek School Corporation in Sellersburg, Ind., moved students to e-learning after what it called a \"cybersecurity incident.\" The district's technology director said Windows devices on the network could be affected, while Chromebooks, its cloud student information system, Google tools and phones were not.",
+      "status_note": "In-person classes resumed Dec. 16. The superintendent reports \"significant progress\" restoring systems and says the district is not aware of any information being compromised (WHAS11).",
+      "briefing": "Silver Creek School Corporation in Sellersburg, Ind., moved students to e-learning for two days after what it called a \"cybersecurity incident.\" The district's technology director said Windows devices on the network could be affected, while Chromebooks, its cloud student information system, Google tools and phones were not. Students and staff returned to buildings on Dec. 16, and everyone must change their district email password as a precaution.",
       "facts": [
-        "Students were on e-learning for a second day on Dec. 15 (WLKY).",
-        "The district said Chromebooks were safe to use at home, and that it does not store Social Security numbers (WLKY)."
+        "Students were on e-learning on Dec. 14 and 15 (WLKY).",
+        "The district said Chromebooks were safe to use at home, and that it does not store Social Security numbers (WLKY).",
+        "Students and staff returned to school on Dec. 16 (superintendent's letter, via WHAS11).",
+        "Students and staff must change district email passwords. The superintendent called this a precaution, not a response to any known account compromise (WHAS11).",
+        "The superintendent said: \"We are not aware of any information being compromised\" (WHAS11)."
       ],
       "stated_cause": "The district said: \"a cybersecurity incident.\" Cause not stated.",
       "affected": "District network and Windows devices. Chromebooks, cloud student information system, Google tools and phones unaffected.",
@@ -595,14 +955,24 @@
         {
           "date": "2026-12-15",
           "text": "Second e-learning day; district says recovery is making headway."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Status changed to ADDRESSING: in-person classes resume, systems are being restored, and email passwords are reset as a precaution (WHAS11)."
         }
       ],
       "sources": [
         {
+          "title": "WHAS11 via Yahoo News (Dec. 16)",
+          "url": "https://www.yahoo.com/news/articles/silver-creek-return-person-classes-020801713.html"
+        },
+        {
           "title": "WLKY",
           "url": "https://www.wlky.com/article/silver-creek-schools-second-e-learning-day-cybersecurity-incident/74703107"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "worthington-city-schools-2026-12-10",
@@ -620,12 +990,15 @@
       "started": "2026-12-10",
       "date_text": "From Dec. 10, 2026; ongoing as of last report",
       "added": "2026-12-10",
-      "last_updated": "2026-12-12",
+      "last_updated": "2026-12-14",
       "resolved_on": null,
-      "status_note": "As of Dec. 12, internet was down and staff email limited; the district said school would resume as scheduled (district, via Yahoo News).",
-      "briefing": "Worthington City Schools in Ohio detected \"suspicious activity\" on Dec. 10 and is investigating with an outside firm. Internet access was down, staff email was limited, and family portals may have been unavailable. The district has not said whether it was a cyberattack.",
+      "status_note": "As of Dec. 14, phones worked but Wi-Fi was still down, and end-of-semester tests on Dec. 16–18 were expected to go ahead without internet (district spokeswoman, via WOSU).",
+      "briefing": "Worthington City Schools in Ohio detected \"suspicious activity\" on Dec. 10, locked down its systems and is investigating with outside experts. Wi-Fi has been down, staff email was limited, and family portals may have been unavailable. The district has not said whether it was a cyberattack, and says it will notify people directly if personal information was affected.",
       "facts": [
-        "The district is working with a third-party firm (Yahoo News)."
+        "The district is working with a third-party firm (Yahoo News).",
+        "IT staff \"locked down the system\" after the suspicious activity; law enforcement may become involved (WOSU).",
+        "A forensic team is working to determine scope; the district will notify affected people directly if personal information was involved (WOSU).",
+        "Winter break begins after Dec. 18 (district spokeswoman, via WOSU)."
       ],
       "stated_cause": "The district said: \"suspicious activity\" detected. Has not said whether it is a cyberattack.",
       "affected": "Internet access, staff email and possibly family portals.",
@@ -679,14 +1052,24 @@
         {
           "date": "2026-12-12",
           "text": "District reports internet down and limited staff email; investigation with a third party continues."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "Wi-Fi still down; final exams expected to proceed without internet; forensic review of scope continues (WOSU)."
         }
       ],
       "sources": [
         {
+          "title": "WOSU (Dec. 14)",
+          "url": "https://www.wosu.org/higher-education-and-k-12-education/2026-12-14/worthington-city-schools-second-area-district-to-report-network-outage-from-suspicious-activity"
+        },
+        {
           "title": "Yahoo News",
           "url": "https://www.yahoo.com/news/us/articles/worthington-latest-school-district-facing-202617010.html"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "upper-arlington-schools-2026-12-08",
@@ -704,12 +1087,14 @@
       "started": "2026-12-08",
       "date_text": "From about Dec. 8, 2026; ongoing",
       "added": "2026-12-08",
-      "last_updated": "2026-12-10",
+      "last_updated": "2026-12-14",
       "resolved_on": null,
-      "status_note": "\"Slow but steady progress,\" with no restoration date (district, via WOSU).",
-      "briefing": "Upper Arlington Schools in Ohio lost district phones and many online services in what its superintendent called a cyber incident that may be related to a cyberattack. Classes continued with adjustments, and fire alarms and door security kept working.",
+      "status_note": "Phone service restored Dec. 14; temporary cell numbers remain as a backup. The status of other online services has not been reported (WOSU).",
+      "briefing": "Upper Arlington Schools in Ohio lost district phones and many online services in what its superintendent called a cyber incident that may be related to a cyberattack. Classes continued with adjustments, and fire alarms and door security kept working. Phone service returned on Dec. 14.",
       "facts": [
         "Each building received a temporary cell phone number from Dec. 10 (WOSU).",
+        "Phone service was restored on Dec. 14 (WOSU).",
+        "It is not known whether this incident is related to the one at nearby Worthington City Schools (WOSU).",
         "The city added police at schools on Dec. 9 at the district's request (DysruptionHub, citing the district).",
         "The district says it will tell families if student or staff data was affected."
       ],
@@ -766,14 +1151,24 @@
         {
           "date": "2026-12-10",
           "text": "Temporary cell numbers set up for each building; district reports slow but steady progress."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "Phone service restored; temporary cell numbers kept as a backup (WOSU)."
         }
       ],
       "sources": [
         {
+          "title": "WOSU (Dec. 14)",
+          "url": "https://www.wosu.org/higher-education-and-k-12-education/2026-12-14/worthington-city-schools-second-area-district-to-report-network-outage-from-suspicious-activity"
+        },
+        {
           "title": "WOSU",
           "url": "https://www.wosu.org/higher-education-and-k-12-education/2026-12-10/ongoing-network-disruption-affects-phones-online-services-at-upper-arlington-schools"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "jennings-county-school-corporation-2026-12-06",
@@ -878,7 +1273,7 @@
     {
       "id": "highlands-school-district-2026-12-04",
       "title": "Highlands School District (Pa.): computers encrypted, remote instruction",
-      "status": "LIVE",
+      "status": "ADDRESSING",
       "sector": "K-12 district",
       "region": "Pennsylvania",
       "scope": "state",
@@ -889,13 +1284,15 @@
       "severity": 3,
       "severity_why": "3 Moderate: one district's systems disrupted; other districts are not directly affected, but it shows attackers are actively targeting schools.",
       "started": "2026-12-04",
-      "date_text": "From about Dec. 4, 2026; ongoing",
+      "date_text": "From about Dec. 4, 2026; in-person classes resumed Dec. 16",
       "added": "2026-12-04",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-16",
       "resolved_on": null,
-      "status_note": "Remote instruction for nearly a week; in-person classes targeted to resume Dec. 16 (district, via WPXI).",
-      "briefing": "Highlands School District in Natrona Heights, Pa., closed schools and then moved to remote instruction after malicious software encrypted several district computers. The district is investigating with outside consultants and has not yet said whether data was stolen.",
+      "status_note": "Students returned to classrooms Dec. 16 after 11 days of remote learning. The district has not said whether data was taken (WTAE).",
+      "briefing": "Highlands School District in Natrona Heights, Pa., closed schools and then moved to remote instruction after malicious software encrypted several district computers. Students returned to in-person classes on Dec. 16. The district is investigating with outside consultants and has not yet said whether data was stolen.",
       "facts": [
+        "Students returned to in-person learning Dec. 16 after 11 days of remote learning (WTAE).",
+        "Some parents told WTAE they want more information; the district has described the incidents only in general terms, citing privacy and safety reasons (WTAE).",
         "The district first described a \"complex technology issue\" (WPXI).",
         "After-school activities were canceled during the disruption (WPXI).",
         "The district says families will be notified if personal information was accessed.",
@@ -957,9 +1354,17 @@
         {
           "date": "2026-12-14",
           "text": "District targets a return to in-person classes on Dec. 16."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Status changed to ADDRESSING: students return to in-person classes; whether data was taken is still not known (WTAE)."
         }
       ],
       "sources": [
+        {
+          "title": "WTAE (Dec. 16)",
+          "url": "https://www.wtae.com/article/highlands-school-district-returns-after-remote-learning/74720432"
+        },
         {
           "title": "WPXI (Dec. 14)",
           "url": "https://www.wpxi.com/news/local/highland-school-district-hopes-resume-in-person-classes-wednesday-after-cyberattack/PHTC7DLUFNFSNEA76BVMYBNLW4/"
@@ -968,7 +1373,9 @@
           "title": "WPXI (Dec. 10)",
           "url": "https://www.wpxi.com/news/local/highlands-school-district-extends-remote-learning-through-end-week-amid-ongoing-technology-issue/ESSQPNRQ7FDTVORJZ5ZQRNEC3Y/"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "jackson-madison-county-schools-2026-11-30",
@@ -1154,7 +1561,7 @@
     {
       "id": "microsoft-azure-2026-12-13",
       "title": "Microsoft Azure storage outage disrupts dependent services, including PowerSchool",
-      "status": "ADDRESSING",
+      "status": "RESOLVED",
       "sector": "Cloud",
       "region": "Many regions worldwide",
       "scope": "worldwide",
@@ -1163,18 +1570,21 @@
       "severity": 3,
       "severity_why": "3 Moderate: an outage at a major cloud provider made a widely used student information system intermittently unavailable, but over a weekend.",
       "started": "2026-12-13",
-      "date_text": "Dec. 13, 2026, 17:20 UTC (12:20 p.m. ET) to Dec. 14, 04:30 UTC (11:30 p.m. ET Dec. 13)",
+      "date_text": "Dec. 13, 2026, 17:20 UTC (12:20 p.m. ET) to Dec. 14, 11:55 UTC (6:55 a.m. ET); more than 99.9% restored by 04:30 UTC Dec. 14 (11:30 p.m. ET Dec. 13)",
       "added": "2026-12-13",
-      "last_updated": "2026-12-15",
-      "resolved_on": null,
-      "status_note": "Mitigated. Microsoft's preliminary post-incident review is expected about Dec. 17.",
-      "briefing": "A Microsoft Azure storage failure caused about 11 hours of errors and slowdowns across Azure services in many regions on Dec. 13. Services built on Azure were affected, including intermittent availability of the PowerSchool student information system. Microsoft says there is no evidence of a cyberattack.",
+      "last_updated": "2026-12-16",
+      "resolved_on": "2026-12-16",
+      "status_note": "Resolved. Microsoft's preliminary post-incident review blames a latent software defect triggered by an internal security scan; a final review is expected within about 14 days (Azure status).",
+      "briefing": "A Microsoft Azure storage failure caused errors and slowdowns across Azure services in many regions from midday Dec. 13 into early Dec. 14 (Eastern time). Services built on Azure were affected, including intermittent availability of the PowerSchool student information system. Microsoft's preliminary review says a latent defect in a server-management agent was triggered by an authorized internal security scan, and that no malicious activity was found. No action is expected from districts.",
       "facts": [
+        "Microsoft's preliminary review: a latent defect in the Host Agent, which manages server health, made it stop on some servers, taking them out of service until reset. An internal, authorized security scan triggered the defect (Azure status).",
+        "Microsoft says it found no malicious activity or unauthorized access (Azure status).",
+        "Customer impact ran from 17:20 UTC Dec. 13 to 11:55 UTC Dec. 14; more than 99.9% of affected data access was restored by 04:30 UTC Dec. 14 (Azure status).",
         "Affected Azure services included Virtual Machines, SQL Database, Cosmos DB, Key Vault, Service Bus, Backup and Web Apps (Azure status, tracking ID YG6T-SK8).",
         "PowerSchool reported intermittent availability of its student information system during the outage (PowerSchool status).",
-        "Microsoft halted deployments and is investigating a suspected recent software or configuration change (Azure status)."
+        "During the outage, Microsoft halted deployments while it investigated a suspected recent software or configuration change (Azure status)."
       ],
-      "stated_cause": "Microsoft: failures in a host agent with signs of memory corruption; \"no evidence that this incident was caused by a cybersecurity event.\"",
+      "stated_cause": "Microsoft (preliminary review): a latent software defect in the Host Agent, triggered by an authorized internal security scan. No malicious activity or unauthorized access found.",
       "affected": "Azure Storage and a dozen dependent Azure services; downstream vendor platforms, including PowerSchool SIS.",
       "reporting": {
         "summary": "Service outages without data exposure don't usually involve breach notification. If district data may have been exposed, review your state's requirements and confirm with counsel.",
@@ -1214,6 +1624,10 @@
         {
           "date": "2026-12-15",
           "text": "Preliminary post-incident review not yet published."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "Status changed to RESOLVED: Microsoft's preliminary review is posted, naming a latent Host Agent defect triggered by an internal scan. No open action for districts; final review expected within about 14 days."
         }
       ],
       "sources": [
@@ -1225,7 +1639,9 @@
           "title": "PowerSchool status",
           "url": "https://status.powerschool.com/"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-16"
     },
     {
       "id": "microsoft-365-2026-12-14",
