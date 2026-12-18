@@ -2,6 +2,193 @@
   "generated": "2026-12-18",
   "incidents": [
     {
+      "id": "hazel-health-2026-09-04",
+      "title": "Hazel Health: school telehealth provider breach exposes student names, birth dates and ID numbers",
+      "status": "ADDRESSING",
+      "sector": "Edtech / school health services",
+      "region": "U.S.; confirmed in one Virginia district so far",
+      "scope": "national",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 4,
+      "severity_why": "4 High: confirmed exposure of student names, birth dates and student ID numbers at a telehealth vendor that says it serves more than 200 school districts. Only one district has publicly confirmed impact so far, and whether health records were involved is not yet known.",
+      "started": "2026-09-04",
+      "date_text": "Unauthorized access Sept. 4–9, 2026; districts first notified in September; Henrico County Public Schools (Va.) notified families Dec. 11; reported Dec. 14",
+      "added": "2026-12-18",
+      "last_updated": "2026-12-14",
+      "resolved_on": null,
+      "status_note": "Hazel Health says it is working with schools to assess the impact and will support outreach to affected students \"in the coming weeks\" (Hazel Health spokesperson, via WWBT). Whether medical or mental health records were involved has not been stated.",
+      "briefing": "Hazel Health, a company that provides virtual physical and mental health care to students through school partnerships, had a security incident between Sept. 4 and 9, 2026. Henrico County Public Schools in Virginia told families on Dec. 11 that names, dates of birth and student ID numbers of about 42,500 current and former students were exposed. The district says students who never used Hazel's services may be affected, because it shares basic directory information for all students so Hazel can check eligibility. Hazel Health says it serves more than 200 districts nationwide, and other districts that share student data with it should ask whether their students were involved.",
+      "facts": [
+        "About 42,500 current and former Henrico County Public Schools students were affected; exposed data includes names, dates of birth and student ID numbers (WWBT, citing the district).",
+        "The district says Hazel Health does not keep Social Security numbers or payment information, so those were not involved (WWBT).",
+        "The district received preliminary notice in September, but Hazel Health did not confirm the extent of the impact on Henrico students until early December (WWBT).",
+        "The district shares basic directory information for all students with Hazel Health to verify eligibility, so students who never received care could be affected (WWBT, citing the district).",
+        "Hazel Health's statement did not say whether medical or mental health records were compromised or explain the notification timeline (WWBT). The district has not said how the breach happened or whether data has been misused (Patch).",
+        "Hazel Health told school officials it sees no sign of an ongoing threat, and its services continue as normal (Patch, citing WRIC; WWBT).",
+        "Hazel Health says it serves more than 200 school districts. In September, the Kent School District in Washington said Hazel Health had notified districts nationwide of unauthorized access and temporarily suspended its services (Patch). It is not yet known how many other districts' students were affected."
+      ],
+      "stated_cause": "Hazel Health, as relayed by the district: a security incident with unauthorized access between Sept. 4 and 9. How it happened has not been stated.",
+      "affected": "Student names, dates of birth and student ID numbers held by Hazel Health; about 42,500 students in one Virginia district confirmed. Whether health records were involved is not yet known.",
+      "reporting": {
+        "summary": "If Hazel Health confirms your students' information was involved, state student-data, breach-notification and health-privacy laws and your data privacy agreement may set notice duties and timelines. Requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "New York (example)",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations require third-party contractors to notify the district of a breach of student data, and set timelines for the district to report to the NYSED Chief Privacy Officer and notify affected parents.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "FERPA governs disclosure of student education records. The U.S. Department of Education's Student Privacy Policy Office publishes guidance on responding to data breaches.",
+            "source": {
+              "title": "U.S. Department of Education Student Privacy",
+              "url": "https://studentprivacy.ed.gov/"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Check whether your district, or any school in it, partners with Hazel Health or shares student rosters with it.",
+        "If so, ask Hazel Health in writing whether your students' data was involved, which data fields, whether any health records were affected, and when you will receive findings.",
+        "Review what directory data you share with health and wellness vendors for eligibility checks, and limit it to what is needed.",
+        "Check your data privacy agreement for breach-notice timelines and who notifies families.",
+        "Prepare counselors and front-office staff for family questions about student health services."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: school telehealth provider security incident (use if you partner with Hazel Health)",
+          "body": "Subject: Security incident at our student telehealth provider\n\nHello,\n\nOur student telehealth provider, [vendor name], has reported a security incident that occurred in September. We have asked the company whether our students' information was involved and will share confirmed information when we have it.\n\nStudent health services are continuing as normal. If families ask, please refer them to [school office or student services contact]. Please do not speculate about what information may have been involved.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: telehealth provider security incident (use only if the provider confirms your students were affected)",
+          "body": "Subject: Security incident at our student telehealth provider\n\nDear families,\n\n[Vendor name], the company that provides virtual health services to students through our schools, has told us that an unauthorized party accessed its systems in September. The company has confirmed that [describe confirmed information, for example: student names, dates of birth and student ID numbers] for [number] current and former students were involved. [The company has said Social Security numbers and payment information were not involved.]\n\nThe company says it will contact affected families directly about resources to protect their children's identities. Student health services are continuing as normal. Please be cautious of unexpected messages asking for your child's personal information, even if they appear to come from the school. Questions can go to [school office or student services contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-04",
+          "text": "Unauthorized access to Hazel Health systems begins; it lasts until Sept. 9, according to the district's notice."
+        },
+        {
+          "date": "2026-12-11",
+          "text": "Henrico County Public Schools (Va.) notifies families that about 42,500 current and former students' information was exposed."
+        },
+        {
+          "date": "2026-12-14",
+          "text": "WWBT and Patch report the breach; Hazel Health says it is working with districts to assess the impact. Added to this site Dec. 18."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WWBT (12 On Your Side)",
+          "url": "https://www.12onyourside.com/2026/12/14/more-than-4200-current-former-henrico-students-impacted-by-data-breach/"
+        },
+        {
+          "title": "Patch",
+          "url": "https://patch.com/virginia/across-va/data-breach-exposes-personal-information-42-500-virginia-students-reports"
+        },
+        {
+          "title": "WTVR",
+          "url": "https://www.wtvr.com/news/local-news/henrico-county/school-data-breach-dec-11-2026"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-18"
+    },
+    {
+      "id": "hardin-county-cusd-1-2026-12-14",
+      "title": "Hardin County Community Unit School District 1 (Ill.): cybersecurity incident affects main network",
+      "status": "LIVE",
+      "sector": "K-12 district",
+      "region": "Illinois",
+      "scope": "state",
+      "states": [
+        "IL"
+      ],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: one district's main network affected during final exams; other districts are not directly affected, but it adds to a run of attacks on schools this month.",
+      "started": "2026-12-14",
+      "date_text": "District notice to families Monday, Dec. 14, 2026; reported Dec. 15; ongoing as of last report",
+      "added": "2026-12-18",
+      "last_updated": "2026-12-15",
+      "resolved_on": null,
+      "status_note": "As of Dec. 15, the district was still assessing the full extent of the incident and said it would share updates (superintendent's message, via WSIU).",
+      "briefing": "Hardin County Community Unit School District 1 in Elizabethtown, Ill., told families on Dec. 14 that a cybersecurity incident had affected its main network. The superintendent said building heat, buses, fire alarms, phones and the student information system kept working. High school finals went ahead, with two exceptions. The district has not said what caused the incident or whether any data was accessed.",
+      "facts": [
+        "The incident affects the district's main network; its other networks are still running (WSIU, citing the superintendent's message).",
+        "Building heat, bus transportation, fire alarms, phones and the student information system continued to work (WSIU).",
+        "High school finals continued as scheduled, with two exceptions (WSIU).",
+        "The district is still assessing the full extent of the incident and asks families with questions to contact their school office (WSIU).",
+        "The district has not said what caused the incident, whether data was accessed, or whether law enforcement is involved. No group has claimed responsibility."
+      ],
+      "stated_cause": "The district said: a cybersecurity incident. Cause not stated.",
+      "affected": "District main network. Heat, buses, fire alarms, phones and student information system unaffected. Whether data was accessed is not yet known.",
+      "reporting": {
+        "summary": "This incident is at another district. Districts that suffer a similar attack may have state reporting and notification duties, which vary by state; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Check that heating, bus, fire alarm and phone systems run on networks separated from staff and student devices, as they appear to have been here.",
+        "Confirm you have offline copies of emergency contacts, exam schedules and dismissal plans.",
+        "Test restoring from backups that attackers can't reach or change.",
+        "Review your incident-response plan, including who contacts your cyber insurer and law enforcement."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder after recent school cyberattacks",
+          "body": "Subject: A reminder about cybersecurity\n\nHello,\n\nSeveral school districts have recently had their networks disrupted by cyberattacks, in some cases during final exams. Attacks on schools often start with a phishing email or a stolen password.\n\nPlease help protect our schools:\n- Be cautious with unexpected emails that ask you to sign in, open a file or approve a sign-in request.\n- Never approve a multi-factor prompt you did not start.\n- Report anything suspicious to [help desk contact] right away. Reporting a mistake quickly matters more than avoiding it.\n\nIf we ever have a technology disruption, we will share instructions through [backup communication channel].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect district systems (after recent school cyberattacks)",
+          "body": "Subject: How we protect student and family information\n\nDear families and community members,\n\nYou may have seen news about cyberattacks that disrupted several school districts this month. [District name] has not been affected. We want to share what we do to protect student and family information and keep schools running:\n- [Summary of protections, for example: multi-factor sign-in for staff, regular backups kept offline, ongoing staff training.]\n- We have plans to keep schools open and communicate with you if our systems are ever disrupted.\n\nHow you can help:\n- Be cautious of unexpected emails, texts or calls that claim to be from the district and ask for passwords, payments or personal information.\n- If you are unsure whether a message is from us, contact [school office contact] directly.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-14",
+          "text": "Superintendent tells families a cybersecurity incident has affected the district's main network; critical systems keep working."
+        },
+        {
+          "date": "2026-12-15",
+          "text": "WSIU reports the incident; the district is still assessing its extent, and high school finals continue with two exceptions. Added to this site Dec. 18."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WSIU Public Broadcasting",
+          "url": "https://www.wsiu.org/education/2026-12-15/cybersecurity-incident-impacts-hardin-county-schools"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-18"
+    },
+    {
       "id": "barracuda-email-security-gateway-2026-12-16",
       "title": "Barracuda Email Security Gateway: exploited flaw (CVE-2026-151754) gives attackers full control of appliances",
       "status": "LIVE",
@@ -1128,6 +1315,8 @@
         "A full reboot is required after patching, and machine keys should be replaced if a server was compromised (Microsoft).",
         "Sophos reports two ransomware strains (Weaxor and .sorry) deployed through the flaw, in one case about 22 hours from exploit to encryption.",
         "Huntress counts at least 3,395 affected servers at about 3,066 organizations as of Dec. 12.",
+        "By Dec. 16, Huntress put exploitation at at least 3,700 servers across about 3,300 organizations, mostly small and mid-sized businesses and about two-thirds in the U.S., and said it had seen ransomware on 13 servers since Dec. 12 (The Record).",
+        "CISA has tagged the flaw in its Known Exploited Vulnerabilities catalog as known to be used in ransomware campaigns (The Record).",
         "Windows Server 2012 R2 receives no fix (Sophos).",
         "Huntress says new compromises have fallen about 98% from the peak (Help Net Security, Dec. 14).",
         "A second, separate IIS flaw, CVE-2026-105519 (CVSS 8.1), lets an unauthenticated attacker get around access rules on sites that use ASP.NET Forms sign-in. Microsoft says it is being actively exploited and released an out-of-band fix on Dec. 10; a restart is required (Help Net Security).",
@@ -1214,9 +1403,17 @@
         {
           "date": "2026-12-16",
           "text": "Huntress reports new compromises down about 98% from the peak (via Help Net Security). CISA adds a separate IIS flaw, IIS2Bleed, to its exploited-vulnerabilities catalog; see that entry."
+        },
+        {
+          "date": "2026-12-16",
+          "text": "The Record reports CISA has tagged the flaw as used by ransomware gangs; Huntress counts at least 3,700 affected servers and ransomware on 13 servers since Dec. 12. Added to this entry Dec. 18."
         }
       ],
       "sources": [
+        {
+          "title": "The Record (Dec. 16)",
+          "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS"
+        },
         {
           "title": "Microsoft Security Blog",
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
@@ -1247,7 +1444,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-18"
     },
     {
       "id": "cisa-fbi-ai-attack-frameworks-2026-11-13",
@@ -1349,11 +1546,11 @@
       "severity": 3,
       "severity_why": "3 Moderate: an ongoing campaign aimed at schools in several states. Every threat so far has been a hoax, but each forced evacuations or closures.",
       "started": "2026-12-02",
-      "date_text": "Dec. 2 to Dec. 16, 2026; ongoing",
+      "date_text": "Dec. 2 to Dec. 17, 2026; ongoing",
       "added": "2026-12-02",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-17",
       "resolved_on": null,
-      "status_note": "Continuing. On Dec. 16, Del City High School in Oklahoma canceled classes after a threat came in through the 911 system. Police found no devices and said the call matched a wave of hoax threats against Oklahoma schools (News 9).",
+      "status_note": "Continuing. On Dec. 17, New Braunfels High School in Texas was evacuated after phoned bomb and active-shooter threats that police called a swatting call; nothing was found (Herald-Zeitung). Police have not linked it to the other incidents.",
       "briefing": "Since early December, schools in several states have received emailed or phoned bomb threats and \"swatting\" calls. Police have found no explosives in any case, but schools have evacuated or closed. Threats have included emailed messages to Islamic schools and mosques and phoned threats to public schools. Districts should be ready to assess and respond to a threat with law enforcement.",
       "facts": [
         "Dec. 2–3: emailed threats against North Carolina mosques closed two Islamic schools. Police called them not credible. FBI Charlotte reported an increase in swatting.",
@@ -1362,6 +1559,7 @@
         "Dec. 14: phoned threats evacuated schools in Dixon, Ill. (police called it swatting) and Cameron Parish, La. The Louisiana sheriff's office said numerous school systems statewide received the same or similar call.",
         "Dec. 15: Hollis, Cheyenne, Shattuck, Erick and Laverne public schools in western Oklahoma evacuated or locked down after bomb threats and threatening calls. All sites were cleared. Officials said other Oklahoma schools received similar calls and have not said whether the threats are connected (News 9).",
         "Dec. 16: Del City High School (Mid-Del Public Schools, Okla.) canceled classes after a 911 threat claiming explosives were on campus. Police said the call came from an out-of-state area code, found no devices, and said there was \"no credible threat.\" The superintendent said the district believed the threat was part of a swatting trend across Oklahoma schools (News 9).",
+        "Dec. 17: New Braunfels High School (New Braunfels ISD, Texas) received a call at about 9:20 a.m. CT (10:20 a.m. ET) claiming bombs and an active shooter on campus, and a similar call about 30 minutes later. The school was evacuated and students were reunified with families off site. Police and explosive-detection teams found no devices or weapons, called it a swatting call, and said the caller may have hidden their location (Herald-Zeitung). Police have not linked it to the other incidents listed here.",
         "Senders have claimed affiliation with groups. These claims are unverified."
       ],
       "stated_cause": "Police in each case: hoax threats. Senders and callers have not been identified.",
@@ -1425,9 +1623,17 @@
         {
           "date": "2026-12-16",
           "text": "Del City High School in Oklahoma cancels classes after a 911 bomb threat; police find nothing and link the call to a wave of hoax threats against Oklahoma schools (News 9)."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "New Braunfels High School in Texas evacuates after phoned bomb and active-shooter threats; police find nothing and call it swatting (Herald-Zeitung)."
         }
       ],
       "sources": [
+        {
+          "title": "New Braunfels Herald-Zeitung (Dec. 17)",
+          "url": "https://herald-zeitung.com/news/bomb-active-shooter-threats-at-new-braunfels-high-school-determined-to-be-swatting/article_572a84cf-2405-4d36-b641-2c3699095372.html"
+        },
         {
           "title": "News 9 (Del City, Dec. 16)",
           "url": "https://www.news9.com/oklahoma-city-news/del-city-high-school-cancels-classes-school-threat"
@@ -1454,7 +1660,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-17"
+      "changed_on": "2026-12-18"
     },
     {
       "id": "silver-creek-school-corporation-2026-12-14",
@@ -1569,16 +1775,19 @@
       "severity": 3,
       "severity_why": "3 Moderate: one district's systems disrupted; other districts are not directly affected, but it shows attackers are actively targeting schools.",
       "started": "2026-12-10",
-      "date_text": "From Dec. 10, 2026; ongoing as of last report",
+      "date_text": "From Dec. 10, 2026; Wi-Fi being restored building by building as of Dec. 15; ongoing",
       "added": "2026-12-10",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-15",
       "resolved_on": null,
-      "status_note": "As of Dec. 14, phones worked but Wi-Fi was still down, and end-of-semester tests on Dec. 16–18 were expected to go ahead without internet (district spokeswoman, via WOSU).",
-      "briefing": "Worthington City Schools in Ohio detected \"suspicious activity\" on Dec. 10, locked down its systems and is investigating with outside experts. Wi-Fi has been down, staff email was limited, and family portals may have been unavailable. The district has not said whether it was a cyberattack, and says it will notify people directly if personal information was affected.",
+      "status_note": "As of Dec. 15, the district was restoring Wi-Fi building by building, a process it expected to take a few days, and was wiping and reimaging more than 500 staff Windows computers (district, via NBC4). Whether personal information was compromised is still under investigation.",
+      "briefing": "Worthington City Schools in Ohio detected \"suspicious activity\" on Dec. 10, locked down its systems and is investigating with outside experts. Wi-Fi has been down, staff email was limited, and family portals may have been unavailable. The district is now restoring Wi-Fi one building at a time and has collected more than 500 staff Windows computers to wipe and reimage; it says student devices were not affected. The district has not said whether it was a cyberattack, and says it will notify people directly if personal information was affected.",
       "facts": [
         "The district is working with a third-party firm (Yahoo News).",
         "IT staff \"locked down the system\" after the suspicious activity; law enforcement may become involved (WOSU).",
         "A forensic team is working to determine scope; the district will notify affected people directly if personal information was involved (WOSU).",
+        "The district is restoring Wi-Fi building by building and expected it to take a few days (district, via NBC4, Dec. 15).",
+        "More than 500 Windows-based staff computers were collected to be wiped and reimaged before being returned. Student devices were not affected, and students who kept their district device can use it at home (district, via NBC4).",
+        "High school final exams went ahead as scheduled, with offline materials (NBC4).",
         "Winter break begins after Dec. 18 (district spokeswoman, via WOSU)."
       ],
       "stated_cause": "The district said: \"suspicious activity\" detected. Has not said whether it is a cyberattack.",
@@ -1637,9 +1846,17 @@
         {
           "date": "2026-12-14",
           "text": "Wi-Fi still down; final exams expected to proceed without internet; forensic review of scope continues (WOSU)."
+        },
+        {
+          "date": "2026-12-15",
+          "text": "District begins restoring Wi-Fi building by building and is reimaging more than 500 staff Windows computers; student devices not affected (NBC4)."
         }
       ],
       "sources": [
+        {
+          "title": "NBC4 via Yahoo News (Dec. 15)",
+          "url": "https://www.yahoo.com/news/articles/worthington-city-schools-working-restore-003000459.html"
+        },
         {
           "title": "WOSU (Dec. 14)",
           "url": "https://www.wosu.org/higher-education-and-k-12-education/2026-12-14/worthington-city-schools-second-area-district-to-report-network-outage-from-suspicious-activity"
@@ -1650,7 +1867,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-18"
     },
     {
       "id": "upper-arlington-schools-2026-12-08",
@@ -1668,13 +1885,14 @@
       "started": "2026-12-08",
       "date_text": "From about Dec. 8, 2026; ongoing",
       "added": "2026-12-08",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-15",
       "resolved_on": null,
-      "status_note": "Phone service restored Dec. 14; temporary cell numbers remain as a backup. The status of other online services has not been reported (WOSU).",
-      "briefing": "Upper Arlington Schools in Ohio lost district phones and many online services in what its superintendent called a cyber incident that may be related to a cyberattack. Classes continued with adjustments, and fire alarms and door security kept working. Phone service returned on Dec. 14.",
+      "status_note": "Phone service restored Dec. 14. As of Dec. 15, the district reported progress in its investigation but Wi-Fi had not yet been restored (district, via NBC4).",
+      "briefing": "Upper Arlington Schools in Ohio lost district phones and many online services in what its superintendent called a cyber incident that may be related to a cyberattack. Classes continued with adjustments, and fire alarms and door security kept working. Phone service returned on Dec. 14, but Wi-Fi was still down as of Dec. 15.",
       "facts": [
         "Each building received a temporary cell phone number from Dec. 10 (WOSU).",
         "Phone service was restored on Dec. 14 (WOSU).",
+        "As of Dec. 15, the district said its investigation was progressing but Wi-Fi had not yet been restored (NBC4).",
         "It is not known whether this incident is related to the one at nearby Worthington City Schools (WOSU).",
         "The city added police at schools on Dec. 9 at the district's request (DysruptionHub, citing the district).",
         "The district says it will tell families if student or staff data was affected."
@@ -1736,9 +1954,17 @@
         {
           "date": "2026-12-14",
           "text": "Phone service restored; temporary cell numbers kept as a backup (WOSU)."
+        },
+        {
+          "date": "2026-12-15",
+          "text": "District reports progress in its investigation; Wi-Fi still not restored (NBC4)."
         }
       ],
       "sources": [
+        {
+          "title": "NBC4 via Yahoo News (Dec. 15)",
+          "url": "https://www.yahoo.com/news/articles/worthington-city-schools-working-restore-003000459.html"
+        },
         {
           "title": "WOSU (Dec. 14)",
           "url": "https://www.wosu.org/higher-education-and-k-12-education/2026-12-14/worthington-city-schools-second-area-district-to-report-network-outage-from-suspicious-activity"
@@ -1749,7 +1975,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-18"
     },
     {
       "id": "jennings-county-school-corporation-2026-12-06",
