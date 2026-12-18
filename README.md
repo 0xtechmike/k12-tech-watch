@@ -14,7 +14,7 @@ Read [About and policies](https://edtechsecuritywatcher.netlify.app/about.html) 
 
 1. **Research (AI).** Every morning a GitHub Actions job runs Claude with web search, following [`scripts/daily_prompt.md`](scripts/daily_prompt.md). It can read the project and the web and edit only `public/data/incidents.json`. It has no shell, no git credentials and no access to secrets.
 2. **Check and publish (no AI).** A second job runs [`scripts/prepare_publish.py`](scripts/prepare_publish.py), which applies every rule in [`scripts/check_data.py`](scripts/check_data.py) and confirms that nothing else changed. Only then does it commit the day's update. If anything fails, nothing is published.
-3. **Serve.** Netlify serves only the `public/` folder. The page builds everything from the data file as plain text, and strict security headers in [`netlify.toml`](netlify.toml) block outside scripts.
+3. **Serve.** Netlify serves only the `public/` folder. The page builds everything from the data file as plain text, and strict security headers in [`netlify.toml`](netlify.toml) block outside scripts other than Google Tag Manager, which counts visits.
 
 The requirements are written as specifications in [`openspec/`](openspec/).
 
