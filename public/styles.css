@@ -128,6 +128,34 @@ p { margin: 0; }
 /* QR code for showing the site on a projector; always dark on white so phones can read it in dark mode too. */
 .site-qr { display: block; width: 84px; height: 84px; background: #fff; border-radius: 4px; padding: 3px; }
 @media (max-width: 44rem) { .site-qr { display: none; } }
+/* Menu button: phones only, and only when JavaScript can open it */
+.nav-toggle {
+  display: none; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.55rem 1rem;
+  font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 4px;
+}
+.nav-toggle:hover { color: var(--link); border-color: var(--link); }
+.nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { display: block; width: 1.1rem; height: 2px; background: currentColor; transition: transform 0.15s, background-color 0.15s; }
+.nav-toggle-icon { position: relative; }
+.nav-toggle-icon::before, .nav-toggle-icon::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-icon::before { top: -6px; }
+.nav-toggle-icon::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 44rem) {
+  .js-nav .site-header .wrap { flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1rem; }
+  .js-nav .site-header .wrap > div:first-child { flex: 1 1 0; min-width: 0; }
+  .js-nav .nav-toggle { display: inline-flex; flex-shrink: 0; }
+  .js-nav .header-actions { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
+  .js-nav .header-actions.is-open { display: flex; }
+  .js-nav .header-actions .site-nav { flex-direction: column; }
+  .js-nav .header-actions .site-nav a { justify-content: flex-start; }
+}
+@media (forced-colors: active) {
+  .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { forced-color-adjust: none; background: ButtonText; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
+}
 
 .stale { background: var(--banner-bg); color: var(--banner-ink); padding: 0.7rem 0; font-weight: 700; }
 
@@ -368,9 +396,9 @@ p { margin: 0; }
 .defs dd { margin: 0.25rem 0 0; color: var(--muted); }
 .defs .badge { font-size: 1.05rem; }
 
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .theme-track, .theme-knob { transition: none; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .theme-track, .theme-knob, .nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { transition: none; } }
 @media print {
-  .site-header nav, .controls, .copy, .back, .skip, .jump, .theme-toggle { display: none; }
+  .site-header nav, .controls, .copy, .back, .skip, .jump, .theme-toggle, .nav-toggle { display: none; }
   body { background: #fff; color: #000; }
   .draft { break-inside: avoid; }
   .draft-toggle { display: none; }
