@@ -1,6 +1,255 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "incidents": [
+    {
+      "id": "barracuda-email-security-gateway-2026-12-16",
+      "title": "Barracuda Email Security Gateway: exploited flaw (CVE-2026-151754) gives attackers full control of appliances",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: an actively exploited flaw in Barracuda's email security appliances, which some districts use to filter school email. An attacker who has not signed in can take full (root) control of the device, and CISA gave federal agencies three days to fix it.",
+      "started": "2026-12-16",
+      "date_text": "Disclosed and patched Dec. 16, 2026; added to CISA's catalog Dec. 17; ongoing",
+      "added": "2026-12-18",
+      "last_updated": "2026-12-17",
+      "resolved_on": null,
+      "status_note": "Barracuda says it has seen exploitation on a limited number of appliances and has pushed a patch automatically to appliances with automatic patching turned on (Barracuda). CISA set a Dec. 20 deadline for federal agencies and requires them to check affected devices for compromise (CISA).",
+      "briefing": "Barracuda Networks says attackers are exploiting a critical flaw in the web interface of its Email Security Gateway (ESG), an appliance that filters incoming and outgoing email. An attacker who can reach the web interface can run commands with full control of the appliance without signing in. In the attacks Barracuda investigated, attackers installed hidden files that stay on the device and deleted log entries. Barracuda says installing the patch does not remove anything an attacker already planted, so districts that run an ESG should both patch and check for compromise.",
+      "facts": [
+        "CVE-2026-151754 is rated Critical (CVSS 9.2). Barracuda says: \"We have identified exploitation activity affecting a limited number of ESG appliances\" (Barracuda).",
+        "In the activity Barracuda investigated, attackers gained root access, installed persistent malicious files and removed log entries (Barracuda).",
+        "Affected: firmware 9.4.x, 9.3.x and 9.2.x, fixed by patch BNSF-40690; and 9.1.x and earlier, which must be upgraded to firmware 9.4.0.033 (Barracuda).",
+        "Barracuda says the patch was deployed automatically to appliances with automatic patching turned on. Others must apply it by hand (Barracuda).",
+        "Earlier patches for two other exploited ESG flaws (CVE-2026-116606 and CVE-2026-111560) do not fix this one (Barracuda). SecurityWeek describes it as the third exploited ESG flaw since November.",
+        "Barracuda lists only general signs of compromise: unexpected files, unexpected scheduled tasks or unexplained gaps in appliance logs. It says it is contacting customers whose appliances show signs of compromise (Barracuda).",
+        "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 17 and requires federal agencies to perform forensic triage on affected devices (CISA).",
+        "Barracuda has not said who is behind the attacks. No education-sector victims have been named."
+      ],
+      "stated_cause": "Barracuda: an operating-system command injection flaw in the ESG web interface, triggered by crafted content planted in the appliance's logs. Attackers have not been identified.",
+      "affected": "Barracuda Email Security Gateway appliances on firmware before 9.4.0.033 or without patch BNSF-40690. Attacks require access to the appliance's web interface.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If an email gateway was compromised and student or staff data in email may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's catalog deadlines and forensic-triage requirements bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts, and CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Find out whether you, a managed-service provider or your regional service agency runs a Barracuda Email Security Gateway appliance.",
+        "Confirm the appliance shows patch BNSF-40690 or firmware 9.4.0.033 or later. Turn on automatic patching if it is off.",
+        "Make sure the appliance's web interface can be reached only from trusted internal networks, not the internet.",
+        "Check for compromise even after patching: look for unexpected files, scheduled tasks or gaps in the appliance's logs, and contact Barracuda support for detailed indicators.",
+        "If you find signs of compromise, involve your cyber insurer, and consider changing passwords for any accounts the appliance uses to connect to your email system."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: email filtering security update (use if you run a Barracuda email appliance)",
+          "body": "Subject: Security update to district email filtering\n\nHello,\n\nWe are applying an urgent security update to the system that filters district email, in response to a vulnerability that attackers are actively using. You may notice brief email delays on [date/time].\n\nPlease stay alert for suspicious messages, do not open unexpected attachments or links, and report anything unusual to [help desk contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: email security update (use if families ask)",
+          "body": "Subject: Update on district email security\n\nDear families and community members,\n\nA security company that makes email filtering equipment used by organizations worldwide has warned about a flaw that attackers are using. We have [confirmed we are not affected / applied the company's security update]. [We have found no sign that district systems were affected. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. As always, be cautious with unexpected messages that ask for passwords or payments. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-16",
+          "text": "Barracuda publishes its advisory, confirms exploitation on a limited number of appliances, and releases patch BNSF-40690."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "CISA adds CVE-2026-151754 to its Known Exploited Vulnerabilities catalog, with a Dec. 20 federal deadline and required forensic triage."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Barracuda security advisory",
+          "url": "https://trust.barracuda.com/security/cve-2026-151754"
+        },
+        {
+          "title": "CISA alert (Dec. 17)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "SecurityWeek",
+          "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-18"
+    },
+    {
+      "id": "apptegy-2026-12-10",
+      "title": "Apptegy: security incident at school website provider affects district web forms",
+      "status": "ADDRESSING",
+      "sector": "Edtech / school websites",
+      "region": "U.S.; confirmed in one Florida district so far",
+      "scope": "national",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: K-12 relevant because Apptegy provides websites and apps for many school districts, but school impact is limited and unconfirmed. Only one district has publicly reported affected forms, and it is not yet known whether personal information was accessed.",
+      "started": "2026-12-10",
+      "date_text": "Activity detected Dec. 10, 2026; district notice Dec. 15; reported Dec. 17",
+      "added": "2026-12-18",
+      "last_updated": "2026-12-17",
+      "resolved_on": null,
+      "status_note": "According to the School District of DeSoto County (Fla.), Apptegy says it contained the activity and secured its systems, and the investigation is ongoing (WWSB, citing the district's notice). Apptegy has not published a public statement that we could find.",
+      "briefing": "Apptegy, a company that builds websites, mobile apps and messaging tools for school districts, detected unauthorized activity by an outside party on Dec. 10, according to a Florida district's notice to families reported by WWSB. The School District of DeSoto County said two forms on its Apptegy-hosted website were affected: its \"Begin Enrollment Process\" form and its \"Contact Us\" form. The notice did not say whether any personal information was accessed, how many people were affected, or how the activity happened. Districts that use Apptegy should ask the company whether their sites or forms were involved.",
+      "facts": [
+        "Apptegy detected unauthorized activity by an outside party on Dec. 10 and \"contained the activity and secured its systems,\" according to the district's notice (WWSB).",
+        "The district's Dec. 15 notice to families says two website forms were affected: \"Begin Enrollment Process\" and \"Contact Us\" (WWSB).",
+        "The notice did not say whether personal information was accessed or exposed, how many people may be affected, or how the activity occurred (WWSB).",
+        "The district says it is working with Apptegy and will share more information with those affected (WWSB).",
+        "No other districts have publicly reported being affected, and Apptegy has not published a statement that we could find. Whether other customers' sites or forms were involved is not yet known."
+      ],
+      "stated_cause": "Apptegy, as relayed by the district: unauthorized activity by an outside party. How it happened has not been stated.",
+      "affected": "Website forms hosted by Apptegy; at the School District of DeSoto County, an enrollment form and a contact form. Whether personal information was accessed is not yet known.",
+      "reporting": {
+        "summary": "If a vendor confirms that student or family information submitted through your forms was accessed, state student-data and breach-notification laws and your vendor contract may set notice duties and timelines. Requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "New York (example)",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations set timelines for educational agencies to report breaches of student data to the NYSED Chief Privacy Officer and notify affected parents.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "If you use Apptegy for your website or app, ask your account contact in writing whether your sites or forms were involved, what data was in them, and when you will receive findings.",
+        "List the forms on your website that collect student or family information, such as enrollment, registration or contact forms, and what each one collects.",
+        "Remove or disable old forms you no longer need, and avoid collecting sensitive information through public web forms.",
+        "Check your vendor contract and data privacy agreement for breach-notice timelines."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: website provider security incident (use if you use Apptegy)",
+          "body": "Subject: Security incident at our website provider\n\nHello,\n\nOur website provider, [vendor name], has reported a security incident involving some school district websites. We have asked the company whether our site and forms were involved and will share what we learn.\n\nIf families ask, please refer them to [school office or communications contact]. Do not speculate about what information may have been involved.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: website provider security incident (use only if your provider confirms your district was affected)",
+          "body": "Subject: Security incident at our website provider\n\nDear families,\n\nThe company that hosts our district website, [vendor name], has told us it found unauthorized activity on its systems on [date]. It says it has contained the activity. The company has told us that [affected forms] on our website were involved. [It has not yet determined whether any personal information was accessed. / Describe confirmed information.]\n\nWe are working with the company and will contact you directly if your information is confirmed to be involved. You do not need to take any action right now. Questions can go to [school office or communications contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Apptegy detects unauthorized activity by an outside party, according to a district notice."
+        },
+        {
+          "date": "2026-12-15",
+          "text": "The School District of DeSoto County (Fla.) tells families two of its website forms were affected."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "WWSB reports the district's notice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WWSB (ABC7 Sarasota)",
+          "url": "https://www.mysuncoast.com/2026/12/17/desoto-county-school-district-says-2-website-forms-affected-by-apptegy-security-incident/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-18"
+    },
+    {
+      "id": "north-syracuse-central-school-district-2026-12-17",
+      "title": "North Syracuse Central School District (N.Y.): network outage during security patching closes schools for a day",
+      "status": "RESOLVED",
+      "sector": "K-12 district",
+      "region": "New York",
+      "scope": "state",
+      "states": [
+        "NY"
+      ],
+      "k12_relevant": true,
+      "severity": 2,
+      "severity_why": "2 Low: indirect effect on other schools. One district closed for a day after an equipment failure, not a cyberattack, but it shows how urgent patching can cause outages.",
+      "started": "2026-12-17",
+      "date_text": "Equipment failed during overnight work Dec. 16–17, 2026; schools closed Dec. 17; systems restored about 1:20 p.m. ET Dec. 17; schools reopened Dec. 18",
+      "added": "2026-12-18",
+      "last_updated": "2026-12-17",
+      "resolved_on": "2026-12-17",
+      "status_note": "Systems were restored by 1:20 p.m. ET on Dec. 17, and the district found no evidence of a cyberattack or data compromise (CNY Central, citing the district).",
+      "briefing": "North Syracuse Central School District, near Syracuse, N.Y., first delayed and then closed schools on Thursday, Dec. 17, after an internet outage knocked out building security, phones and other critical systems. The superintendent said a piece of equipment failed during overnight work on Wednesday while the technology team was installing a cybersecurity patch for a newly identified weakness. The district said it found no evidence of a cyberattack and no sign that student, staff or family data was compromised. Systems were restored that afternoon, and schools were set to reopen Friday.",
+      "facts": [
+        "The outage affected internet access, building security, phone systems and district communications (CNY Central).",
+        "The superintendent said a piece of hardware failed during overnight work while the technology team installed a cybersecurity patch (CNY Central). The district has not said which product was being patched.",
+        "The district first announced a two-hour delay, then closed schools, citing \"no clear timeline for restoring service before the start of the school day\" (CNY Central, quoting the superintendent).",
+        "The district said it found no evidence of a cyberattack and no sign that data was compromised (CNY Central).",
+        "Systems were restored by 1:20 p.m. ET on Dec. 17, and schools were scheduled to reopen Dec. 18 (CNY Central)."
+      ],
+      "stated_cause": "Superintendent: a hardware failure during overnight installation of a cybersecurity patch. The district says no cyberattack was detected.",
+      "affected": "District internet, building security, phones and communications for most of one school day. No data compromise was found, according to the district.",
+      "reporting": {
+        "summary": "The district reports no cyberattack or data exposure. An outage alone generally does not trigger breach notification, but requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy, breach-notification and cyber-incident reporting rules vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Before urgent overnight patching of core network equipment, confirm you have a tested rollback plan, spare hardware or vendor support available, and a deadline for deciding on delays or closures.",
+        "Make sure building security and phone systems have a fallback if the data network goes down.",
+        "Keep a way to reach families, such as a mass-notification service hosted off your network, that works during an internal outage.",
+        "Schedule major firewall and network updates for times with the most recovery margin before the school day, when you can."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: planned overnight network maintenance",
+          "body": "Subject: Overnight network maintenance on [date]\n\nHello,\n\nThe technology team will install urgent security updates on district network equipment overnight on [date]. We expect services to be back before the school day. If anything is still down when you arrive, follow [building outage procedures] and contact [help desk contact].\n\nWe will send any delay or closure decision by [time] through [notification method].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: technology outage (use if an outage affects the school day)",
+          "body": "Subject: Technology outage at [district name]\n\nDear families,\n\nThis morning, a technology outage affected [affected systems, such as phones and internet] across the district. It was caused by [cause, for example an equipment failure during scheduled maintenance]. [We have found no sign of a cyberattack and no sign that student, staff or family information was affected.]\n\n[Schools are on a delay / closed / open as normal.] We will share an update by [time]. Questions can go to [school office contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-17",
+          "text": "Equipment fails during overnight patching; the district delays, then closes schools. Systems are restored by 1:20 p.m. ET, and the district says no cyberattack was detected. Marked resolved."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CNY Central",
+          "url": "https://cnycentral.com/news/local/internet-outage-closes-north-syracuse-schools-as-140m-capital-project-vote-continues"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-18"
+    },
     {
       "id": "palo-alto-networks-2026-12-09",
       "title": "Palo Alto Networks firewalls: exploited SAML sign-in flaw (CVE-2026-0342) can crash GlobalProtect VPN",
@@ -524,7 +773,7 @@
     },
     {
       "id": "cisa-kev-2026-12-15",
-      "title": "CISA flags exploited flaws in Windows web servers (IIS2Bleed), VMware vCenter and FortiWeb",
+      "title": "CISA flags exploited flaws in Windows web servers (IIS2Bleed), VMware vCenter, FortiWeb and Drupal websites",
       "status": "LIVE",
       "sector": "Government advisory",
       "region": "U.S. and worldwide",
@@ -534,22 +783,24 @@
       "severity": 5,
       "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
       "started": "2026-12-15",
-      "date_text": "Catalog additions Dec. 15 and Dec. 16, 2026",
+      "date_text": "Catalog additions Dec. 15, 16 and 17, 2026",
       "added": "2026-12-16",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-17",
       "resolved_on": null,
-      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15 and 22 on Dec. 16 to its Known Exploited Vulnerabilities catalog (CISA).",
-      "briefing": "On Dec. 15 and 16, CISA added 24 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console and Google Chrome. The Cisco firewall flaw in the same batch is tracked in its own entry. Districts should check whether they run these products and patch internet-facing systems first.",
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16 and 3 on Dec. 17 to its Known Exploited Vulnerabilities catalog, including a Drupal flaw that can expose restricted website data (CISA).",
+      "briefing": "From Dec. 15 to 17, CISA added 27 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall and Barracuda email gateway flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
       "facts": [
         "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
         "VMware vCenter Server (CVE-2026-123903): an authentication bypass added Dec. 15. Broadcom fixed it in late November; fixed versions include vCenter 9.1.2 and 9.0.2.0300 (CISA, Field Effect).",
         "Fortinet FortiWeb (CVE-2026-142383): a path-traversal flaw in the web application firewall (CISA). Check Fortinet's advisory for fixed versions.",
         "Veeam Service Provider Console (CVE-2026-58072 and -58073): fixed in version 9.3.0.35057 in August. Veeam Backup & Replication is not affected (CISA, Veeam).",
+        "Drupal core (CVE-2026-154269), added Dec. 17: the JSON:API module does not properly check access to restricted data, so an attacker who has not signed in can read it. Drupal rates it Critical, says \"this issue is being exploited in the wild,\" and fixed it Dec. 16 in versions 12.0.1, 11.5.1, 11.4.15 and 10.6.24. Sites without the JSON:API module are not vulnerable (CISA, Drupal).",
+        "Ping Identity PingAM (CVE-2026-133146), added Dec. 17: affects some self-hosted sign-in deployments with self-service registration exposed (CISA).",
         "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
         "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
       ],
       "stated_cause": "CISA: evidence of active exploitation. Attackers have not been named.",
-      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; and other listed products.",
+      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; Drupal websites with the JSON:API module; Ping Identity PingAM; and other listed products.",
       "reporting": {
         "summary": "This is guidance, not an incident. If a system was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel.",
         "items": [
@@ -572,6 +823,7 @@
         "Update VMware vCenter to a fixed release and make sure vCenter is not reachable from the internet.",
         "If you use FortiWeb, apply Fortinet's fix and restrict access to its management interface.",
         "Ask managed-service providers that use Veeam Service Provider Console to confirm they run version 9.3 or later.",
+        "If your district or school websites run on Drupal, ask your web team or website vendor to confirm the Dec. 16 Drupal security update is installed, or that the JSON:API module is turned off.",
         "Compare the full CISA list with your inventory, including Chrome and Apple devices."
       ],
       "draft_comms": [
@@ -594,9 +846,21 @@
         {
           "date": "2026-12-16",
           "text": "CISA adds 22 more flaws, including Windows HTTP.sys (IIS2Bleed), Cisco ASA/FTD, FortiWeb and Veeam Service Provider Console."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "CISA adds three more flaws: Drupal core (JSON:API data exposure), Ping Identity PingAM and Barracuda Email Security Gateway. The Barracuda flaw is tracked in its own entry."
         }
       ],
       "sources": [
+        {
+          "title": "CISA alert (Dec. 17)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "Drupal security advisory SA-CORE-2026-020",
+          "url": "https://classic.drupal.org/sa-core-2026-020"
+        },
         {
           "title": "CISA alert (Dec. 16)",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
@@ -622,8 +886,8 @@
           "url": "https://www.veeam.com/kb4893"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-16"
+      "change": "updated",
+      "changed_on": "2026-12-18"
     },
     {
       "id": "college-board-2026-11-27",
