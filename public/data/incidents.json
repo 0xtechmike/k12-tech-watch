@@ -1,6 +1,411 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "incidents": [
+    {
+      "id": "mitel-micollab-2026-12-02",
+      "title": "Mitel MiCollab and MiVoice Business: eight exploited flaws in phone and collaboration servers",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: actively exploited flaws in Mitel's MiCollab collaboration server, part of the Mitel phone systems some districts run. Some can be used without signing in, attackers have used them to steal domain credentials, and CISA gave federal agencies three days to fix them.",
+      "started": "2026-12-02",
+      "date_text": "Advisory first issued Dec. 2, 2026; fixes and exploitation details published Dec. 17; added to CISA's catalog Dec. 18; ongoing",
+      "added": "2026-12-19",
+      "last_updated": "2026-12-18",
+      "resolved_on": null,
+      "status_note": "Mitel has released fixed versions and confirms eight flaws are being exploited (Mitel). CISA added all eight to its Known Exploited Vulnerabilities catalog on Dec. 18 with a Dec. 21 federal deadline (The Hacker News, CISA).",
+      "briefing": "Mitel says attackers are exploiting eight flaws in MiCollab, a server that adds conferencing, voicemail and softphone features to Mitel phone systems, and in the MiVoice Business virtual instance. Some of the flaws let an attacker who has not signed in run commands on the server. Security firm Lupovis says one attacker used them to plant hidden web pages on servers and harvest domain sign-in credentials and data. Mitel first warned customers on Dec. 2 and published fixed versions with full details on Dec. 17. Districts that run Mitel phone systems, or whose phone vendor runs one for them, should confirm MiCollab is updated and check for signs of compromise.",
+      "facts": [
+        "Mitel confirms active exploitation of eight flaws: CVE-2026-146888, -146879, -146868, -146859, -146857, -155111, -155112 and -155117. It says chaining them \"can significantly amplify their impact\" (Mitel).",
+        "The most serious include an unauthenticated command-injection flaw in the conferencing component (CVE-2026-146888, CVSS 9.0) and a file-upload flaw rated 9.9 that requires sign-in (The Hacker News).",
+        "Affected: MiCollab 10.3 (10.3.0.18) and earlier, and MiVoice Business Solution Virtual Instance R2.1.0.9-5 and earlier. Fixed: MiCollab 10.3 HF1 (10.3.0.105) or later, and MiVB SVI R2.1.0.9-6 or later. Products past end of support are not covered (Mitel).",
+        "Mitel says its extra hardening measures, which restrict some interfaces from untrusted networks, affect service, so they should be weighed before use (Mitel).",
+        "Lupovis says an attacker used the conferencing component to plant web shells (hidden pages that give remote control) and harvest domain credentials and data. Lupovis says the mapping of specific flaws to this activity is its own reading, not Mitel's (The Hacker News).",
+        "Mitel also fixed seven other flaws, several rated 9.8 to 10.0, that it says are not known to be exploited (The Hacker News).",
+        "CISA added the eight exploited flaws to its Known Exploited Vulnerabilities catalog on Dec. 18 (CISA), with a Dec. 21 deadline for federal agencies (The Hacker News).",
+        "No education-sector victims have been named."
+      ],
+      "stated_cause": "Mitel: multiple flaws in MiCollab, including command injection, hard-coded credentials and unrestricted file upload. Attackers have not been publicly identified.",
+      "affected": "Mitel MiCollab 10.3 (10.3.0.18) and earlier; MiVoice Business Solution Virtual Instance R2.1.0.9-5 and earlier.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a MiCollab server was compromised and staff credentials, voicemail or other data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's catalog deadlines bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts, and CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Find out whether your district, your phone vendor or your regional service agency runs Mitel MiCollab or a MiVoice Business virtual instance.",
+        "Upgrade to MiCollab 10.3 HF1 (10.3.0.105) or MiVB SVI R2.1.0.9-6 or later, starting with any server reachable from the internet.",
+        "If you can't upgrade right away, ask your Mitel partner about the hardening measures in Mitel's advisory, and plan for the service impact Mitel describes.",
+        "Check for compromise even after upgrading: look for unexpected files in the conferencing upload folders and unexplained sign-ins, using the guidance from Mitel or your partner.",
+        "If you find signs of compromise, reset domain passwords for accounts the server uses, involve your cyber insurer, and replace end-of-support Mitel servers that receive no fix."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: phone system security update (use if you run Mitel MiCollab)",
+          "body": "Subject: Security update to the district phone system\n\nHello,\n\nWe are applying an urgent security update to part of the district phone system in response to a vulnerability that attackers are actively using. Voicemail, conferencing or softphone features may be briefly unavailable on [date/time]. Desk phones and emergency calling [will / will not] be affected.\n\nIf you have trouble afterward, contact [help desk contact]. Please also report any unexpected sign-in prompts or password-reset messages.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: phone system maintenance (use if school phone lines will be interrupted)",
+          "body": "Subject: Brief interruptions to school phone service\n\nDear families,\n\nWe are applying urgent security updates to our school phone system in response to a vulnerability affecting organizations worldwide. You may notice brief interruptions to school phone lines or voicemail on [date/time]. If you need to reach a school during that time, please use [alternate contact method].\n\n[We have found no sign that district systems were affected. / We are reviewing our systems and will share any confirmed information.] No action is needed from you.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-02",
+          "text": "Mitel issues advisory MISA-2026-0015 warning of exploited flaws in MiCollab and MiVB SVI, without technical details."
+        },
+        {
+          "date": "2026-12-10",
+          "text": "Mitel updates its advisory for compatibility with a revised MiCollab hardening script."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "Mitel publishes fixed versions and details, and confirms exploitation of eight flaws."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "CISA adds the eight flaws to its Known Exploited Vulnerabilities catalog with a Dec. 21 federal deadline; Lupovis reports attackers harvesting domain credentials. Added to this site Dec. 19."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Mitel security advisory MISA-2026-0015",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+        },
+        {
+          "title": "CISA alert (Dec. 18)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-19"
+    },
+    {
+      "id": "sonicwall-sma-1000-2026-12-17",
+      "title": "SonicWall SMA 1000 remote-access appliances: sign-in bypass flaw (CVE-2026-152654) with suspected exploitation attempts",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 4,
+      "severity_why": "4 High: likely data exposure. On unpatched SonicWall SMA 1000 remote-access appliances, an attacker who has not signed in can read the device's configuration and may take control of it, and SonicWall reports suspected exploitation attempts. Exploitation has not been confirmed, and SMA 1000 is less common in districts than SonicWall's smaller SMA 100 line, which is not affected.",
+      "started": "2026-12-17",
+      "date_text": "Disclosed Dec. 17, 2026; government alerts Dec. 18; ongoing",
+      "added": "2026-12-19",
+      "last_updated": "2026-12-18",
+      "resolved_on": null,
+      "status_note": "A fix is available. SonicWall says it is aware of suspected exploitation attempts but has not confirmed that customer systems were compromised (SonicWall, via The Hacker News). France's national cyber agency issued an alert on Dec. 18 (CERT-FR).",
+      "briefing": "SonicWall has disclosed a critical flaw in the management console of its SMA 1000 Series appliances, which give staff secure remote access to internal systems. An attacker who has not signed in and can reach the management interface can read the appliance's configuration; where SSH (remote command access) is reachable, the attacker may be able to take control of the device. SonicWall says it is aware of suspected exploitation attempts. Districts that run an SMA 1000 appliance should update now and make sure the management interface is not reachable from the internet.",
+      "facts": [
+        "CVE-2026-152654 is rated 9.8 (Critical). SonicWall says it \"has been made aware of suspected exploitation attempts targeting this vulnerability\"; exploitation affecting customer systems is not confirmed (The Hacker News).",
+        "Affected: SMA 1000 models 6210, 7210 and 8200v on firmware 12.4.x before 12.4.3-04052. Fixed: 12.4.3-04052 (platform-hotfix) or later. Devices on 12.5.0-03082 are not affected (The Hacker News, CERT-FR).",
+        "SonicWall SMA 100 Series appliances are not affected (The Hacker News).",
+        "Workaround until patched: restrict management access to trusted administrator networks, and limit SSH to specific administrator addresses (The Hacker News).",
+        "Signs of compromise SonicWall lists include unexpected configuration exports, unknown SSH authorized keys and SSH sign-ins from unfamiliar addresses (The Hacker News).",
+        "SonicWall's advisory is SNWLID-2026-0024 (CERT-FR). As of Dec. 18, the flaw had not been added to CISA's Known Exploited Vulnerabilities catalog.",
+        "No education-sector victims have been named."
+      ],
+      "stated_cause": "SonicWall: an authentication bypass in the SMA 1000 management console REST API. Attackers have not been identified.",
+      "affected": "SonicWall SMA 1000 Series (6210, 7210, 8200v) on firmware 12.4.x before 12.4.3-04052. SMA 100 Series not affected.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a remote-access appliance was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Find out whether your district, a managed-service provider or your regional service agency runs a SonicWall SMA 1000 appliance (models 6210, 7210 or 8200v).",
+        "Update to firmware 12.4.3-04052 or later.",
+        "Make sure the management console and SSH can be reached only from trusted administrator networks, not the internet.",
+        "Check for the signs of compromise SonicWall lists: unexpected configuration exports, unknown SSH keys and SSH sign-ins from unfamiliar addresses.",
+        "If you find signs of compromise, change passwords and keys stored in the appliance's configuration, and contact your cyber insurer."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: possible remote-access interruption for security updates (use if you run SonicWall SMA 1000)",
+          "body": "Subject: Remote access security update\n\nHello,\n\nWe are applying an urgent security update to the system that provides remote access to district resources, in response to a newly announced vulnerability. Remote access through [remote access name] may be briefly unavailable on [date/time]. If you rely on remote access, please plan around this window.\n\nIf you have trouble connecting afterward, contact [help desk contact]. Never approve a sign-in request you did not start.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: scheduled security maintenance (use if public services will be interrupted)",
+          "body": "Subject: Brief interruptions to [affected services] for security updates\n\nDear families and community members,\n\nWe are applying urgent security updates to district network equipment in response to a vulnerability affecting organizations worldwide. You may notice brief interruptions to [affected services] on [date/time]. [We have found no sign that district systems were affected. / We are reviewing our systems and will share any confirmed information.]\n\nNo action is needed from you. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-17",
+          "text": "SonicWall publishes advisory SNWLID-2026-0024 and reports suspected exploitation attempts."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "France's CERT-FR issues an alert; The Hacker News reports the flaw. Added to this site Dec. 19."
+        }
+      ],
+      "sources": [
+        {
+          "title": "SonicWall PSIRT advisory SNWLID-2026-0024",
+          "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+        },
+        {
+          "title": "CERT-FR alert CERTFR-2026-ALE-024",
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+        },
+        {
+          "title": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-19"
+    },
+    {
+      "id": "carmel-catholic-high-school-2026-12-02",
+      "title": "Carmel Catholic High School (Ill.): cybersecurity incident cancels a day of classes",
+      "status": "RESEARCHING",
+      "sector": "K-12 private school",
+      "region": "Illinois",
+      "scope": "state",
+      "states": [
+        "IL"
+      ],
+      "k12_relevant": true,
+      "severity": 2,
+      "severity_why": "2 Low: indirect effect on other schools. One private high school canceled a day of classes while it investigated suspicious network activity; whether data was involved is not yet known.",
+      "started": "2026-12-02",
+      "date_text": "Suspicious activity detected Wednesday, Dec. 2, 2026 (NBC Chicago; the Sun-Times reported Tuesday); classes canceled Monday, Dec. 7",
+      "added": "2026-12-19",
+      "last_updated": "2026-12-07",
+      "resolved_on": null,
+      "status_note": "As of Dec. 5, the school was still determining what information, if any, was involved, and said it would notify people if personal information was compromised (NBC Chicago, Chicago Sun-Times). We found no public update since.",
+      "briefing": "Carmel Catholic High School, a private school in Mundelein, Ill., detected \"suspicious activity within its network environment\" in early December. It hired an outside cybersecurity and incident-response firm, notified law enforcement and canceled classes on Monday, Dec. 7, while it investigated. The school said its educational programs and student services had not been interrupted. It has not said what caused the incident or whether any information was accessed.",
+      "facts": [
+        "Staff became aware of suspicious network activity on Wednesday, Dec. 2, according to NBC Chicago; the Chicago Sun-Times reported the activity was detected Tuesday.",
+        "The school hired a third-party cybersecurity and incident-response firm and notified law enforcement (NBC Chicago).",
+        "Classes were canceled on Monday, Dec. 7 (NBC Chicago, Chicago Sun-Times).",
+        "The school said the incident had not interrupted its educational programs or student services (NBC Chicago).",
+        "The school is investigating what information, if any, was involved, and says it will notify affected people as required by law if sensitive employee or student information was compromised (NBC Chicago).",
+        "No group has publicly claimed responsibility in the reporting we found."
+      ],
+      "stated_cause": "The school said: suspicious activity within its network environment. Cause not stated.",
+      "affected": "School network. Whether any data was accessed is not yet known.",
+      "reporting": {
+        "summary": "This incident is at another school. Schools that suffer a similar attack may have state reporting and notification duties, which vary by state; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for schools. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Confirm you have an incident-response firm and cyber insurer contact identified before you need them.",
+        "Decide in advance who can authorize canceling classes during a cyber incident, and how families will be told.",
+        "Test restoring from backups that attackers can't reach or change.",
+        "Private and parochial schools: check whether your diocese, network or insurer offers shared incident-response support."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder after recent school cyberattacks",
+          "body": "Subject: A reminder about cybersecurity\n\nHello,\n\nSeveral schools have recently had their networks disrupted by cyberattacks, in some cases canceling classes. Attacks on schools often start with a phishing email or a stolen password.\n\nPlease help protect our school:\n- Be cautious with unexpected emails that ask you to sign in, open a file or approve a sign-in request.\n- Never approve a multi-factor prompt you did not start.\n- Report anything suspicious to [help desk contact] right away. Reporting a mistake quickly matters more than avoiding it.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect school systems (after recent school cyberattacks)",
+          "body": "Subject: How we protect student and family information\n\nDear families,\n\nYou may have seen news about cyberattacks at several schools this month. [School name] has not been affected. We want to share what we do to protect student and family information:\n- [Summary of protections, for example: multi-factor sign-in for staff, regular backups kept offline, ongoing staff training.]\n\nPlease be cautious of unexpected emails, texts or calls that claim to be from the school and ask for passwords, payments or personal information. If you are unsure whether a message is from us, contact [school office contact] directly.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-02",
+          "text": "School staff detect suspicious network activity (NBC Chicago)."
+        },
+        {
+          "date": "2026-12-05",
+          "text": "School announces classes are canceled Monday, Dec. 7, while it investigates with an outside firm (NBC Chicago, Chicago Sun-Times)."
+        },
+        {
+          "date": "2026-12-07",
+          "text": "Classes canceled. No public update found since. Added to this site Dec. 19."
+        }
+      ],
+      "sources": [
+        {
+          "title": "NBC Chicago",
+          "url": "https://www.nbcchicago.com/news/local/suburban-high-school-cancels-classes-monday-after-cyberattack/4025271/"
+        },
+        {
+          "title": "Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/news/2026/12/05/classes-canceled-monday-at-carmel-catholic-as-school-investigates-cyberattack"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-19"
+    },
+    {
+      "id": "frontline-education-2026-08-14",
+      "title": "Frontline Education: breach of Frontline Central and School Health Management exposes staff and student data",
+      "status": "RESOLVED",
+      "sector": "Edtech / HR and school health software",
+      "region": "U.S.; districts in many states",
+      "scope": "national",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 5,
+      "severity_why": "5 Critical: confirmed exposure of staff and student data, including Social Security numbers for some employees, at a K-12 administration software vendor that serves thousands of districts. Frontline reported more than 3 million people affected.",
+      "started": "2026-08-14",
+      "date_text": "Detected Aug. 14, 2026, contained Aug. 15; districts notified from late September; individual notices from about Oct. 26; total of about 3.1 million reported in early November",
+      "added": "2026-12-19",
+      "last_updated": "2026-12-19",
+      "resolved_on": "2026-12-19",
+      "status_note": "Frontline says the incident is fully remediated, and notices to affected people began about Oct. 26 (Frontline notice, via news reports). We found no public update after early November. Added to this site Dec. 19 for the record; archived.",
+      "briefing": "Frontline Education, a Pennsylvania company whose software many districts use for hiring, HR and school health records, says attackers exploited a flaw in a third-party software product and accessed data tied to its Frontline Central and School Health Management products in August 2026. Districts reported that staff Social Security numbers, addresses and emails, and in some cases student information from the school health module, were involved. Frontline told state attorneys general that about 3.1 million people were affected. Notices to individuals began in late October, and Frontline offered credit monitoring to affected adults. Districts that use these products should confirm they received Frontline's findings and completed any notices they are responsible for.",
+      "facts": [
+        "Frontline says it identified a vulnerability in a third-party software product in August 2026, investigated with an independent cybersecurity firm, and \"implemented additional safeguards\" (GovTech, citing Frontline). It has not named the third-party product.",
+        "Frontline says only districts that use Frontline Central or School Health Management were affected, that its products \"remain operational and secure,\" and that there is \"no indication information was misused\" (FOX Carolina, citing Frontline).",
+        "Filings with five state attorneys general showed about 1.3 million people affected; Texas alone reported about 778,000 residents (SecurityWeek). Frontline later reported a total of about 3.1 million people to Indiana's attorney general, including school employees and students (SecurityWeek).",
+        "Missoula County Public Schools (Mont.) said about 6,000 current and former employees and job applicants were affected, and that Social Security numbers, email and home addresses may have been exposed. It said no district systems were accessed (KPAX).",
+        "A South Carolina district said about 16,678 current and former students may have been affected, and other districts said the school health module was involved (FOX Carolina).",
+        "Individual notices began on or about Oct. 26, 2026, according to reports of Frontline's notice, which say affected adults were offered two years of credit monitoring. Missoula County Public Schools said it was notified Oct. 26 (KPAX).",
+        "No group has publicly claimed responsibility in the reporting we found."
+      ],
+      "stated_cause": "Frontline Education: an unauthorized party exploited a vulnerability in a third-party software product. The product and attacker have not been named.",
+      "affected": "Data held in Frontline Central (HR and employee records) and School Health Management. Varies by district and person: may include staff Social Security numbers, addresses and email addresses, and student information from school health records.",
+      "reporting": {
+        "summary": "Frontline is the breached organization and has sent notices, but districts may have their own duties under state student-data laws and their contracts. Requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "New York (example)",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations require third-party contractors to notify the district of a breach of student or teacher/principal data, and set timelines for the district to report to the NYSED Chief Privacy Officer and notify affected parents and staff.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "FERPA governs disclosure of student education records, including school health records. The U.S. Department of Education's Student Privacy Policy Office publishes guidance on responding to data breaches.",
+            "source": {
+              "title": "U.S. Department of Education Student Privacy",
+              "url": "https://studentprivacy.ed.gov/"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Check whether your district uses Frontline Central or Frontline School Health Management.",
+        "If so, confirm in writing that you received Frontline's district-specific findings, which people and data fields were involved, and whether Frontline or your district sent notices.",
+        "Confirm any required state and contract notices were completed and documented.",
+        "Remind staff that credit freezes are free, and warn them about phishing that mentions Frontline, payroll or benefits.",
+        "Review which HR and health data you keep in vendor systems, and remove old applicant and former-employee records you no longer need."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: Frontline Education data breach (use if your district uses affected Frontline products)",
+          "body": "Subject: Frontline Education data breach: what to know\n\nHello,\n\nFrontline Education, a company that provides [HR / school health] software to our district, has reported that an unauthorized party accessed some of its systems in August 2026. [Frontline has confirmed that information about [number] current and former employees was involved, which may include [confirmed data types].] Our district's own systems were not accessed.\n\nIf your information was involved, you should have received a letter from Frontline offering free credit monitoring. If you believe you were affected but did not receive a letter, contact [HR contact].\n\nPlease consider a free credit freeze, and be cautious of messages about payroll, benefits or Frontline that ask you to sign in or share personal information.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: school health software breach (use only if Frontline confirmed student data was involved)",
+          "body": "Subject: Information about a data breach at a school software provider\n\nDear families,\n\nFrontline Education, a company that provides school health record software to our district, has told us that an unauthorized party accessed some of its systems in August 2026. The company has confirmed that [describe confirmed information] for [number] current and former students was involved. Our district's own systems were not accessed.\n\n[Frontline has / We have] sent letters to affected families. The company says it has no indication the information has been misused. Please be cautious of unexpected messages asking for your child's personal information. Questions can go to [school office or student services contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-08-14",
+          "text": "Frontline identifies a vulnerability in a third-party software product; unauthorized activity ends Aug. 15, according to reports of Frontline's notice."
+        },
+        {
+          "date": "2026-10-05",
+          "text": "South Carolina districts report that student and staff information may have been involved (FOX Carolina)."
+        },
+        {
+          "date": "2026-10-26",
+          "text": "Frontline begins sending notices to affected individuals."
+        },
+        {
+          "date": "2026-11-09",
+          "text": "By this date, reports citing Frontline's filing with Indiana's attorney general put the total at about 3.1 million people (SecurityWeek and others)."
+        },
+        {
+          "date": "2026-12-19",
+          "text": "Added to this site for the record. Frontline says the incident is fully remediated and notices have been sent. No further public updates since early November; archived."
+        }
+      ],
+      "sources": [
+        {
+          "title": "SecurityWeek (3 million affected)",
+          "url": "https://www.securityweek.com/3-million-people-hit-by-frontline-education-data-breach/"
+        },
+        {
+          "title": "SecurityWeek (1.3 million affected)",
+          "url": "https://www.securityweek.com/frontline-education-data-breach-impacts-over-1-3-million/"
+        },
+        {
+          "title": "GovTech (via The Eagle-Tribune)",
+          "url": "https://www.govtech.com/education/k-12/frontline-education-data-breach-impacts-school-employees"
+        },
+        {
+          "title": "FOX Carolina",
+          "url": "https://www.foxcarolina.com/2026/10/05/officials-student-info-possibly-compromised-anderson-district-two-cyber-incident/"
+        },
+        {
+          "title": "KPAX",
+          "url": "https://www.kpax.com/news/local-news/missoula-school-district-suffers-data-breach-through-third-party-education-software"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-19"
+    },
     {
       "id": "hazel-health-2026-09-04",
       "title": "Hazel Health: school telehealth provider breach exposes student names, birth dates and ID numbers",
@@ -657,14 +1062,17 @@
       "started": "2026-12-04",
       "date_text": "From about Dec. 4, 2026; systems restored by mid-December; investigation ongoing",
       "added": "2026-12-17",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-17",
       "resolved_on": null,
-      "status_note": "The district says all platforms are restored but it has not yet determined whether personal data was compromised. It is working with local and federal law enforcement and a forensic team (district update).",
+      "status_note": "The district says all platforms are restored but it has not yet determined whether personal data was compromised (district update). As of Dec. 16, the teachers' union said the district had not confirmed any data exposure, and some employees had frozen their credit on their own (Ventura County Star).",
       "briefing": "Oxnard Union High School District, which serves about 16,600 students in Oxnard and Camarillo, Calif., took parts of its network offline after a cybersecurity incident that the superintendent said appears to involve its student information system. Teachers lost email and classroom tools for several days, but schools stayed open. The superintendent said the district was verifying reports that personal data was downloaded, and that the party claiming responsibility had contacted some students and staff. The district says all platforms are now restored and it will offer credit monitoring if it becomes necessary.",
       "facts": [
         "Teachers lost access to email, internal systems and Google tools, and some took attendance on paper; classes continued (Ventura County Star).",
         "The superintendent said on Dec. 8 that the district hired a third-party forensic team and is \"currently verifying the legitimacy\" of reports that personal data was accessed and downloaded from the student information system (Ventura County Star).",
         "Students received messages with links that appeared to threaten the release of data (Ventura County Star). These are claims by the attackers; the district has not confirmed that data was taken.",
+        "According to the Ventura County Star, a Dec. 4 email to students claimed to include Social Security numbers of long-serving employees, and a linked site claimed more than 5 million staff and student records were stolen and demanded a ransom in Bitcoin. These are unverified attacker claims. The district's chief technology officer told the community on Dec. 4 to treat the claims as a scam (Ventura County Star).",
+        "The teachers' union said the threat appeared credible and advised members to freeze their credit. One employee told the newspaper the district has offered staff a year of credit monitoring (Ventura County Star).",
+        "The district says it notified local and federal law enforcement but has not said which agencies. Oxnard police said they did not investigate, and the Ventura County Sheriff's Office said the district had not contacted it (Ventura County Star).",
         "The district says all platforms are restored and it has not determined whether any personal data was compromised (district update).",
         "The district says it will offer one year of free credit monitoring if it becomes necessary, and advised families to consider a fraud alert or credit freeze (district update).",
         "No ransomware group has been publicly confirmed as responsible."
@@ -726,9 +1134,17 @@
         {
           "date": "2026-12-14",
           "text": "District says all platforms are restored, it has not determined whether personal data was compromised, and it will offer credit monitoring if needed (district update)."
+        },
+        {
+          "date": "2026-12-17",
+          "text": "Ventura County Star reports attacker claims of a large data theft and a ransom demand, which the district called a scam; the teachers' union says the district has not confirmed any exposure and has advised members to freeze credit."
         }
       ],
       "sources": [
+        {
+          "title": "Ventura County Star via Yahoo News (Dec. 17)",
+          "url": "https://www.yahoo.com/news/articles/oxnard-union-yet-cyberattack-exposed-174239593.html"
+        },
         {
           "title": "Ventura County Star via Yahoo News",
           "url": "https://www.yahoo.com/news/us/articles/oxnard-union-cyber-attack-takes-192310132.html"
@@ -742,8 +1158,8 @@
           "url": "https://www.oxnardunion.org/important-cybersecurity-update"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-17"
+      "change": "updated",
+      "changed_on": "2026-12-19"
     },
     {
       "id": "cisco-2026-12-16",
@@ -970,12 +1386,12 @@
       "severity": 5,
       "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
       "started": "2026-12-15",
-      "date_text": "Catalog additions Dec. 15, 16 and 17, 2026",
+      "date_text": "Catalog additions Dec. 15, 16, 17 and 18, 2026",
       "added": "2026-12-16",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-18",
       "resolved_on": null,
-      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16 and 3 on Dec. 17 to its Known Exploited Vulnerabilities catalog, including a Drupal flaw that can expose restricted website data (CISA).",
-      "briefing": "From Dec. 15 to 17, CISA added 27 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall and Barracuda email gateway flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17 and 10 on Dec. 18 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 18 additions are eight Mitel MiCollab flaws, tracked in their own entry, and two Acronis Backup flaws.",
+      "briefing": "From Dec. 15 to 18, CISA added 37 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall, Barracuda email gateway and Mitel MiCollab flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
       "facts": [
         "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
         "VMware vCenter Server (CVE-2026-123903): an authentication bypass added Dec. 15. Broadcom fixed it in late November; fixed versions include vCenter 9.1.2 and 9.0.2.0300 (CISA, Field Effect).",
@@ -983,11 +1399,13 @@
         "Veeam Service Provider Console (CVE-2026-58072 and -58073): fixed in version 9.3.0.35057 in August. Veeam Backup & Replication is not affected (CISA, Veeam).",
         "Drupal core (CVE-2026-154269), added Dec. 17: the JSON:API module does not properly check access to restricted data, so an attacker who has not signed in can read it. Drupal rates it Critical, says \"this issue is being exploited in the wild,\" and fixed it Dec. 16 in versions 12.0.1, 11.5.1, 11.4.15 and 10.6.24. Sites without the JSON:API module are not vulnerable (CISA, Drupal).",
         "Ping Identity PingAM (CVE-2026-133146), added Dec. 17: affects some self-hosted sign-in deployments with self-service registration exposed (CISA).",
+        "Acronis Backup (CVE-2026-152070, an authorization flaw, and CVE-2026-152079, a command-injection flaw), added Dec. 18 (CISA). Public reporting ties recent exploited Acronis flaws to its backup plugin for cPanel and WHM web-hosting servers (Help Net Security); check Acronis's advisories for the affected products.",
+        "Mitel MiCollab and MiVoice Business (eight flaws), added Dec. 18 with a Dec. 21 federal deadline: tracked in their own entry on this site (CISA, The Hacker News).",
         "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
         "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
       ],
       "stated_cause": "CISA: evidence of active exploitation. Attackers have not been named.",
-      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; Drupal websites with the JSON:API module; Ping Identity PingAM; and other listed products.",
+      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; Drupal websites with the JSON:API module; Ping Identity PingAM; Acronis Backup; and other listed products.",
       "reporting": {
         "summary": "This is guidance, not an incident. If a system was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel.",
         "items": [
@@ -1011,6 +1429,7 @@
         "If you use FortiWeb, apply Fortinet's fix and restrict access to its management interface.",
         "Ask managed-service providers that use Veeam Service Provider Console to confirm they run version 9.3 or later.",
         "If your district or school websites run on Drupal, ask your web team or website vendor to confirm the Dec. 16 Drupal security update is installed, or that the JSON:API module is turned off.",
+        "If you or a hosting provider use Acronis backup plugins on web-hosting servers, confirm they are on Acronis's latest fixed builds.",
         "Compare the full CISA list with your inventory, including Chrome and Apple devices."
       ],
       "draft_comms": [
@@ -1037,9 +1456,21 @@
         {
           "date": "2026-12-17",
           "text": "CISA adds three more flaws: Drupal core (JSON:API data exposure), Ping Identity PingAM and Barracuda Email Security Gateway. The Barracuda flaw is tracked in its own entry."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "CISA adds 10 flaws: eight in Mitel MiCollab and MiVoice Business (tracked in their own entry) and two in Acronis Backup."
         }
       ],
       "sources": [
+        {
+          "title": "CISA alert (Dec. 18)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "Help Net Security (Acronis, Dec. 16)",
+          "url": "https://helpnetsecurity.com/2026/12/16/acronis-backup-plugin-cpanel-vulnerabilities-exploited"
+        },
         {
           "title": "CISA alert (Dec. 17)",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
@@ -1074,7 +1505,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-18"
+      "changed_on": "2026-12-19"
     },
     {
       "id": "college-board-2026-11-27",
@@ -1088,17 +1519,18 @@
       "severity": 5,
       "severity_why": "5 Critical: College Board confirms attackers could view basic account information for some users of a testing platform used by nearly every high school, and the CSS Profile financial-aid application remains down.",
       "started": "2026-11-27",
-      "date_text": "Disclosed Nov. 27, 2026; ongoing",
+      "date_text": "Disclosed Nov. 27, 2026; CSS Profile relaunch planned Jan. 15, 2027; ongoing",
       "added": "2026-11-27",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-18",
       "resolved_on": null,
-      "status_note": "Accounts fully restored as of Dec. 15. CSS Profile and IDOC are still unavailable; College Board is targeting \"the coming weeks\" for some institutional functions and said it would share more by the end of the week (College Board).",
-      "briefing": "On Nov. 27, College Board reported unauthorized activity affecting some user accounts. Attackers reached the systems used to create accounts and to submit CSS Profile financial-aid applications. College Board says all student and education-professional account functions were restored on Dec. 15, but CSS Profile and IDOC remain down. The Dec. 5 SAT went ahead, and College Board says it has no evidence that scores or test content were accessed.",
+      "status_note": "Accounts fully restored as of Dec. 15. On Dec. 18, College Board said CSS Profile will reopen to students on a new platform on Jan. 15, 2027, and that it will waive all student fees through the end of the current financial-aid cycle. IDOC has no announced return date (College Board).",
+      "briefing": "On Nov. 27, College Board reported unauthorized activity affecting some user accounts. Attackers reached the systems used to create accounts and to submit CSS Profile financial-aid applications. College Board says all student and education-professional account functions were restored on Dec. 15. On Dec. 18 it said CSS Profile will reopen on a new platform on Jan. 15, 2027; students who started but did not submit an application by Nov. 22 will need to start a new one. The Dec. 5 SAT went ahead, and College Board says it has no evidence that scores or test content were accessed.",
       "facts": [
         "Attackers could see basic account information for \"a subset of users\" and in some cases start password resets (College Board).",
         "Student account creation was restored Dec. 11; education-professional account creation on Dec. 10 (College Board).",
         "On Dec. 15, College Board said all account functions affected by the incident, including professional account settings and dashboards, are available again (College Board).",
-        "College Board is targeting \"the coming weeks\" for some CSS Profile functions for colleges, such as viewing submitted applications (College Board).",
+        "College Board's Dec. 18 relaunch plan: applications submitted on or before Nov. 22, 2026 become available to colleges on Jan. 4, 2027; CSS Profile reopens to students on a new platform on Jan. 15, 2027; and applications submitted on the new platform begin reaching colleges on Jan. 19, 2027 (College Board).",
+        "Students who started but did not submit a CSS Profile by Nov. 22, 2026 will need to submit a new application. College Board says it will waive all student fees through the end of the current financial-aid cycle (College Board).",
         "The one-time sign-in code is optional for students and required for education professionals as of Dec. 10 (College Board).",
         "About 300,000 students took the Dec. 5 SAT; scores are due Dec. 18 (College Board).",
         "The number of affected users, and whether information beyond basic account details was affected, have not been disclosed."
@@ -1132,6 +1564,7 @@
       },
       "next_steps": [
         "Ask counseling staff to handle CSS Profile deadline questions and refer families to each college's financial-aid office.",
+        "Tell seniors who started but did not submit a CSS Profile by Nov. 22 that they will need to start a new application when it reopens on Jan. 15, 2027.",
         "Warn staff and students that password-reset messages linking anywhere other than CollegeBoard.org are phishing.",
         "Remind staff never to collect students' College Board passwords or sign-in codes.",
         "Point families to College Board's official update page rather than social media."
@@ -1140,12 +1573,12 @@
         {
           "audience": "Staff",
           "title": "Staff reminder: College Board security incident",
-          "body": "Subject: Reminder about the College Board security incident\n\nHello,\n\nCollege Board has reported unauthorized activity affecting some user accounts. Account creation has been restored, but the CSS Profile financial-aid application is still unavailable, and College Board expects some functions to take several weeks to return.\n\nWhat we need from you:\n- Do not ask students for College Board passwords or sign-in codes.\n- Treat any password-reset message that links anywhere other than CollegeBoard.org as phishing, and report it to [help desk contact].\n- Refer CSS Profile deadline questions to [counseling office].\n- Point families to College Board's official update page rather than social media.\n\n[Name], [Title]"
+          "body": "Subject: Reminder about the College Board security incident\n\nHello,\n\nCollege Board has reported unauthorized activity affecting some user accounts. Account creation has been restored, but the CSS Profile financial-aid application is still unavailable. College Board says it will reopen on a new platform on Jan. 15, 2027, and that students who started but did not submit an application by Nov. 22 will need to start a new one.\n\nWhat we need from you:\n- Do not ask students for College Board passwords or sign-in codes.\n- Treat any password-reset message that links anywhere other than CollegeBoard.org as phishing, and report it to [help desk contact].\n- Refer CSS Profile deadline questions to [counseling office].\n- Point families to College Board's official update page rather than social media.\n\n[Name], [Title]"
         },
         {
           "audience": "Community",
           "title": "Community notice: College Board security incident",
-          "body": "Subject: Information about the College Board security incident\n\nDear families and community members,\n\nCollege Board, which runs the SAT and AP programs, has reported unauthorized activity affecting some user accounts. New accounts can be created again, but the CSS Profile financial-aid application is still unavailable. Please contact each college directly about CSS Profile deadlines.\n\nSafety tips:\n- Reset passwords only at CollegeBoard.org using \"Forgot Password.\"\n- College Board says it will never ask for your previous password or Social Security number.\n- Be cautious of any password-reset message that links somewhere else.\n\nOfficial updates: newsroom.collegeboard.org/securityupdate. Questions can go to [counseling office contact].\n\n[Name], [Title]"
+          "body": "Subject: Information about the College Board security incident\n\nDear families and community members,\n\nCollege Board, which runs the SAT and AP programs, has reported unauthorized activity affecting some user accounts. New accounts can be created again, but the CSS Profile financial-aid application is still unavailable. College Board says it will reopen on Jan. 15, 2027, with student fees waived for the rest of this financial-aid cycle. If your student started a CSS Profile but did not submit it by Nov. 22, they will need to start a new one. Please contact each college directly about CSS Profile deadlines.\n\nSafety tips:\n- Reset passwords only at CollegeBoard.org using \"Forgot Password.\"\n- College Board says it will never ask for your previous password or Social Security number.\n- Be cautious of any password-reset message that links somewhere else.\n\nOfficial updates: newsroom.collegeboard.org/securityupdate. Questions can go to [counseling office contact].\n\n[Name], [Title]"
         }
       ],
       "updates": [
@@ -1172,6 +1605,10 @@
         {
           "date": "2026-12-16",
           "text": "Correction: an earlier Dec. 15 note said College Board had posted nothing new since Dec. 11. It posted an update at 4 p.m. EST on Dec. 15, now reflected above."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "College Board posts a CSS Profile relaunch plan (3 p.m. EST): reopening to students Jan. 15, 2027 on a new platform, with student fees waived for the rest of the aid cycle. Unsubmitted applications started before Nov. 22 must be redone."
         }
       ],
       "sources": [
@@ -1185,7 +1622,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-19"
     },
     {
       "id": "turnitin-2026-11-23",
@@ -1546,11 +1983,11 @@
       "severity": 3,
       "severity_why": "3 Moderate: an ongoing campaign aimed at schools in several states. Every threat so far has been a hoax, but each forced evacuations or closures.",
       "started": "2026-12-02",
-      "date_text": "Dec. 2 to Dec. 17, 2026; ongoing",
+      "date_text": "Dec. 2 to Dec. 18, 2026; ongoing",
       "added": "2026-12-02",
-      "last_updated": "2026-12-17",
+      "last_updated": "2026-12-18",
       "resolved_on": null,
-      "status_note": "Continuing. On Dec. 17, New Braunfels High School in Texas was evacuated after phoned bomb and active-shooter threats that police called a swatting call; nothing was found (Herald-Zeitung). Police have not linked it to the other incidents.",
+      "status_note": "Continuing. On Dec. 18, a Manchester, Conn., middle school was evacuated after a phoned bomb threat; police found no explosive devices (WFSB). Police have not linked it to the other incidents listed here.",
       "briefing": "Since early December, schools in several states have received emailed or phoned bomb threats and \"swatting\" calls. Police have found no explosives in any case, but schools have evacuated or closed. Threats have included emailed messages to Islamic schools and mosques and phoned threats to public schools. Districts should be ready to assess and respond to a threat with law enforcement.",
       "facts": [
         "Dec. 2–3: emailed threats against North Carolina mosques closed two Islamic schools. Police called them not credible. FBI Charlotte reported an increase in swatting.",
@@ -1560,6 +1997,7 @@
         "Dec. 15: Hollis, Cheyenne, Shattuck, Erick and Laverne public schools in western Oklahoma evacuated or locked down after bomb threats and threatening calls. All sites were cleared. Officials said other Oklahoma schools received similar calls and have not said whether the threats are connected (News 9).",
         "Dec. 16: Del City High School (Mid-Del Public Schools, Okla.) canceled classes after a 911 threat claiming explosives were on campus. Police said the call came from an out-of-state area code, found no devices, and said there was \"no credible threat.\" The superintendent said the district believed the threat was part of a swatting trend across Oklahoma schools (News 9).",
         "Dec. 17: New Braunfels High School (New Braunfels ISD, Texas) received a call at about 9:20 a.m. CT (10:20 a.m. ET) claiming bombs and an active shooter on campus, and a similar call about 30 minutes later. The school was evacuated and students were reunified with families off site. Police and explosive-detection teams found no devices or weapons, called it a swatting call, and said the caller may have hidden their location (Herald-Zeitung). Police have not linked it to the other incidents listed here.",
+        "Dec. 18: Illing Middle School (Manchester Public Schools, Conn.) was evacuated shortly before 1 p.m. ET after a bomb threat phoned to Manchester police. A bomb-detection dog team found no explosive devices; students were dismissed at the regular time and after-school activities were canceled. Manchester High School was briefly secured as a precaution (WFSB). Police have not said whether it was a hoax or linked it to other incidents.",
         "Senders have claimed affiliation with groups. These claims are unverified."
       ],
       "stated_cause": "Police in each case: hoax threats. Senders and callers have not been identified.",
@@ -1627,9 +2065,17 @@
         {
           "date": "2026-12-17",
           "text": "New Braunfels High School in Texas evacuates after phoned bomb and active-shooter threats; police find nothing and call it swatting (Herald-Zeitung)."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "A Manchester, Conn., middle school evacuates after a phoned bomb threat; police find no explosive devices (WFSB)."
         }
       ],
       "sources": [
+        {
+          "title": "WFSB (Manchester, Conn., Dec. 18)",
+          "url": "https://www.wfsb.com/2026/12/18/middle-school-manchester-evacuated-district-confirms/"
+        },
         {
           "title": "New Braunfels Herald-Zeitung (Dec. 17)",
           "url": "https://herald-zeitung.com/news/bomb-active-shooter-threats-at-new-braunfels-high-school-determined-to-be-swatting/article_572a84cf-2405-4d36-b641-2c3699095372.html"
@@ -1660,7 +2106,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-18"
+      "changed_on": "2026-12-19"
     },
     {
       "id": "silver-creek-school-corporation-2026-12-14",
@@ -2093,15 +2539,17 @@
       "started": "2026-12-04",
       "date_text": "From about Dec. 4, 2026; in-person classes resumed Dec. 16",
       "added": "2026-12-04",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-19",
       "resolved_on": null,
-      "status_note": "Students returned to classrooms Dec. 16 after 11 days of remote learning. The district has not said whether data was taken (WTAE).",
+      "status_note": "Students returned to classrooms Dec. 16 after 11 days of remote learning. As of Dec. 19, the district still had not said whether data was taken, and had not answered WPXI's questions about truancy letters sent to some families during remote learning (WTAE, WPXI).",
       "briefing": "Highlands School District in Natrona Heights, Pa., closed schools and then moved to remote instruction after malicious software encrypted several district computers. Students returned to in-person classes on Dec. 16. The district is investigating with outside consultants and has not yet said whether data was stolen.",
       "facts": [
         "Students returned to in-person learning Dec. 16 after 11 days of remote learning (WTAE).",
         "Some parents told WTAE they want more information; the district has described the incidents only in general terms, citing privacy and safety reasons (WTAE).",
         "The district first described a \"complex technology issue\" (WPXI).",
         "After-school activities were canceled during the disruption (WPXI).",
+        "Some families received truancy letters after students could not join remote learning because their laptops were left at school and they had no other device at home. The district had not responded to WPXI's questions about its truancy policy (WPXI, Dec. 19).",
+        "The FBI told WPXI it is aware of the technology issues at the district (WPXI).",
         "The district says families will be notified if personal information was accessed.",
         "No ransomware group has claimed the attack."
       ],
@@ -2135,7 +2583,8 @@
       "next_steps": [
         "Confirm you have offline copies of emergency contacts, bell schedules and dismissal plans.",
         "Test restoring from backups that attackers can't reach or change.",
-        "Review your incident-response plan, including who contacts your cyber insurer and law enforcement."
+        "Review your incident-response plan, including who contacts your cyber insurer and law enforcement.",
+        "Plan in advance how attendance will be handled during emergency remote learning, including for students who can't get to a device."
       ],
       "draft_comms": [
         {
@@ -2165,9 +2614,21 @@
         {
           "date": "2026-12-16",
           "text": "Status changed to ADDRESSING: students return to in-person classes; whether data was taken is still not known (WTAE)."
+        },
+        {
+          "date": "2026-12-19",
+          "text": "WPXI reports that some families received truancy letters for days students could not join remote learning without a device; the district has not answered questions about it."
         }
       ],
       "sources": [
+        {
+          "title": "WPXI (Dec. 19)",
+          "url": "https://www.wpxi.com/news/local/some-highlands-school-district-parents-sent-truancy-letters-amid-tech-issues/M6LYZSBQZBGNFAABO4QZUTBRTU/"
+        },
+        {
+          "title": "WPXI (FBI aware of tech issues)",
+          "url": "https://www.wpxi.com/news/local/fbi-says-its-aware-tech-issues-highlands-school-district-families-feel-left-dark/NRTVBLYV3FBTHAJB7K3LB232K4/"
+        },
         {
           "title": "WTAE (Dec. 16)",
           "url": "https://www.wtae.com/article/highlands-school-district-returns-after-remote-learning/74720432"
@@ -2182,7 +2643,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-16"
+      "changed_on": "2026-12-19"
     },
     {
       "id": "jackson-madison-county-schools-2026-11-30",
