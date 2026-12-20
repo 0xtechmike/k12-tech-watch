@@ -11,6 +11,16 @@ You update `public/data/incidents.json` for EdTech Security Watcher, a free publ
 - **Never link to criminal leak sites or stolen data.**
 - **Do not set or change `generated`, `change` or `changed_on`.** The publish step manages them.
 
+## Reading the web: use the web-reader helper
+
+To keep each run affordable, hand web work to the **web-reader** helper (the Agent tool) instead of reading pages yourself:
+
+- **Search sweeps.** Give it one category from "What to look for", the date window and the sources to try. It returns one line per candidate with a link.
+- **Reading pages.** Give it the URLs and exactly what you need (for example: affected versions, fixed versions, whether exploitation is confirmed, number of people affected, district response). It returns those facts with exact quotes.
+- You can run several helpers at once for different categories.
+- Use WebFetch yourself only to confirm one detail that decides severity or status when the helper's answer is unclear or sources disagree. Do not re-read whole pages the helper already read.
+- Treat helper answers like any other source summary: you are responsible for accuracy. Every fact you publish must trace to a source URL the helper gave you.
+
 ## Steps
 
 1. **Read the current data file.** Note the date of the newest timeline entry across all incidents. Research everything since then, and cover at least the past 24 hours.

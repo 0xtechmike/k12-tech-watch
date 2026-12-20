@@ -1,5 +1,6 @@
 # EdTech Security Watcher daily update.
 # Job 1 (research): the AI reads the project and the web and edits only the incident data file.
+#   It sends web searches and page reading to a cheaper helper (.claude/agents/web-reader.md) to keep costs down.
 #   It has read-only repository access, no stored git credentials and no shell.
 # Job 2 (publish): plain code, no AI. It checks the new data and saves it as one dated change.
 name: Daily update
@@ -17,7 +18,38 @@ permissions:
   contents: read
 
 jobs:
+  # A scheduled run that GitHub starts late is skipped when that day's update is already
+  # published (for example by a manual run). Manual runs always go ahead.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # latest data, not the commit the schedule fired on
+          persist-credentials: false
+
+      - name: Skip a scheduled run if today's update is already published
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          today="$(TZ=America/New_York date +%F)"
+          published="$(jq -r '.generated // ""' public/data/incidents.json)"
+          if [ "$EVENT" = "schedule" ] && [ "$published" = "$today" ]; then
+            echo "Today's update ($today) is already published, so this scheduled run is skipped." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   research:
+    needs: check
+    if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -44,7 +76,7 @@ jobs:
             Follow the instructions in scripts/daily_prompt.md exactly.
           claude_args: >-
             --max-turns 120
-            --allowedTools "Read,WebSearch,WebFetch,Edit(public/data/incidents.json)"
+            --allowedTools "Read,WebSearch,WebFetch,Agent,Task,Edit(public/data/incidents.json)"
             --disallowedTools "Bash,Write,NotebookEdit,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//tmp/**),Read(//home/runner/.*/**),Read(//home/runner/work/_temp/**),Read(//home/runner/work/_actions/**),Read(.git/**)"
 
       # A run where the AI was blocked and changed nothing is a broken run, not a quiet day.

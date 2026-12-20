@@ -48,6 +48,7 @@ The scheduled workflow runs two separate jobs.
 **Research job**
 - Has read-only repository permission. Checkout uses `persist-credentials: false`, so no write token is on disk.
 - Runs `anthropics/claude-code-action` with only Read, Edit, WebSearch and WebFetch. There is no shell and no git.
+- Web searches and page reading go to a helper on a smaller, cheaper model (`.claude/agents/web-reader.md`), which can only search and read the web. The main researcher checks its answers and does all the writing. This keeps long pages out of the expensive context and lowers the cost of each run.
 - The run date is passed into the prompt by the workflow.
 - Has limits: `--max-turns`, `timeout-minutes: 45`, and full output logging off, because Actions logs on a public repository are public.
 - Uploads the edited data file as a build artifact.
