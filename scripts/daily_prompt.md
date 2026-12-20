@@ -17,7 +17,8 @@ To keep each run affordable, hand web work to the **web-reader** helper (the Age
 
 - **Search sweeps.** Give it one category from "What to look for", the date window and the sources to try. It returns one line per candidate with a link.
 - **Reading pages.** Give it the URLs and exactly what you need (for example: affected versions, fixed versions, whether exploitation is confirmed, number of people affected, district response). It returns those facts with exact quotes.
-- You can run several helpers at once for different categories.
+- You can start several helpers at once for different categories, but always wait for every helper's answer before you continue. Never run a helper in the background, and never finish the run while a helper is still working.
+- Work through every category under "What to look for" each run. Handing work to helpers does not shorten the list.
 - Use WebFetch yourself only to confirm one detail that decides severity or status when the helper's answer is unclear or sources disagree. Do not re-read whole pages the helper already read.
 - Treat helper answers like any other source summary: you are responsible for accuracy. Every fact you publish must trace to a source URL the helper gave you.
 

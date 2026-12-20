@@ -68,6 +68,8 @@ jobs:
       - name: Research and update incident data
         id: claude
         uses: anthropics/claude-code-action@v1
+        env:
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"   # helpers must finish and report before the run ends
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}   # read-only for this job
