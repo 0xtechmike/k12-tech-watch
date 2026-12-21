@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "incidents": [
     {
       "id": "mitel-micollab-2026-12-02",
@@ -1994,6 +1994,7 @@
         "Dec. 4: five Passaic County, N.J., schools received hoax bomb threats. The sheriff's office rated all five low risk.",
         "Dec. 9–10: emailed bomb threats reached 54 mosques and Islamic schools in several states. Philadelphia police found no credible threat.",
         "Dec. 14: phoned threats evacuated schools in Dixon, Ill. (police called it swatting) and Cameron Parish, La. The Louisiana sheriff's office said numerous school systems statewide received the same or similar call.",
+        "Dec. 14: Lewiston High School (Maine) locked down after an anonymous threat report. The superintendent said the call appeared to be internet-based and was made to look as if it came from inside the school. No gun was found, and Maine State Police and Homeland Security were investigating where the call came from (WGME, Dec. 17). Police have not linked it to the other incidents listed here.",
         "Dec. 15: Hollis, Cheyenne, Shattuck, Erick and Laverne public schools in western Oklahoma evacuated or locked down after bomb threats and threatening calls. All sites were cleared. Officials said other Oklahoma schools received similar calls and have not said whether the threats are connected (News 9).",
         "Dec. 16: Del City High School (Mid-Del Public Schools, Okla.) canceled classes after a 911 threat claiming explosives were on campus. Police said the call came from an out-of-state area code, found no devices, and said there was \"no credible threat.\" The superintendent said the district believed the threat was part of a swatting trend across Oklahoma schools (News 9).",
         "Dec. 17: New Braunfels High School (New Braunfels ISD, Texas) received a call at about 9:20 a.m. CT (10:20 a.m. ET) claiming bombs and an active shooter on campus, and a similar call about 30 minutes later. The school was evacuated and students were reunified with families off site. Police and explosive-detection teams found no devices or weapons, called it a swatting call, and said the caller may have hidden their location (Herald-Zeitung). Police have not linked it to the other incidents listed here.",
@@ -2067,6 +2068,10 @@
           "text": "New Braunfels High School in Texas evacuates after phoned bomb and active-shooter threats; police find nothing and call it swatting (Herald-Zeitung)."
         },
         {
+          "date": "2026-12-17",
+          "text": "WGME reports a Dec. 14 lockdown at Lewiston High School in Maine after an anonymous, apparently internet-based threat call; no gun was found. Added to this entry Dec. 21."
+        },
+        {
           "date": "2026-12-18",
           "text": "A Manchester, Conn., middle school evacuates after a phoned bomb threat; police find no explosive devices (WFSB)."
         }
@@ -2075,6 +2080,10 @@
         {
           "title": "WFSB (Manchester, Conn., Dec. 18)",
           "url": "https://www.wfsb.com/2026/12/18/middle-school-manchester-evacuated-district-confirms/"
+        },
+        {
+          "title": "WGME (Lewiston, Maine, Dec. 17)",
+          "url": "https://wgme.com/news/local/lewiston-high-school-lockdown-under-review-after-report-of-anonymous-threat"
         },
         {
           "title": "New Braunfels Herald-Zeitung (Dec. 17)",
@@ -2106,7 +2115,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-19"
+      "changed_on": "2026-12-21"
     },
     {
       "id": "silver-creek-school-corporation-2026-12-14",
