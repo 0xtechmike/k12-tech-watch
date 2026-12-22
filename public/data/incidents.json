@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "incidents": [
     {
       "id": "mitel-micollab-2026-12-02",
@@ -509,6 +509,182 @@
       ],
       "change": "new",
       "changed_on": "2026-12-18"
+    },
+    {
+      "id": "cromwell-public-schools-2026-12-21",
+      "title": "Cromwell Public Schools (Conn.): cybersecurity incident takes parts of district network offline",
+      "status": "LIVE",
+      "sector": "K-12 district",
+      "region": "Connecticut",
+      "scope": "state",
+      "states": [
+        "CT"
+      ],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: one district's own network incident, with systems taken offline and phone contact with schools disrupted; other districts are not directly affected, but it is the second Connecticut district attack in a month.",
+      "started": "2026-12-21",
+      "date_text": "Reported Monday, Dec. 21, 2026, about 9:04 p.m. ET; date the incident was discovered not stated; ongoing",
+      "added": "2026-12-22",
+      "last_updated": "2026-12-21",
+      "resolved_on": null,
+      "status_note": "The district says it took affected systems offline and restricted network access as a precaution, and that school would operate as normal on Tuesday, Dec. 22. It is still working out how much of the network was affected (superintendent's letter, via WFSB).",
+      "briefing": "Cromwell Public Schools in Connecticut says it identified a cybersecurity incident that affected parts of its technology network. District technology staff took affected systems offline and restricted network access as a precaution. The superintendent said emergency systems were back online and the school day would go ahead as normal, but families may have trouble reaching schools by phone. The district has hired legal counsel and a forensics firm, notified law enforcement and is using state resources. It has not said what caused the incident or whether any data was accessed.",
+      "facts": [
+        "The district \"identified a cybersecurity incident that affected parts of the district's technology network\" (WFSB, citing the superintendent's letter to families).",
+        "Technology staff \"took affected systems offline and restricted network access as a precaution\" (WFSB).",
+        "The superintendent said \"emergency systems were back online\" and that the school day on Tuesday, Dec. 22, would operate as normal (WFSB).",
+        "Families may have trouble reaching schools; the district shared alternate contact information for each school building (WFSB).",
+        "The district has hired legal counsel and a cybersecurity forensics firm, notified law enforcement and \"connected with the state to utilize their resources\" (WFSB).",
+        "The district has not said what caused the incident, when it began or whether personal data was accessed. No group has publicly claimed responsibility."
+      ],
+      "stated_cause": "The district said: a cybersecurity incident. Cause not stated.",
+      "affected": "Parts of the district technology network; some systems taken offline and phone contact with schools affected. Whether data was accessed is not yet known.",
+      "reporting": {
+        "summary": "This incident is at another district. Districts that suffer a similar attack may have state reporting and notification duties, which vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Make sure families have a backup way to reach each school if phones go down, such as building email addresses posted on the website.",
+        "Know in advance which state cybersecurity resources are available to districts and how to request them.",
+        "Keep contact details for counsel, a forensics firm and your cyber insurer somewhere you can reach without the network.",
+        "Test restoring from backups that attackers can't reach or change, before winter break."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder after recent school cyberattacks",
+          "body": "Subject: A reminder about cybersecurity before the break\n\nHello,\n\nAnother school district has had parts of its network disrupted by a cybersecurity incident this week. Attacks on schools often start with a phishing email or a stolen password, and attackers often strike over holidays when fewer people are watching.\n\nPlease help protect our schools:\n- Be cautious with unexpected emails that ask you to sign in, open a file or approve a sign-in request.\n- Never approve a multi-factor prompt you did not start.\n- Report anything suspicious to [help desk contact] right away, including during the break.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how to reach your school if phones are down",
+          "body": "Subject: How to reach your school during a technology disruption\n\nDear families,\n\nIf our school phone lines are ever unavailable, you can still reach each school through [alternate contact method, such as building email addresses]. For emergencies, always call 911.\n\nWe regularly review how we protect student and family information. If you get an unexpected message that claims to be from the district and asks for passwords, payments or personal information, please check with [school office contact] before responding.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "text": "Superintendent tells families a cybersecurity incident affected parts of the district network; systems taken offline as a precaution; school to operate normally Dec. 22 (WFSB). Added to this site Dec. 22."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WFSB",
+          "url": "https://www.wfsb.com/2026/12/22/cromwell-public-schools-reports-cybersecurity-incident-affecting-district-network/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-22"
+    },
+    {
+      "id": "richmond-public-schools-2026-10-21",
+      "title": "Richmond Public Schools (Va.): cyberattack exposes student and staff data; elementary recovery continues",
+      "status": "ADDRESSING",
+      "sector": "K-12 district",
+      "region": "Virginia",
+      "scope": "state",
+      "states": [
+        "VA"
+      ],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: one district's own attack, with personal data of students and staff posted online, according to WTVR; other districts are not directly affected.",
+      "started": "2026-10-21",
+      "date_text": "Suspicious activity detected Wednesday, Oct. 21, 2026; recovery update reported Dec. 21, 2026; recovery ongoing",
+      "added": "2026-12-22",
+      "last_updated": "2026-12-21",
+      "resolved_on": null,
+      "status_note": "As of Dec. 21, the district says its server infrastructure is back up and middle and high school work is complete, but elementary schools are still being restored and some elementary teachers do not have laptops (district message to parents, via WTVR).",
+      "briefing": "Richmond Public Schools in Virginia shut down its internet after detecting suspicious activity on Oct. 21, 2026, according to 12 On Your Side. According to WTVR, personal data of current and former students and staff was posted on the dark web during the attack, and the district has offered free credit monitoring. Two months later, the district told parents its server infrastructure is running again and recovery is complete at middle and high schools. Elementary schools are the last still being restored, and some elementary teachers are still without laptops.",
+      "facts": [
+        "The district detected suspicious activity on Oct. 21, 2026, and shut down internet access (12 On Your Side).",
+        "\"Personal data of former and current students and staff was posted on the dark web during the attack\" (WTVR).",
+        "The district offered free credit monitoring; the provider and length of coverage were not stated in the report (WTVR).",
+        "Server infrastructure \"is now back up and running,\" work at middle and high schools is complete and printing is restored, according to the district's message to parents (WTVR, Dec. 21).",
+        "Elementary schools are \"the lone holdouts,\" and some elementary teachers \"do not have laptops\" (WTVR, Dec. 21).",
+        "Cybernews reported in October that ransom notes appeared on staff laptops. We did not find a confirmed claim by a named group, and the district has not publicly named one."
+      ],
+      "stated_cause": "The district described a cybersecurity incident. Cybernews reported ransom notes on staff laptops; the district has not publicly confirmed ransomware or named an attacker in the reports we found.",
+      "affected": "District network, servers, staff laptops and printing; personal data of current and former students and staff posted online, according to WTVR. Full scope of data not yet known.",
+      "reporting": {
+        "summary": "This incident is at another district. Districts that suffer a similar attack may have state reporting and notification duties, which vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "Plan for a long recovery: Richmond's restoration has taken about two months. Know how you would reissue or reimage hundreds of staff devices.",
+        "Decide in advance how you would offer credit or identity monitoring to students and staff if data were posted online.",
+        "Test restoring servers from backups that attackers can't reach or change.",
+        "Review which student and staff records you keep, and delete what you no longer need."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder after recent school cyberattacks",
+          "body": "Subject: Protecting student and staff information\n\nHello,\n\nA large school district recently reported that personal data of students and staff was posted online after a cyberattack, and its recovery has taken about two months. Attacks like this often start with a phishing email or a stolen password.\n\nPlease help protect our schools:\n- Be cautious with unexpected emails that ask you to sign in, open a file or approve a sign-in request.\n- Never approve a multi-factor prompt you did not start.\n- Report anything suspicious to [help desk contact] right away.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect student information (use if families ask about news reports)",
+          "body": "Subject: How we protect student and family information\n\nDear families,\n\nYou may have seen news about cyberattacks at other school districts. [District name] has not been affected. We take the protection of student and family information seriously, and we [summary of protections, for example: require multi-factor sign-in for staff, keep backups offline, and train staff regularly].\n\nIf you get an unexpected message that claims to be from the district and asks for passwords, payments or personal information, please check with [school office contact] before responding.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-10-21",
+          "text": "District detects suspicious activity and shuts down internet access (12 On Your Side)."
+        },
+        {
+          "date": "2026-12-21",
+          "text": "District tells parents server infrastructure is restored and middle and high school work is complete; elementary schools still being restored; WTVR reports student and staff data was posted on the dark web and credit monitoring was offered. Added to this site Dec. 22."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WTVR (Dec. 21)",
+          "url": "https://wtvr.com/news/local-news/richmond/rps-cyber-attack-update-dec-21-2026"
+        },
+        {
+          "title": "12 On Your Side (Oct. 21)",
+          "url": "https://www.12onyourside.com/2026/10/21/cybersecurity-incident-richmond-public-schools-causes-internet-shutdown/"
+        },
+        {
+          "title": "Axios Richmond (Oct. 26)",
+          "url": "https://www.axios.com/local/richmond/2026/10/26/richmond-public-schools-cybersecurity-incident"
+        },
+        {
+          "title": "Cybernews (October)",
+          "url": "https://cybernews.com/news/richmond-schools-ransomware-attack-ransom-note/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-22"
     },
     {
       "id": "hardin-county-cusd-1-2026-12-14",
