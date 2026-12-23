@@ -1,6 +1,178 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "incidents": [
+    {
+      "id": "apple-ios-2026-12-21",
+      "title": "Apple iOS and iPadOS: exploited flaw (CVE-2026-145459) fixed in version 27.3.1",
+      "status": "LIVE",
+      "sector": "Critical vulnerability",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 4,
+      "severity_why": "4 High: an exploited flaw in the iPads and iPhones many districts manage, with a three-day CISA deadline for federal agencies. Not rated 5 because Apple says the attack it knows of was \"extremely sophisticated\" and aimed at specific people, so typical school devices are less likely targets.",
+      "started": "2026-12-21",
+      "date_text": "Update released Monday, Dec. 21, 2026; added to CISA's catalog Dec. 22 with a Dec. 25 federal deadline; ongoing",
+      "added": "2026-12-23",
+      "last_updated": "2026-12-22",
+      "resolved_on": null,
+      "status_note": "Apple released iOS 27.3.1 and iPadOS 27.3.1 on Dec. 21 and says the flaw may have been exploited in targeted attacks (Apple). CISA added it to its Known Exploited Vulnerabilities catalog on Dec. 22 (CISA).",
+      "briefing": "Apple has fixed a flaw in the backup component of iOS and iPadOS that could let a specially crafted database file run an attacker's code on the device. Apple says it is aware of a report that the flaw \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on versions before iOS 27.3. The fix is in iOS 27.3.1 and iPadOS 27.3.1, released Dec. 21. CISA added the flaw to its catalog of exploited vulnerabilities on Dec. 22. Districts that manage iPads or iPhones should push the update through their device management system, especially for devices used by administrators and other leaders.",
+      "facts": [
+        "CVE-2026-145459 is in MobileBackup: \"Processing a maliciously crafted SQLite database may lead to arbitrary code execution\" (Apple).",
+        "Apple says it is aware of a report that the issue \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on iOS versions before iOS 27.3 (Apple).",
+        "Fixed in iOS 27.3.1 and iPadOS 27.3.1, released Dec. 21, 2026, for iPhone 11 and later, iPad Pro 12.9-inch (4th generation and later), iPad Pro 11-inch (2nd generation and later), iPad Air (4th generation and later), iPad (9th generation and later) and iPad mini (6th generation and later) (Apple).",
+        "Apple credits researchers from OpenAI and The Citizen Lab with reporting the flaw (Apple). The same update fixes two other flaws, in BoringSSL and WebKit, that Apple does not describe as exploited.",
+        "Whether Apple has released fixes for older iPads that cannot run iPadOS 27 is not yet known; the advisory we reviewed lists only version 27.3.1.",
+        "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 22, alongside a ServiceNow AI Platform flaw (CVE-2026-138442) (CISA). The catalog lists a Dec. 25 deadline for federal agencies.",
+        "No education-sector victims have been named."
+      ],
+      "stated_cause": "Apple: a flaw in how MobileBackup processed SQLite database files, fixed by restricting the folders where those files are processed. Attackers have not been publicly identified.",
+      "affected": "iPhone and iPad devices on iOS and iPadOS versions before 27.3.1.",
+      "reporting": {
+        "summary": "A vulnerability alone does not trigger notification. If a device was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "CISA's catalog deadlines bind federal civilian agencies only. Reporting a cyber incident to CISA is voluntary for school districts, and CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Push iOS 27.3.1 and iPadOS 27.3.1 to managed devices through your device management system, and set a short deadline for installation.",
+        "Prioritize devices used by the superintendent, board members, business office and IT administrators, since Apple describes targeted attacks on specific people.",
+        "Use your device management reports to find devices that are not updating, including older iPads that may not be able to run iPadOS 27.",
+        "Remind staff with personal iPhones used for district email or multi-factor sign-in to update them too.",
+        "Plan around winter break: devices stored in carts or at home may not update until they are powered on and connected."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: please update your iPhone or iPad",
+          "body": "Subject: Please install the latest iPhone and iPad update\n\nHello,\n\nApple has released an urgent security update (iOS and iPadOS 27.3.1) that fixes a flaw attackers may have used. District-managed iPads and iPhones will receive the update automatically [by date]; please keep your device charged and connected to Wi-Fi so it can install.\n\nIf you use a personal iPhone or iPad for district email or sign-in approvals, please install the update from Settings > General > Software Update.\n\nQuestions can go to [help desk contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: student iPad updates (use if student devices will need to update)",
+          "body": "Subject: Security update for school iPads\n\nDear families,\n\nApple has released a security update for iPads and iPhones. We are installing it on school-issued iPads. If your child has a school iPad at home over the break, please help by keeping it charged and connected to home Wi-Fi so the update can install.\n\nWe have no indication that any school devices were affected. You may also want to update your family's own Apple devices. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-21",
+          "text": "Apple releases iOS 27.3.1 and iPadOS 27.3.1, saying the MobileBackup flaw may have been exploited in targeted attacks."
+        },
+        {
+          "date": "2026-12-22",
+          "text": "CISA adds CVE-2026-145459 to its Known Exploited Vulnerabilities catalog. Added to this site Dec. 23."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Apple security content of iOS 27.3.1 and iPadOS 27.3.1",
+          "url": "https://support.apple.com/en-us/150281"
+        },
+        {
+          "title": "CISA alert (Dec. 22)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "CISA Known Exploited Vulnerabilities catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-23"
+    },
+    {
+      "id": "town-of-plainville-2026-12-22",
+      "title": "Town of Plainville (Conn.): cybersecurity issue takes shared town and school network offline",
+      "status": "LIVE",
+      "sector": "K-12 district / municipal government",
+      "region": "Connecticut",
+      "scope": "state",
+      "states": [
+        "CT"
+      ],
+      "k12_relevant": true,
+      "severity": 2,
+      "severity_why": "2 Low: indirect effect on other schools. A town network shared with Plainville's public schools is offline; the effect on school operations is not yet known, and the town says it has no indication of a consequential data breach.",
+      "started": "2026-12-22",
+      "date_text": "Suspicious activity found \"last week\" (week of Dec. 14, 2026), exact date not stated; reported Tuesday, Dec. 22, about 9:42 a.m. ET; ongoing",
+      "added": "2026-12-23",
+      "last_updated": "2026-12-22",
+      "resolved_on": null,
+      "status_note": "As of Dec. 22, the town's computer networks, which serve town offices and the community schools, remained offline while IT staff and outside experts assessed the incident (Town of Plainville, via WFSB).",
+      "briefing": "The Town of Plainville, Conn., says its shared IT department found suspicious activity on the network that serves both town offices and the town's public schools, and acted to contain it. As of Dec. 22, those networks were still offline while the IT team and outside cybersecurity experts assessed the incident before restoring systems. Town phone lines, including 911, kept working. The town says there is \"no indication of a consequential data breach,\" and calls it \"an evolving situation.\" It is the third Connecticut school-related network incident reported in about a month, after Waterbury and Cromwell.",
+      "facts": [
+        "The town's shared IT department \"identified suspicious activity on the network\" and acted to contain it; the town says this happened the previous week (WFSB, citing the town).",
+        "The town's computer networks, which serve town offices and community schools, remained offline as of the latest update (WFSB).",
+        "All phone lines to town offices, including 911, remained working, and the town website stayed up with some features possibly unavailable (WFSB).",
+        "The town says there is \"no indication of a consequential data breach\" and no indication sensitive information was compromised so far (WFSB).",
+        "The report does not say whether schools were open or how classes were affected. The school district has not issued a separate statement in the reporting we found.",
+        "The town has not said what caused the incident. No group has publicly claimed responsibility."
+      ],
+      "stated_cause": "The town said: suspicious activity on the network. Cause not stated.",
+      "affected": "Town computer networks shared by town offices and Plainville's community schools. Whether data was accessed is not yet known; the town says it has no indication of a consequential data breach.",
+      "reporting": {
+        "summary": "This incident is at another town and its schools. Districts that suffer a similar attack may have state reporting and notification duties, which vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          },
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          }
+        ]
+      },
+      "next_steps": [
+        "If your district shares a network or IT department with a town or county, agree in writing who leads during an incident and how schools will be told.",
+        "Check whether town and school systems are separated on the network so a problem in one does not take down the other.",
+        "Keep contact details for counsel, a forensics firm and your cyber insurer somewhere you can reach without the network.",
+        "Test restoring from backups that attackers can't reach or change, before students return from winter break."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff reminder after recent Connecticut school network incidents",
+          "body": "Subject: A reminder about cybersecurity over the break\n\nHello,\n\nSeveral school districts and towns have had their networks disrupted by cybersecurity incidents this month. Attackers often strike over holidays when fewer people are watching.\n\nPlease help protect our schools:\n- Be cautious with unexpected emails that ask you to sign in, open a file or approve a sign-in request.\n- Never approve a multi-factor prompt you did not start.\n- Report anything suspicious to [help desk contact] right away, including during the break.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect school systems (use if families ask about news reports)",
+          "body": "Subject: How we protect student and family information\n\nDear families,\n\nYou may have seen news about network problems at other towns and school districts. [District name] has not been affected. We regularly review how we protect student and family information, including [summary of protections, for example: multi-factor sign-in for staff, backups kept offline and regular staff training].\n\nIf you get an unexpected message that claims to be from the district and asks for passwords, payments or personal information, please check with [school office contact] before responding.\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-22",
+          "text": "Town says its shared IT department found suspicious activity on the town and school network the previous week; networks remain offline; no indication of a consequential data breach (WFSB). Added to this site Dec. 23."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WFSB",
+          "url": "https://www.wfsb.com/2026/12/22/cybersecurity-issue-impacts-town-plainville-public-schools-network/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-23"
+    },
     {
       "id": "mitel-micollab-2026-12-02",
       "title": "Mitel MiCollab and MiVoice Business: eight exploited flaws in phone and collaboration servers",
@@ -411,20 +583,24 @@
       "title": "Hazel Health: school telehealth provider breach exposes student names, birth dates and ID numbers",
       "status": "ADDRESSING",
       "sector": "Edtech / school health services",
-      "region": "U.S.; confirmed in one Virginia district so far",
+      "region": "U.S.; confirmed in districts in Illinois and Virginia, with a Colorado district also reported",
       "scope": "national",
       "states": [],
       "k12_relevant": true,
-      "severity": 4,
-      "severity_why": "4 High: confirmed exposure of student names, birth dates and student ID numbers at a telehealth vendor that says it serves more than 200 school districts. Only one district has publicly confirmed impact so far, and whether health records were involved is not yet known.",
+      "severity": 5,
+      "severity_why": "5 Critical: confirmed exposure of student data at a telehealth vendor that serves more than 200 school districts. Large districts in two states have confirmed impact, and Chicago Public Schools says protected health information may have been accessed for some students.",
       "started": "2026-09-04",
-      "date_text": "Unauthorized access Sept. 4–9, 2026; districts first notified in September; Henrico County Public Schools (Va.) notified families Dec. 11; reported Dec. 14",
+      "date_text": "Unauthorized access Sept. 4–9, 2026; districts first notified in September; Henrico County Public Schools (Va.) notified families Dec. 11; Chicago Public Schools announced its impact Tuesday, Dec. 22",
       "added": "2026-12-18",
-      "last_updated": "2026-12-14",
+      "last_updated": "2026-12-22",
       "resolved_on": null,
-      "status_note": "Hazel Health says it is working with schools to assess the impact and will support outreach to affected students \"in the coming weeks\" (Hazel Health spokesperson, via WWBT). Whether medical or mental health records were involved has not been stated.",
-      "briefing": "Hazel Health, a company that provides virtual physical and mental health care to students through school partnerships, had a security incident between Sept. 4 and 9, 2026. Henrico County Public Schools in Virginia told families on Dec. 11 that names, dates of birth and student ID numbers of about 42,500 current and former students were exposed. The district says students who never used Hazel's services may be affected, because it shares basic directory information for all students so Hazel can check eligibility. Hazel Health says it serves more than 200 districts nationwide, and other districts that share student data with it should ask whether their students were involved.",
+      "status_note": "On Dec. 22, Chicago Public Schools said about 115,000 current and former students were affected and that protected health information may have been accessed for some (Chalkbeat Chicago). Hazel Health says it will contact affected families; it did not respond to Chalkbeat's request for comment.",
+      "briefing": "Hazel Health, a company that provides virtual physical and mental health care to students through school partnerships, had a security incident between Sept. 4 and 9, 2026. Henrico County Public Schools in Virginia told families on Dec. 11 that names, dates of birth and student ID numbers of about 42,500 current and former students were exposed. On Dec. 22, Chicago Public Schools said about 115,000 current and former students were affected, and that Hazel may have had access to protected health information for students referred for additional services. Chalkbeat reports that Hazel has also reported breaches at districts in Colorado. Districts that share student data with Hazel Health, now or in the past, should ask in writing whether their students were involved.",
       "facts": [
+        "Chicago Public Schools says about 115,000 current and former students were affected. Data includes names, birth dates, district and state ID numbers, demographic information and parent or guardian contact information (Chalkbeat Chicago, citing the district).",
+        "For the roughly 1% of Chicago students referred for additional services, the district says Hazel \"might have had access to 'protected health information'\" (Chalkbeat Chicago).",
+        "Chicago Public Schools says Social Security numbers and financial information were never shared with Hazel, and that there is \"no evidence of identity theft or fraud\" so far (Chalkbeat Chicago).",
+        "Chalkbeat reports that Hazel ended its Chicago contract in June 2026, and that the company has also reported breaches at districts in Virginia and Colorado. The Colorado districts have not been publicly named in the reporting we found.",
         "About 42,500 current and former Henrico County Public Schools students were affected; exposed data includes names, dates of birth and student ID numbers (WWBT, citing the district).",
         "The district says Hazel Health does not keep Social Security numbers or payment information, so those were not involved (WWBT).",
         "The district received preliminary notice in September, but Hazel Health did not confirm the extent of the impact on Henrico students until early December (WWBT).",
@@ -434,7 +610,7 @@
         "Hazel Health says it serves more than 200 school districts. In September, the Kent School District in Washington said Hazel Health had notified districts nationwide of unauthorized access and temporarily suspended its services (Patch). It is not yet known how many other districts' students were affected."
       ],
       "stated_cause": "Hazel Health, as relayed by the district: a security incident with unauthorized access between Sept. 4 and 9. How it happened has not been stated.",
-      "affected": "Student names, dates of birth and student ID numbers held by Hazel Health; about 42,500 students in one Virginia district confirmed. Whether health records were involved is not yet known.",
+      "affected": "Student names, dates of birth, student and state ID numbers, demographic information and parent or guardian contact information held by Hazel Health; about 42,500 students in Henrico County (Va.) and about 115,000 in Chicago confirmed. Chicago says protected health information may have been accessed for students referred for additional services.",
       "reporting": {
         "summary": "If Hazel Health confirms your students' information was involved, state student-data, breach-notification and health-privacy laws and your data privacy agreement may set notice duties and timelines. Requirements vary by state and vendor contract; confirm with counsel.",
         "items": [
@@ -451,6 +627,14 @@
             }
           },
           {
+            "jurisdiction": "Illinois (example)",
+            "text": "According to Chalkbeat, Illinois law requires companies to report breaches to districts within 30 days, and districts then have 30 days to notify parents.",
+            "source": {
+              "title": "Chalkbeat Chicago",
+              "url": "https://www.chalkbeat.org/chicago/2026/12/23/hazel-health-data-breach-reveals-student-information/"
+            }
+          },
+          {
             "jurisdiction": "Federal",
             "text": "FERPA governs disclosure of student education records. The U.S. Department of Education's Student Privacy Policy Office publishes guidance on responding to data breaches.",
             "source": {
@@ -461,7 +645,7 @@
         ]
       },
       "next_steps": [
-        "Check whether your district, or any school in it, partners with Hazel Health or shares student rosters with it.",
+        "Check whether your district, or any school in it, partners with Hazel Health or shares student rosters with it, now or in the past: Chicago's contract had ended months before it learned the scope.",
         "If so, ask Hazel Health in writing whether your students' data was involved, which data fields, whether any health records were affected, and when you will receive findings.",
         "Review what directory data you share with health and wellness vendors for eligibility checks, and limit it to what is needed.",
         "Check your data privacy agreement for breach-notice timelines and who notifies families.",
@@ -491,9 +675,17 @@
         {
           "date": "2026-12-14",
           "text": "WWBT and Patch report the breach; Hazel Health says it is working with districts to assess the impact. Added to this site Dec. 18."
+        },
+        {
+          "date": "2026-12-22",
+          "text": "Chicago Public Schools says about 115,000 current and former students were affected and that protected health information may have been accessed for some; Chalkbeat reports Hazel has also reported breaches at districts in Colorado. Severity raised from 4 to 5 because confirmed student data exposure now spans districts in several states (Chalkbeat Chicago)."
         }
       ],
       "sources": [
+        {
+          "title": "Chalkbeat Chicago (Dec. 23)",
+          "url": "https://www.chalkbeat.org/chicago/2026/12/23/hazel-health-data-breach-reveals-student-information/"
+        },
         {
           "title": "WWBT (12 On Your Side)",
           "url": "https://www.12onyourside.com/2026/12/14/more-than-4200-current-former-henrico-students-impacted-by-data-breach/"
@@ -507,8 +699,8 @@
           "url": "https://www.wtvr.com/news/local-news/henrico-county/school-data-breach-dec-11-2026"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-18"
+      "change": "updated",
+      "changed_on": "2026-12-23"
     },
     {
       "id": "cromwell-public-schools-2026-12-21",
