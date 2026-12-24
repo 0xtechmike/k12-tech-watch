@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "incidents": [
     {
       "id": "apple-ios-2026-12-21",
@@ -15,7 +15,7 @@
       "started": "2026-12-21",
       "date_text": "Update released Monday, Dec. 21, 2026; added to CISA's catalog Dec. 22 with a Dec. 25 federal deadline; ongoing",
       "added": "2026-12-23",
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-24",
       "resolved_on": null,
       "status_note": "Apple released iOS 27.3.1 and iPadOS 27.3.1 on Dec. 21 and says the flaw may have been exploited in targeted attacks (Apple). CISA added it to its Known Exploited Vulnerabilities catalog on Dec. 22 (CISA).",
       "briefing": "Apple has fixed a flaw in the backup component of iOS and iPadOS that could let a specially crafted database file run an attacker's code on the device. Apple says it is aware of a report that the flaw \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on versions before iOS 27.3. The fix is in iOS 27.3.1 and iPadOS 27.3.1, released Dec. 21. CISA added the flaw to its catalog of exploited vulnerabilities on Dec. 22. Districts that manage iPads or iPhones should push the update through their device management system, especially for devices used by administrators and other leaders.",
@@ -24,7 +24,7 @@
         "Apple says it is aware of a report that the issue \"may have been exploited in an extremely sophisticated attack against specific targeted individuals\" on iOS versions before iOS 27.3 (Apple).",
         "Fixed in iOS 27.3.1 and iPadOS 27.3.1, released Dec. 21, 2026, for iPhone 11 and later, iPad Pro 12.9-inch (4th generation and later), iPad Pro 11-inch (2nd generation and later), iPad Air (4th generation and later), iPad (9th generation and later) and iPad mini (6th generation and later) (Apple).",
         "Apple credits researchers from OpenAI and The Citizen Lab with reporting the flaw (Apple). The same update fixes two other flaws, in BoringSSL and WebKit, that Apple does not describe as exploited.",
-        "Whether Apple has released fixes for older iPads that cannot run iPadOS 27 is not yet known; the advisory we reviewed lists only version 27.3.1.",
+        "Apple also released updates on Dec. 21 for older devices, including iPadOS 26.7.5, iOS and iPadOS 18.7.13 (covering iPad 7th generation) and iPadOS 17.7.12 (covering iPad 6th generation and older iPad Pro models). Their security notes list a BoringSSL fix but do not list the MobileBackup fix (Apple security releases). Apple has not said whether those older versions are affected by the exploited flaw; that is not yet known.",
         "CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 22, alongside a ServiceNow AI Platform flaw (CVE-2026-138442) (CISA). The catalog lists a Dec. 25 deadline for federal agencies.",
         "No education-sector victims have been named."
       ],
@@ -50,7 +50,7 @@
       "next_steps": [
         "Push iOS 27.3.1 and iPadOS 27.3.1 to managed devices through your device management system, and set a short deadline for installation.",
         "Prioritize devices used by the superintendent, board members, business office and IT administrators, since Apple describes targeted attacks on specific people.",
-        "Use your device management reports to find devices that are not updating, including older iPads that may not be able to run iPadOS 27.",
+        "Use your device management reports to find devices that are not updating. Install Apple's Dec. 21 updates on older iPads that cannot run iPadOS 27 (for example iPadOS 17.7.12 or 18.7.13), and plan to replace devices that no longer receive updates, since Apple has not said whether older versions are affected.",
         "Remind staff with personal iPhones used for district email or multi-factor sign-in to update them too.",
         "Plan around winter break: devices stored in carts or at home may not update until they are powered on and connected."
       ],
@@ -74,9 +74,17 @@
         {
           "date": "2026-12-22",
           "text": "CISA adds CVE-2026-145459 to its Known Exploited Vulnerabilities catalog. Added to this site Dec. 23."
+        },
+        {
+          "date": "2026-12-24",
+          "text": "Added detail from Apple's security releases page: Apple's Dec. 21 updates for older iPads and iPhones (iPadOS 17.7.12, iOS and iPadOS 18.7.13, iPadOS 26.7.5) do not list the exploited MobileBackup fix. Apple has not said whether older versions are affected."
         }
       ],
       "sources": [
+        {
+          "title": "Apple security releases",
+          "url": "https://support.apple.com/en-us/100100"
+        },
         {
           "title": "Apple security content of iOS 27.3.1 and iPadOS 27.3.1",
           "url": "https://support.apple.com/en-us/150281"
@@ -90,8 +98,8 @@
           "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-23"
+      "change": "updated",
+      "changed_on": "2026-12-24"
     },
     {
       "id": "town-of-plainville-2026-12-22",
@@ -1754,11 +1762,11 @@
       "severity": 5,
       "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
       "started": "2026-12-15",
-      "date_text": "Catalog additions Dec. 15, 16, 17 and 18, 2026",
+      "date_text": "Catalog additions Dec. 15, 16, 17, 18, 22 and 23, 2026",
       "added": "2026-12-16",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-23",
       "resolved_on": null,
-      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17 and 10 on Dec. 18 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 18 additions are eight Mitel MiCollab flaws, tracked in their own entry, and two Acronis Backup flaws.",
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17, 10 on Dec. 18, 2 on Dec. 22 and 4 on Dec. 23 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 23 additions, in Six Apart Movable Type and Quantum CatDV Server, are not products commonly used in schools.",
       "briefing": "From Dec. 15 to 18, CISA added 37 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall, Barracuda email gateway and Mitel MiCollab flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
       "facts": [
         "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
@@ -1769,6 +1777,8 @@
         "Ping Identity PingAM (CVE-2026-133146), added Dec. 17: affects some self-hosted sign-in deployments with self-service registration exposed (CISA).",
         "Acronis Backup (CVE-2026-152070, an authorization flaw, and CVE-2026-152079, a command-injection flaw), added Dec. 18 (CISA). Public reporting ties recent exploited Acronis flaws to its backup plugin for cPanel and WHM web-hosting servers (Help Net Security); check Acronis's advisories for the affected products.",
         "Mitel MiCollab and MiVoice Business (eight flaws), added Dec. 18 with a Dec. 21 federal deadline: tracked in their own entry on this site (CISA, The Hacker News).",
+        "Dec. 22: Apple iOS and iPadOS (CVE-2026-145459, tracked in its own entry) and ServiceNow AI Platform (CVE-2026-138442) (CISA).",
+        "Dec. 23: two flaws in Six Apart Movable Type, a website publishing system (CVE-2026-125615, command injection, and CVE-2026-144980), and two in Quantum CatDV Server, a media-asset management server (CVE-2026-156441, missing authentication, and CVE-2026-156442, SQL injection). CISA says it added them \"based on evidence of active exploitation\" (CISA). These products are not common in schools.",
         "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
         "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
       ],
@@ -1828,9 +1838,25 @@
         {
           "date": "2026-12-18",
           "text": "CISA adds 10 flaws: eight in Mitel MiCollab and MiVoice Business (tracked in their own entry) and two in Acronis Backup."
+        },
+        {
+          "date": "2026-12-22",
+          "text": "CISA adds two flaws: Apple iOS and iPadOS (tracked in its own entry) and ServiceNow AI Platform."
+        },
+        {
+          "date": "2026-12-23",
+          "text": "CISA adds four flaws in Six Apart Movable Type and Quantum CatDV Server, neither common in schools."
         }
       ],
       "sources": [
+        {
+          "title": "CISA alert (Dec. 23)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "CISA alert (Dec. 22)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
         {
           "title": "CISA alert (Dec. 18)",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
@@ -1873,7 +1899,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-19"
+      "changed_on": "2026-12-24"
     },
     {
       "id": "college-board-2026-11-27",
