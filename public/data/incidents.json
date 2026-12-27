@@ -1,6 +1,172 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "incidents": [
+    {
+      "id": "blackboard-2026-12-26",
+      "title": "Blackboard: learning management system taken offline worldwide during security incident",
+      "status": "LIVE",
+      "sector": "Edtech / learning management",
+      "region": "Worldwide",
+      "scope": "worldwide",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: a learning management system (LMS) is down worldwide because of a security incident, but reporting so far names only colleges and universities, K-12 schools are on winter break, and no data exposure has been confirmed.",
+      "started": "2026-12-26",
+      "date_text": "Began Saturday, Dec. 26, 2026, at 4:47 a.m. EST (ET); last status update Dec. 26 at 4:48 p.m. EST (ET); Blackboard estimated at 4:24 p.m. EST on Dec. 26 that restoration would take at least another 24 hours; ongoing",
+      "added": "2026-12-27",
+      "last_updated": "2026-12-26",
+      "resolved_on": null,
+      "status_note": "As of its last update on Dec. 26, Blackboard said the LMS remained unavailable \"out of an abundance of caution\" and that restoring it would take \"a minimum of an additional 24 hours\" (Blackboard status page). It has not said what caused the incident or whether any data was accessed.",
+      "briefing": "Blackboard took its Blackboard LMS (learning management system) offline worldwide early on Dec. 26 while it investigates what it calls a security incident. Its status page shows a major outage for its cloud-hosted (SaaS) service in every listed region, including the United States and its U.S. government cloud. Blackboard says it believes an \"isolated subset\" of LMS customers was affected and will contact them directly if their information was affected. It has not named a cause or an attacker, and it has not said whether data was taken. Coverage so far names universities; whether any K-12 schools or districts are affected is not yet known.",
+      "facts": [
+        "Blackboard posted at 4:47 a.m. EST (ET) on Dec. 26: \"We are investigating a security incident affecting Blackboard LMS,\" and said it took the system offline \"as a precaution\" (Blackboard status page).",
+        "At 4:24 p.m. EST (ET), Blackboard said it was \"identifying impacted customers, which we believe to be an isolated subset of our LMS customers,\" that the LMS \"remains unavailable,\" and that restoration would take \"a minimum of an additional 24 hours\" (Blackboard status page).",
+        "A 4:48 p.m. EST (ET) correction added its regional SaaS services (United States, U.S. Gov Cloud, Asia Pacific, Europe, Africa and Saudi Arabia), saying they \"have been affected since the start of this incident\" and that this was \"not a new or expanded outage\" (Blackboard status page).",
+        "Blackboard says it will contact affected customers directly if it determines their information was affected (Blackboard status page). It has not confirmed or ruled out data access.",
+        "No cause or attacker has been named, and no group has publicly claimed responsibility in the reporting we found (Blackboard status page, BreachNews).",
+        "Universities in the United States and Europe were among the institutions cut off, according to BreachNews. No K-12 school or district has been named as affected."
+      ],
+      "stated_cause": "Blackboard: a \"security incident\" affecting Blackboard LMS. Cause not stated.",
+      "affected": "Blackboard LMS cloud-hosted (SaaS) service in all listed regions. Whether any customer data was accessed is not yet known.",
+      "reporting": {
+        "summary": "An outage alone does not trigger notification. If Blackboard tells a district or school that student or staff information was affected, state student-data and breach-notification laws and your vendor contract may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Find out whether your district, any school, or any partner college used for dual-enrollment or online courses uses Blackboard LMS.",
+        "If you are a Blackboard customer, watch the Blackboard status page and your account contacts for a direct notice, and ask your account representative whether your institution is in the affected subset.",
+        "Plan for the LMS not being available when classes resume: tell teachers where to post assignments and how students will submit work in the meantime.",
+        "Warn staff and students that scammers often use well-known outages as cover: treat unexpected emails about Blackboard that ask for a password reset or sign-in as possible phishing.",
+        "Check your vendor contract for breach-notification terms in case Blackboard reports that data was affected."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: Blackboard is unavailable (use if your district or a partner college uses Blackboard)",
+          "body": "Subject: Blackboard is temporarily unavailable\n\nHello,\n\nBlackboard, the company that provides [LMS name], has taken its system offline worldwide while it investigates a security incident. The company has not said when it will be back, beyond that it will take at least another day.\n\nWhat this means for you: you cannot reach courses, assignments or grades in [LMS name] right now. If you need to share work with students before it returns, please use [alternative tool or method].\n\nPlease be careful with any email claiming to be from Blackboard that asks you to reset a password or sign in. Report anything suspicious to [help desk contact].\n\nWe will share an update when we hear more.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: Blackboard outage (use if families ask and your district or a partner college uses Blackboard)",
+          "body": "Subject: Online class system temporarily unavailable\n\nDear families,\n\nThe company that provides [LMS name], an online system some of our students use for coursework, has temporarily turned it off while it looks into a security problem. This is happening at schools and colleges around the world.\n\nAt this time, the company has not said that any student or family information was affected. Families do not need to take any action. If students have work due in [LMS name], teachers will share another way to turn it in.\n\nPlease be cautious of any message asking for a password or personal information that claims to be about this outage. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-26",
+          "text": "Blackboard takes Blackboard LMS offline worldwide at 4:47 a.m. EST (ET) while investigating a security incident; by 4:24 p.m. EST it says an \"isolated subset\" of customers is affected and restoration will take at least another 24 hours (Blackboard status page). Added to this site Dec. 27."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Blackboard status page",
+          "url": "https://status.blackboard.com/"
+        },
+        {
+          "title": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/blackboard-lms-offline-worldwide-security-incident"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-27"
+    },
+    {
+      "id": "myschoolworx-2026-11-23",
+      "title": "MySchoolWorx: student information system vendor reports theft of student and teacher data from enrollment forms",
+      "status": "ADDRESSING",
+      "sector": "Edtech / student information system",
+      "region": "United States",
+      "scope": "national",
+      "states": [],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: a school software vendor confirms that student and teacher data, including Social Security numbers, was stolen, but it is a smaller vendor and has not named the schools affected, so impact on a typical district is limited.",
+      "started": "2026-11-23",
+      "date_text": "Vendor became aware Monday, Nov. 23, 2026 (time not stated); affected system disabled Nov. 24; notice last updated Dec. 23; investigation and notification ongoing",
+      "added": "2026-12-27",
+      "last_updated": "2026-12-23",
+      "resolved_on": null,
+      "status_note": "MySchoolWorx says it retired the affected enrollment form software on Nov. 24, reported the incident to the FBI, and has not found that information was taken from any other MySchoolWorx system (MySchoolWorx notice, updated Dec. 23). It has not said how many people were affected.",
+      "briefing": "MySchoolWorx, which sells a student information system to schools, says someone stole personal information through its online enrollment form software. The company says it learned of the theft on Nov. 23, 2026, disabled the system the next day and has permanently retired that software. The stolen information belonged to current or former students and teachers at schools that use or used the system, and included names, addresses, birth dates, Social Security numbers and limited medical alert information. The company has not said how many people or which schools were affected.",
+      "facts": [
+        "MySchoolWorx says it became aware on Nov. 23, 2026, of \"a cybersecurity incident involving unauthorized exfiltration of certain personal information\" (MySchoolWorx notice).",
+        "On Nov. 24, the company disabled the affected system and retired its enrollment form software (MySchoolWorx notice).",
+        "Information involved: \"name, address, and date of birth,\" \"Social Security numbers, and limited medical alert information\" of \"current or former students and teachers\" at schools that \"use or used\" the system (MySchoolWorx notice).",
+        "The company says the form did not ask for parents' Social Security numbers, government ID numbers, bank or card details, or health insurance numbers (MySchoolWorx notice).",
+        "The company reported the incident to the FBI, and says its review \"has not found that information was taken from any other MySchoolWorx system\" (MySchoolWorx notice).",
+        "MySchoolWorx has not given a total number of people affected or named the schools involved (MySchoolWorx notice). Reports of a Massachusetts state filing could not be confirmed against the state's own records."
+      ],
+      "stated_cause": "MySchoolWorx: unauthorized exfiltration of personal information from its enrollment form software. How the attacker got in has not been stated.",
+      "affected": "Names, addresses, birth dates, Social Security numbers and limited medical alert information of current or former students and teachers at schools that use or used MySchoolWorx (MySchoolWorx). Number of people and schools: not yet known.",
+      "reporting": {
+        "summary": "If your school or district uses or used MySchoolWorx, ask the vendor whether your records were involved. If they were, state student-data and breach-notification laws and your vendor contract may set duties for the vendor, the school, or both. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Check whether your district or any of its schools uses or used MySchoolWorx, including its online enrollment forms.",
+        "If so, ask the vendor in writing whether your students' or staff members' records were involved, how many, and when affected people will be notified.",
+        "Review your vendor contract for breach-notification duties and timelines.",
+        "Prepare to answer family questions and to point affected people to the credit monitoring or support the vendor offers.",
+        "Review what personal information your own online enrollment forms collect, and stop collecting Social Security numbers where they are not required."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: vendor data incident (use only if your school uses or used MySchoolWorx)",
+          "body": "Subject: Data security incident at one of our software vendors\n\nHello,\n\nMySchoolWorx, a company that provides [system name] to our school, has reported that personal information was stolen from its online enrollment form software. The company says the information belonged to some current or former students and teachers at schools that use or used its system, and may include names, addresses, birth dates, Social Security numbers and limited medical alert information.\n\nWe are working with the company to learn whether our records were involved. [We have / have not yet] been told that our school's information was affected. If you are contacted about this, or if families ask, please refer questions to [contact].\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: vendor data incident (use only if the vendor confirms your school's records were involved)",
+          "body": "Subject: Information about a data incident at a school software company\n\nDear families,\n\nWe want to let you know about a data security incident at MySchoolWorx, a company that provides [system name] to our school. The company says that personal information entered into its online enrollment forms was stolen. The company has told us that information about [some of our current or former students / staff] was involved.\n\nAccording to the company, this information may include names, addresses, dates of birth, Social Security numbers and limited medical alert information. The company says it has shut down the affected system and reported the incident to the FBI.\n\n[Describe any notice or support the company is providing, such as credit monitoring.] As a precaution, you may wish to watch for unexpected mail or account activity in your child's name.\n\nIf you have questions, please contact [school office contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-11-23",
+          "text": "MySchoolWorx becomes aware of data theft from its enrollment form software; it disables the system on Nov. 24 (MySchoolWorx notice)."
+        },
+        {
+          "date": "2026-12-23",
+          "text": "MySchoolWorx's public incident notice is updated, describing the data involved and the retirement of the software (MySchoolWorx notice). Added to this site Dec. 27."
+        }
+      ],
+      "sources": [
+        {
+          "title": "MySchoolWorx incident notice",
+          "url": "https://services.myschoolworx.com/incident"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-27"
+    },
     {
       "id": "papercut-ng-mf-2026-12-24",
       "title": "PaperCut NG and MF print servers: unpatched flaws under targeted attack, fix due Dec. 28-29",
