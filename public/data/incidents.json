@@ -1,34 +1,38 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "incidents": [
     {
       "id": "blackboard-2026-12-26",
-      "title": "Blackboard: learning management system taken offline worldwide during security incident",
-      "status": "LIVE",
+      "title": "Blackboard: learning management system taken offline worldwide after unauthorized access",
+      "status": "ADDRESSING",
       "sector": "Edtech / learning management",
       "region": "Worldwide",
       "scope": "worldwide",
       "states": [],
       "k12_relevant": true,
       "severity": 3,
-      "severity_why": "3 Moderate: a learning management system (LMS) is down worldwide because of a security incident, but reporting so far names only colleges and universities, K-12 schools are on winter break, and no data exposure has been confirmed.",
+      "severity_why": "3 Moderate: a learning management system (LMS) was down worldwide for more than two days after unauthorized access, but service is now restored for most customers, reporting names only colleges and universities, K-12 schools are on winter break, and no data exposure has been confirmed.",
       "started": "2026-12-26",
-      "date_text": "Began Saturday, Dec. 26, 2026, at 4:47 a.m. EST (ET); last status update Dec. 26 at 4:48 p.m. EST (ET); Blackboard estimated at 4:24 p.m. EST on Dec. 26 that restoration would take at least another 24 hours; ongoing",
+      "date_text": "Taken offline Saturday, Dec. 26, 2026, at 4:47 a.m. EST (ET); unauthorized access acknowledged Dec. 27 at 1:06 p.m. EST; restoration began about 7 p.m. EST Dec. 27; Blackboard said at 8:35 a.m. EST Monday, Dec. 28 that all instances were restored except a small number of affected customers; investigation ongoing",
       "added": "2026-12-27",
-      "last_updated": "2026-12-26",
+      "last_updated": "2026-12-28",
       "resolved_on": null,
-      "status_note": "As of its last update on Dec. 26, Blackboard said the LMS remained unavailable \"out of an abundance of caution\" and that restoring it would take \"a minimum of an additional 24 hours\" (Blackboard status page). It has not said what caused the incident or whether any data was accessed.",
-      "briefing": "Blackboard took its Blackboard LMS (learning management system) offline worldwide early on Dec. 26 while it investigates what it calls a security incident. Its status page shows a major outage for its cloud-hosted (SaaS) service in every listed region, including the United States and its U.S. government cloud. Blackboard says it believes an \"isolated subset\" of LMS customers was affected and will contact them directly if their information was affected. It has not named a cause or an attacker, and it has not said whether data was taken. Coverage so far names universities; whether any K-12 schools or districts are affected is not yet known.",
+      "status_note": "Blackboard said at 8:35 a.m. EST (ET) on Dec. 28 that all Blackboard LMS instances were restored across all environments, except a small number of customers affected by the security incident, whom it has notified (Blackboard status page). It has not stated a cause or said whether any data was accessed.",
+      "briefing": "Blackboard took its Blackboard LMS (learning management system) offline worldwide early on Dec. 26 because of a security incident. On Dec. 27 it referred to \"the unauthorized access\" and said keeping the system offline had limited its impact. Blackboard began restoring service that evening and said on the morning of Dec. 28 that all customers were back online except a small number affected by the incident, whom it has contacted. As part of the restoration, it moved up a change to single sign-on (SAML) settings that had been planned for Dec. 31, and some schools may need to update their sign-on setup. Blackboard has not named a cause or an attacker or said whether data was taken; coverage so far names universities, and whether any K-12 schools are affected is not yet known.",
       "facts": [
         "Blackboard posted at 4:47 a.m. EST (ET) on Dec. 26: \"We are investigating a security incident affecting Blackboard LMS,\" and said it took the system offline \"as a precaution\" (Blackboard status page).",
         "At 4:24 p.m. EST (ET), Blackboard said it was \"identifying impacted customers, which we believe to be an isolated subset of our LMS customers,\" that the LMS \"remains unavailable,\" and that restoration would take \"a minimum of an additional 24 hours\" (Blackboard status page).",
         "A 4:48 p.m. EST (ET) correction added its regional SaaS services (United States, U.S. Gov Cloud, Asia Pacific, Europe, Africa and Saudi Arabia), saying they \"have been affected since the start of this incident\" and that this was \"not a new or expanded outage\" (Blackboard status page).",
+        "At 1:06 p.m. EST (ET) on Dec. 27, Blackboard said its initial investigation was complete, remediation was nearly finished, and taking the system offline had allowed it to \"limit the impact of the unauthorized access\" (Blackboard status page).",
+        "At 7 p.m. EST on Dec. 27, Blackboard said restoration had begun, that some customers would need configuration changes, and that a SAML (single sign-on) signed-assertion update previously scheduled for Dec. 31 would be part of this release (Blackboard status page).",
+        "At 8:35 a.m. EST on Dec. 28, Blackboard said: \"At this time all Blackboard LMS instances have been restored across all environments,\" except a small number of customers affected by and notified about the security incident. It directed institutions with sign-on problems to its SAML update instructions and support (Blackboard status page).",
+        "Some secondary reports say the intruder got in through a single sign-on configuration problem; Blackboard's own updates do not say this, so it is unconfirmed.",
         "Blackboard says it will contact affected customers directly if it determines their information was affected (Blackboard status page). It has not confirmed or ruled out data access.",
         "No cause or attacker has been named, and no group has publicly claimed responsibility in the reporting we found (Blackboard status page, BreachNews).",
         "Universities in the United States and Europe were among the institutions cut off, according to BreachNews. No K-12 school or district has been named as affected."
       ],
-      "stated_cause": "Blackboard: a \"security incident\" affecting Blackboard LMS. Cause not stated.",
-      "affected": "Blackboard LMS cloud-hosted (SaaS) service in all listed regions. Whether any customer data was accessed is not yet known.",
+      "stated_cause": "Blackboard: a \"security incident\" involving \"unauthorized access\" to Blackboard LMS. Root cause not stated.",
+      "affected": "Blackboard LMS cloud-hosted (SaaS) service in all listed regions was offline Dec. 26-28; a small number of customers affected by the security incident were notified directly. Whether any customer data was accessed is not yet known.",
       "reporting": {
         "summary": "An outage alone does not trigger notification. If Blackboard tells a district or school that student or staff information was affected, state student-data and breach-notification laws and your vendor contract may apply. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
         "items": [
@@ -49,29 +53,42 @@
       "next_steps": [
         "Find out whether your district, any school, or any partner college used for dual-enrollment or online courses uses Blackboard LMS.",
         "If you are a Blackboard customer, watch the Blackboard status page and your account contacts for a direct notice, and ask your account representative whether your institution is in the affected subset.",
-        "Plan for the LMS not being available when classes resume: tell teachers where to post assignments and how students will submit work in the meantime.",
+        "If you sign in to Blackboard through single sign-on, follow Blackboard's SAML update instructions and test sign-in before classes resume.",
+        "If you have not been told you are in the affected group, confirm with Blackboard that your site is restored; if you are in it, ask what was accessed and when you will get findings.",
         "Warn staff and students that scammers often use well-known outages as cover: treat unexpected emails about Blackboard that ask for a password reset or sign-in as possible phishing.",
         "Check your vendor contract for breach-notification terms in case Blackboard reports that data was affected."
       ],
       "draft_comms": [
         {
           "audience": "Staff",
-          "title": "Staff note: Blackboard is unavailable (use if your district or a partner college uses Blackboard)",
-          "body": "Subject: Blackboard is temporarily unavailable\n\nHello,\n\nBlackboard, the company that provides [LMS name], has taken its system offline worldwide while it investigates a security incident. The company has not said when it will be back, beyond that it will take at least another day.\n\nWhat this means for you: you cannot reach courses, assignments or grades in [LMS name] right now. If you need to share work with students before it returns, please use [alternative tool or method].\n\nPlease be careful with any email claiming to be from Blackboard that asks you to reset a password or sign in. Report anything suspicious to [help desk contact].\n\nWe will share an update when we hear more.\n\n[Name], [Title]"
+          "title": "Staff note: Blackboard outage and restoration (use if your district or a partner college uses Blackboard)",
+          "body": "Subject: Update on the Blackboard outage\n\nHello,\n\nBlackboard, the company that provides [LMS name], took its system offline worldwide from Dec. 26 to Dec. 28 after a security incident. The company says service has now been restored for most schools and colleges. [Our site is back online. / Our site is not yet back online; we will update you when it is.]\n\nIf you have trouble signing in to [LMS name], contact [help desk contact]. If you need to share work with students while it is unavailable, please use [alternative tool or method].\n\nPlease be careful with any email claiming to be from Blackboard that asks you to reset a password or sign in. Report anything suspicious to [help desk contact].\n\nWe will share an update when we hear more.\n\n[Name], [Title]"
         },
         {
           "audience": "Community",
           "title": "Community notice: Blackboard outage (use if families ask and your district or a partner college uses Blackboard)",
-          "body": "Subject: Online class system temporarily unavailable\n\nDear families,\n\nThe company that provides [LMS name], an online system some of our students use for coursework, has temporarily turned it off while it looks into a security problem. This is happening at schools and colleges around the world.\n\nAt this time, the company has not said that any student or family information was affected. Families do not need to take any action. If students have work due in [LMS name], teachers will share another way to turn it in.\n\nPlease be cautious of any message asking for a password or personal information that claims to be about this outage. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
+          "body": "Subject: Online class system outage\n\nDear families,\n\nThe company that provides [LMS name], an online system some of our students use for coursework, turned it off at schools and colleges around the world from Dec. 26 to Dec. 28 while it dealt with a security problem. The company says it has now restored service for most schools. [Our site is back online. / Our site is not yet back online.]\n\nAt this time, the company has not said that any student or family information was affected. Families do not need to take any action. If students have work due in [LMS name], teachers will share another way to turn it in.\n\nPlease be cautious of any message asking for a password or personal information that claims to be about this outage. Questions can go to [school office or help desk contact].\n\n[Name], [Title]"
         }
       ],
       "updates": [
         {
           "date": "2026-12-26",
           "text": "Blackboard takes Blackboard LMS offline worldwide at 4:47 a.m. EST (ET) while investigating a security incident; by 4:24 p.m. EST it says an \"isolated subset\" of customers is affected and restoration will take at least another 24 hours (Blackboard status page). Added to this site Dec. 27."
+        },
+        {
+          "date": "2026-12-27",
+          "text": "Blackboard refers to \"the unauthorized access,\" says initial investigation is complete, and begins restoring service about 7 p.m. EST, including an earlier-than-planned SAML sign-on update (Blackboard status page)."
+        },
+        {
+          "date": "2026-12-28",
+          "text": "Status changed from LIVE to ADDRESSING: Blackboard says at 8:35 a.m. EST that all LMS instances are restored except a small number of customers affected by the incident, who have been notified; investigation continues (Blackboard status page)."
         }
       ],
       "sources": [
+        {
+          "title": "Blackboard status history feed",
+          "url": "https://status.blackboard.com/history.atom"
+        },
         {
           "title": "Blackboard status page",
           "url": "https://status.blackboard.com/"
@@ -81,8 +98,8 @@
           "url": "https://breachnews.com/cyber-attacks/blackboard-lms-offline-worldwide-security-incident"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-27"
+      "change": "updated",
+      "changed_on": "2026-12-28"
     },
     {
       "id": "myschoolworx-2026-11-23",
@@ -562,13 +579,13 @@
       "states": [],
       "k12_relevant": true,
       "severity": 4,
-      "severity_why": "4 High: likely data exposure. On unpatched SonicWall SMA 1000 remote-access appliances, an attacker who has not signed in can read the device's configuration and may take control of it, and SonicWall reports suspected exploitation attempts. Exploitation has not been confirmed, and SMA 1000 is less common in districts than SonicWall's smaller SMA 100 line, which is not affected.",
+      "severity_why": "4 High: likely data exposure. On unpatched SonicWall SMA 1000 remote-access appliances, an attacker who has not signed in can read the device's configuration and may take control of it, and CISA now lists the flaw as exploited. Not rated 5 because SMA 1000 is less common in districts than SonicWall's smaller SMA 100 line, which is not affected.",
       "started": "2026-12-17",
-      "date_text": "Disclosed Dec. 17, 2026; government alerts Dec. 18; ongoing",
+      "date_text": "Disclosed Dec. 17, 2026; government alerts Dec. 18; added to CISA's exploited-vulnerabilities catalog Monday, Dec. 28; ongoing",
       "added": "2026-12-19",
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-28",
       "resolved_on": null,
-      "status_note": "A fix is available. SonicWall says it is aware of suspected exploitation attempts but has not confirmed that customer systems were compromised (SonicWall, via The Hacker News). France's national cyber agency issued an alert on Dec. 18 (CERT-FR).",
+      "status_note": "A fix is available. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Dec. 28, which means it has evidence of active exploitation (CISA). SonicWall had earlier reported suspected exploitation attempts (SonicWall, via The Hacker News).",
       "briefing": "SonicWall has disclosed a critical flaw in the management console of its SMA 1000 Series appliances, which give staff secure remote access to internal systems. An attacker who has not signed in and can reach the management interface can read the appliance's configuration; where SSH (remote command access) is reachable, the attacker may be able to take control of the device. SonicWall says it is aware of suspected exploitation attempts. Districts that run an SMA 1000 appliance should update now and make sure the management interface is not reachable from the internet.",
       "facts": [
         "CVE-2026-152654 is rated 9.8 (Critical). SonicWall says it \"has been made aware of suspected exploitation attempts targeting this vulnerability\"; exploitation affecting customer systems is not confirmed (The Hacker News).",
@@ -576,7 +593,8 @@
         "SonicWall SMA 100 Series appliances are not affected (The Hacker News).",
         "Workaround until patched: restrict management access to trusted administrator networks, and limit SSH to specific administrator addresses (The Hacker News).",
         "Signs of compromise SonicWall lists include unexpected configuration exports, unknown SSH authorized keys and SSH sign-ins from unfamiliar addresses (The Hacker News).",
-        "SonicWall's advisory is SNWLID-2026-0024 (CERT-FR). As of Dec. 18, the flaw had not been added to CISA's Known Exploited Vulnerabilities catalog.",
+        "SonicWall's advisory is SNWLID-2026-0024 (CERT-FR).",
+        "CISA added CVE-2026-152654 (\"SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability\") to its Known Exploited Vulnerabilities catalog on Dec. 28 (CISA).",
         "No education-sector victims have been named."
       ],
       "stated_cause": "SonicWall: an authentication bypass in the SMA 1000 management console REST API. Attackers have not been identified.",
@@ -625,9 +643,17 @@
         {
           "date": "2026-12-18",
           "text": "France's CERT-FR issues an alert; The Hacker News reports the flaw. Added to this site Dec. 19."
+        },
+        {
+          "date": "2026-12-28",
+          "text": "CISA adds the flaw to its Known Exploited Vulnerabilities catalog, indicating evidence of active exploitation (CISA)."
         }
       ],
       "sources": [
+        {
+          "title": "CISA alert (Dec. 28)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
         {
           "title": "SonicWall PSIRT advisory SNWLID-2026-0024",
           "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
@@ -641,8 +667,8 @@
           "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
         }
       ],
-      "change": "new",
-      "changed_on": "2026-12-19"
+      "change": "updated",
+      "changed_on": "2026-12-28"
     },
     {
       "id": "carmel-catholic-high-school-2026-12-02",
@@ -2032,11 +2058,11 @@
       "severity": 5,
       "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
       "started": "2026-12-15",
-      "date_text": "Catalog additions Dec. 15, 16, 17, 18, 22 and 23, 2026",
+      "date_text": "Catalog additions Dec. 15, 16, 17, 18, 22, 23 and 28, 2026",
       "added": "2026-12-16",
-      "last_updated": "2026-12-23",
+      "last_updated": "2026-12-28",
       "resolved_on": null,
-      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17, 10 on Dec. 18, 2 on Dec. 22 and 4 on Dec. 23 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 23 additions, in Six Apart Movable Type and Quantum CatDV Server, are not products commonly used in schools.",
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17, 10 on Dec. 18, 2 on Dec. 22, 4 on Dec. 23 and 3 on Dec. 28 to its Known Exploited Vulnerabilities catalog (CISA). Of the Dec. 28 additions, the SonicWall SMA 1000 flaw is tracked in its own entry; the other two are not products commonly used in schools.",
       "briefing": "From Dec. 15 to 18, CISA added 37 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall, Barracuda email gateway and Mitel MiCollab flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
       "facts": [
         "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
@@ -2049,6 +2075,7 @@
         "Mitel MiCollab and MiVoice Business (eight flaws), added Dec. 18 with a Dec. 21 federal deadline: tracked in their own entry on this site (CISA, The Hacker News).",
         "Dec. 22: Apple iOS and iPadOS (CVE-2026-145459, tracked in its own entry) and ServiceNow AI Platform (CVE-2026-138442) (CISA).",
         "Dec. 23: two flaws in Six Apart Movable Type, a website publishing system (CVE-2026-125615, command injection, and CVE-2026-144980), and two in Quantum CatDV Server, a media-asset management server (CVE-2026-156441, missing authentication, and CVE-2026-156442, SQL injection). CISA says it added them \"based on evidence of active exploitation\" (CISA). These products are not common in schools.",
+        "Dec. 28: Six Apart Movable Type (CVE-2026-139968, code injection), SonicWall SMA1000 appliances (CVE-2026-152654, authentication bypass; tracked in its own entry) and Rocket Software Rocket Terminal Emulator (CVE-2026-155261, missing authentication for a critical function) (CISA).",
         "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
         "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
       ],
@@ -2116,9 +2143,17 @@
         {
           "date": "2026-12-23",
           "text": "CISA adds four flaws in Six Apart Movable Type and Quantum CatDV Server, neither common in schools."
+        },
+        {
+          "date": "2026-12-28",
+          "text": "CISA adds three flaws: SonicWall SMA1000 (tracked in its own entry), Six Apart Movable Type and Rocket Software Rocket Terminal Emulator."
         }
       ],
       "sources": [
+        {
+          "title": "CISA alert (Dec. 28)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
         {
           "title": "CISA alert (Dec. 23)",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
@@ -2169,7 +2204,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-24"
+      "changed_on": "2026-12-28"
     },
     {
       "id": "college-board-2026-11-27",
