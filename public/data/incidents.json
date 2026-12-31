@@ -1,6 +1,176 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "incidents": [
+    {
+      "id": "wilson-county-schools-2026-12-20",
+      "title": "Wilson County Schools (Tenn.): stolen sign-in used to download student records from district's Gaggle account",
+      "status": "ADDRESSING",
+      "sector": "K-12 district",
+      "region": "Tennessee",
+      "scope": "state",
+      "states": [
+        "TN"
+      ],
+      "k12_relevant": true,
+      "severity": 3,
+      "severity_why": "3 Moderate: one district's own incident, with student data confirmed taken, but limited to that district. It is a useful warning for any district that uses a student-safety monitoring tool, because the district believes the intruder used stolen sign-in details rather than breaking into the vendor.",
+      "started": "2026-12-20",
+      "date_text": "District learned of the incident on or about Sunday, Dec. 20, 2026 (when access began is not stated); reported by WSMV on Wednesday, Dec. 30, at 11:38 a.m. CST (12:38 p.m. ET); family notices planned for the week of Jan. 4-8, 2027",
+      "added": "2026-12-31",
+      "last_updated": "2026-12-30",
+      "resolved_on": null,
+      "status_note": "Wilson County Schools says it has contacted federal law enforcement, Gaggle, outside cybersecurity experts and legal counsel, and will email affected students and families during the week of Jan. 4-8, 2027 (WSMV). It has not said how many students were affected.",
+      "briefing": "Wilson County Schools in Tennessee says someone accessed the district's account on Gaggle, a student-safety monitoring service, and downloaded student records. The district learned of it on or about Dec. 20 and believes the person used stolen sign-in details. For most affected students, the records held names, schools, school email addresses and Gaggle ID numbers; for a small percentage, they also included Gaggle-generated incident reports or email messages. The district says this was not ransomware and its systems were not encrypted or shut down. Whether Gaggle's own systems were involved has not been stated.",
+      "facts": [
+        "The district \"learned of the incident on or about December 20, 2026\" (Wilson County Schools, via WSMV).",
+        "The district \"believes someone used stolen credentials to access the account,\" meaning its Gaggle account, and that records were accessed or downloaded (WSMV).",
+        "For most affected students, the data included full names, schools, email addresses and Gaggle IDs. For \"a small percentage of students,\" it also included Gaggle-generated incident reports or email communications (Wilson County Schools, via WSMV).",
+        "The district says it was not a ransomware event and its systems were not encrypted or shut down (WSMV).",
+        "The district contacted federal law enforcement, Gaggle, outside cybersecurity officials and legal counsel (WSMV).",
+        "Affected students and families will get a separate email during the week of Jan. 4-8, 2027 (WSMV).",
+        "The number of students affected has not been given. WSMV's report does not say whether Gaggle's own systems were breached, and we found no statement from Gaggle."
+      ],
+      "stated_cause": "Wilson County Schools: someone likely used stolen sign-in details to access the district's Gaggle account. How the details were stolen has not been stated.",
+      "affected": "Records in the district's Gaggle account: names, schools, school email addresses and Gaggle IDs for most affected students, plus Gaggle-generated incident reports or emails for a small percentage (WSMV). Number of students: not yet known.",
+      "reporting": {
+        "summary": "This incident is at another district. A district whose student-safety or other vendor account is accessed with stolen sign-in details may have state student-data and breach-notification duties, and its vendor contract may set duties too. Requirements vary by state and vendor contract; confirm with counsel and your cyber insurer.",
+        "items": [
+          {
+            "jurisdiction": "Federal",
+            "text": "Reporting a cyber incident to CISA is voluntary for school districts. CISA and the FBI can assist with response.",
+            "source": {
+              "title": "CISA: Report an incident",
+              "url": "https://www.cisa.gov/report"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "List every staff account that can sign in to your student-safety monitoring tool (Gaggle, GoGuardian, Securly, Lightspeed or others), and remove accounts that no longer need access.",
+        "Require single sign-on with multi-factor sign-in for those accounts, and turn off plain password sign-in where the vendor allows it.",
+        "Ask your vendor whether it can alert you to unusual sign-ins or large exports, and review its access logs for the past few months.",
+        "Limit who can see or export incident reports and flagged student messages, since those are the most sensitive records in these tools.",
+        "Check your data privacy agreement for who notifies families and on what timeline if a vendor account is misused."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: protecting sign-ins to student-safety and other school software",
+          "body": "Subject: Protecting your sign-in to student systems\n\nHello,\n\nA school district in another state recently reported that someone used stolen sign-in details to download student records from one of its online school tools. To protect our students, we are reviewing who has access to [student-safety tool name] and other systems that hold sensitive student information, and we may turn on extra sign-in steps.\n\nPlease:\n- Do not reuse your district password on any other site.\n- Never share sign-in codes or approve a sign-in request you did not start.\n- Report anything suspicious to [help desk contact] right away.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: how we protect student-safety information (use if families ask)",
+          "body": "Subject: How we protect student information in school safety tools\n\nDear families,\n\nYou may have seen news that another school district had student records taken from an online student-safety tool. That incident did not involve [District name].\n\nWe use [student-safety tool name] to help keep students safe online. We limit who can see this information, and we are reviewing our sign-in protections in light of this news. Families do not need to take any action.\n\nQuestions can go to [school office contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-20",
+          "text": "Wilson County Schools learns, on or about this date, that someone accessed its Gaggle account and downloaded records (WSMV)."
+        },
+        {
+          "date": "2026-12-30",
+          "text": "The district publicly confirms the incident, saying stolen sign-in details were likely used, that student names, schools, emails and Gaggle IDs were involved, and that families will be emailed the week of Jan. 4-8 (WSMV). Added to this site Dec. 31."
+        }
+      ],
+      "sources": [
+        {
+          "title": "WSMV",
+          "url": "https://www.wsmv.com/2026/12/30/wilson-county-schools-says-student-information-compromised-cyber-incident/"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-31"
+    },
+    {
+      "id": "powerschool-2024-12-28",
+      "title": "PowerSchool: New York attorney general announces $1.2 million settlement over 2024 data breach",
+      "status": "RESOLVED",
+      "sector": "Edtech / student information system",
+      "region": "New York",
+      "scope": "state",
+      "states": [
+        "NY"
+      ],
+      "k12_relevant": true,
+      "severity": 2,
+      "severity_why": "2 Low: indirect effect on schools. This is a settlement over a breach PowerSchool learned of in December 2024, with no new data exposure reported; it mainly matters for how districts oversee vendors.",
+      "started": "2024-12-28",
+      "date_text": "Attacker first used a subcontractor's sign-in details around August 2024 and returned Dec. 21-28, 2024; PowerSchool learned of it Saturday, Dec. 28, 2024; settlement announced Thursday, Dec. 31, 2026 (time not stated)",
+      "added": "2026-12-31",
+      "last_updated": "2026-12-31",
+      "resolved_on": "2026-12-31",
+      "status_note": "On Dec. 31, 2026, New York Attorney General Letitia James announced that PowerSchool will pay $1.2 million and must strengthen its security program over its 2024 data breach (New York Attorney General). No new exposure is reported.",
+      "briefing": "New York's attorney general announced a $1.2 million settlement with PowerSchool, the student information system company, over the data breach it discovered in December 2024. According to the attorney general, an attacker used a subcontractor engineer's sign-in details around August 2024, returned Dec. 21-28, 2024, and reached data on about 1.49 million New York students and teachers, including about 90,723 Social Security numbers. The attorney general said \"PowerSchool lacked basic safeguards in its systems.\" Under the settlement, PowerSchool must keep a monitoring system that alerts on suspicious activity, limit access, protect passwords, delete data within 90 days after a contract ends, and maintain an incident response plan. No new breach is reported.",
+      "facts": [
+        "The attorney general says an attacker used a subcontractor engineer's credentials around August 2024, returned Dec. 21-28, 2024, and PowerSchool learned of the breach on Dec. 28, 2024 (New York Attorney General).",
+        "About 1,486,090 New York students and teachers were affected, including about 90,723 Social Security numbers, according to the attorney general (New York Attorney General).",
+        "PowerSchool will pay $1.2 million in penalties and costs to New York (New York Attorney General).",
+        "PowerSchool must maintain a monitoring system that alerts on suspicious activity, access limits and password safeguards, send annual data-retention notices, delete data within 90 days after a contract ends, and keep an incident response plan (New York Attorney General).",
+        "The attorney general said: \"PowerSchool lacked basic safeguards in its systems\" (New York Attorney General).",
+        "PowerSchool's response to the settlement was not included in the sources we reviewed."
+      ],
+      "stated_cause": "New York Attorney General: an attacker used a PowerSchool subcontractor engineer's credentials, and the company \"lacked basic safeguards in its systems.\"",
+      "affected": "Personal information of about 1,486,090 New York students and teachers, including about 90,723 Social Security numbers, from the 2024 breach (New York Attorney General).",
+      "reporting": {
+        "summary": "The settlement does not create a new incident to report. It is a reminder to check what your vendor contracts and data privacy agreements require for security, deletion and breach notice. Requirements vary by state and vendor contract; confirm with counsel.",
+        "items": [
+          {
+            "jurisdiction": "New York",
+            "text": "Education Law 2-d and Part 121 of the Commissioner's regulations set data security and breach-notification requirements for third-party contractors that receive student data, and require districts to report breaches to the NYSED Chief Privacy Officer.",
+            "source": {
+              "title": "NYSED Data Privacy and Security",
+              "url": "https://www.nysed.gov/data-privacy-security"
+            }
+          },
+          {
+            "jurisdiction": "State",
+            "text": "Student-data privacy and breach-notification laws vary by state, and so do vendor-contract terms. Check your state's requirements and your contract, and confirm with counsel."
+          }
+        ]
+      },
+      "next_steps": [
+        "Use the settlement's terms as a checklist for your own vendor contracts: monitoring for suspicious activity, access limits, password protections, deletion after the contract ends and an incident response plan.",
+        "Confirm that vendors delete student data when a contract ends, and ask for written proof of deletion.",
+        "Review how vendors and their subcontractors get access to your data, and require multi-factor sign-in for any support access.",
+        "If you use PowerSchool, ask your account representative what security changes have been made since the 2024 breach."
+      ],
+      "draft_comms": [
+        {
+          "audience": "Staff",
+          "title": "Staff note: PowerSchool settlement in New York (use if your district uses or used PowerSchool)",
+          "body": "Subject: News about the PowerSchool data breach settlement\n\nHello,\n\nNew York's attorney general has announced a settlement with PowerSchool over the data breach the company discovered in December 2024. The settlement requires PowerSchool to pay a penalty and strengthen its security. It does not involve a new breach.\n\nIf families ask, please refer them to [contact]. Please continue to treat unexpected messages about PowerSchool that ask for passwords or personal information as possible scams.\n\n[Name], [Title]"
+        },
+        {
+          "audience": "Community",
+          "title": "Community notice: PowerSchool settlement (use if families ask and your district uses or used PowerSchool)",
+          "body": "Subject: News about the PowerSchool settlement\n\nDear families,\n\nYou may have seen news that New York's attorney general reached a settlement with PowerSchool, a company that provides student information software, over a data breach it discovered in December 2024. The settlement requires the company to pay a penalty and improve its security. It is not about a new breach.\n\n[If your district was notified in 2025 that families' information was involved, briefly restate what you shared then.] Families do not need to take any new action. Please be cautious of unexpected messages asking for personal information that mention this news. Questions can go to [school office contact].\n\n[Name], [Title]"
+        }
+      ],
+      "updates": [
+        {
+          "date": "2024-12-28",
+          "text": "PowerSchool learns of a breach in which an attacker, using a subcontractor's credentials, accessed data Dec. 21-28, 2024 (New York Attorney General)."
+        },
+        {
+          "date": "2026-12-31",
+          "text": "New York's attorney general announces a $1.2 million settlement with PowerSchool that also requires security improvements. Added to this site Dec. 31 as RESOLVED, because no new action is needed from districts beyond vendor oversight (New York Attorney General)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "New York Attorney General press release (Dec. 31, 2026)",
+          "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-secures-12-million-education-technology-company-failed"
+        }
+      ],
+      "change": "new",
+      "changed_on": "2026-12-31"
+    },
     {
       "id": "blackboard-2026-12-26",
       "title": "Blackboard: learning management system taken offline worldwide after unauthorized access",
@@ -902,20 +1072,22 @@
       "title": "Hazel Health: school telehealth provider breach exposes student names, birth dates and ID numbers",
       "status": "ADDRESSING",
       "sector": "Edtech / school health services",
-      "region": "U.S.; confirmed in districts in Illinois and Virginia, with a Colorado district also reported",
+      "region": "U.S.; confirmed in districts in Illinois, Nevada and Virginia, with Colorado districts also reported",
       "scope": "national",
       "states": [],
       "k12_relevant": true,
       "severity": 5,
-      "severity_why": "5 Critical: confirmed exposure of student data at a telehealth vendor that serves more than 200 school districts. Large districts in two states have confirmed impact, and Chicago Public Schools says protected health information may have been accessed for some students.",
+      "severity_why": "5 Critical: confirmed exposure of student data at a telehealth vendor that serves more than 200 school districts. Large districts in three states have confirmed impact, including about 570,000 students in Clark County, Nev., and Chicago Public Schools says protected health information may have been accessed for some students.",
       "started": "2026-09-04",
-      "date_text": "Unauthorized access Sept. 4–9, 2026; districts first notified in September; Henrico County Public Schools (Va.) notified families Dec. 11; Chicago Public Schools announced its impact Tuesday, Dec. 22",
+      "date_text": "Unauthorized access Sept. 4–9, 2026; districts first notified in September; Henrico County Public Schools (Va.) notified families Dec. 11; Chicago Public Schools announced its impact Tuesday, Dec. 22; Clark County School District (Nev.) impact reported Wednesday, Dec. 30",
       "added": "2026-12-18",
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-30",
       "resolved_on": null,
-      "status_note": "On Dec. 22, Chicago Public Schools said about 115,000 current and former students were affected and that protected health information may have been accessed for some (Chalkbeat Chicago). Hazel Health says it will contact affected families; it did not respond to Chalkbeat's request for comment.",
-      "briefing": "Hazel Health, a company that provides virtual physical and mental health care to students through school partnerships, had a security incident between Sept. 4 and 9, 2026. Henrico County Public Schools in Virginia told families on Dec. 11 that names, dates of birth and student ID numbers of about 42,500 current and former students were exposed. On Dec. 22, Chicago Public Schools said about 115,000 current and former students were affected, and that Hazel may have had access to protected health information for students referred for additional services. Chalkbeat reports that Hazel has also reported breaches at districts in Colorado. Districts that share student data with Hazel Health, now or in the past, should ask in writing whether their students were involved.",
+      "status_note": "On Dec. 30, News 3 Las Vegas reported that about 570,000 current and former Clark County School District students were affected, and that Hazel Health is expected to contact affected families by the end of next week (News 3 LV). Chicago Public Schools said Dec. 22 that about 115,000 of its current and former students were affected (Chalkbeat Chicago).",
+      "briefing": "Hazel Health, a company that provides virtual physical and mental health care to students through school partnerships, had a security incident between Sept. 4 and 9, 2026. Henrico County Public Schools in Virginia told families on Dec. 11 that names, dates of birth and student ID numbers of about 42,500 current and former students were exposed. On Dec. 22, Chicago Public Schools said about 115,000 current and former students were affected, and that Hazel may have had access to protected health information for students referred for additional services. On Dec. 30, News 3 Las Vegas reported that about 570,000 current and former Clark County School District students in Nevada were affected, most with roster details only and about 3% with referral details. Districts that share student data with Hazel Health, now or in the past, should ask in writing whether their students were involved.",
       "facts": [
+        "About 570,000 current and former Clark County School District (Nev.) students were affected in the \"September data security incident.\" Most of the information was \"limited to student roster details, including names, dates of birth, student ID numbers and demographic and contact information\"; for about 3% of affected students it \"also included referral details\" (News 3 LV, Dec. 30).",
+        "News 3 LV reports that \"the incident occurred within Hazel Health's systems and did not involve a breach of CCSD's network,\" that Social Security numbers and financial information were not shared with Hazel Health, and that there is \"no current evidence of identity theft or fraud.\" Hazel Health is expected to contact affected families by the end of the week of Jan. 4, 2027 (News 3 LV).",
         "Chicago Public Schools says about 115,000 current and former students were affected. Data includes names, birth dates, district and state ID numbers, demographic information and parent or guardian contact information (Chalkbeat Chicago, citing the district).",
         "For the roughly 1% of Chicago students referred for additional services, the district says Hazel \"might have had access to 'protected health information'\" (Chalkbeat Chicago).",
         "Chicago Public Schools says Social Security numbers and financial information were never shared with Hazel, and that there is \"no evidence of identity theft or fraud\" so far (Chalkbeat Chicago).",
@@ -929,7 +1101,7 @@
         "Hazel Health says it serves more than 200 school districts. In September, the Kent School District in Washington said Hazel Health had notified districts nationwide of unauthorized access and temporarily suspended its services (Patch). It is not yet known how many other districts' students were affected."
       ],
       "stated_cause": "Hazel Health, as relayed by the district: a security incident with unauthorized access between Sept. 4 and 9. How it happened has not been stated.",
-      "affected": "Student names, dates of birth, student and state ID numbers, demographic information and parent or guardian contact information held by Hazel Health; about 42,500 students in Henrico County (Va.) and about 115,000 in Chicago confirmed. Chicago says protected health information may have been accessed for students referred for additional services.",
+      "affected": "Student names, dates of birth, student and state ID numbers, demographic information and parent or guardian contact information held by Hazel Health; about 42,500 students in Henrico County (Va.), about 115,000 in Chicago and about 570,000 in Clark County (Nev.) reported. Referral details were included for about 3% of affected Clark County students. Chicago says protected health information may have been accessed for students referred for additional services.",
       "reporting": {
         "summary": "If Hazel Health confirms your students' information was involved, state student-data, breach-notification and health-privacy laws and your data privacy agreement may set notice duties and timelines. Requirements vary by state and vendor contract; confirm with counsel.",
         "items": [
@@ -998,9 +1170,17 @@
         {
           "date": "2026-12-22",
           "text": "Chicago Public Schools says about 115,000 current and former students were affected and that protected health information may have been accessed for some; Chalkbeat reports Hazel has also reported breaches at districts in Colorado. Severity raised from 4 to 5 because confirmed student data exposure now spans districts in several states (Chalkbeat Chicago)."
+        },
+        {
+          "date": "2026-12-30",
+          "text": "News 3 Las Vegas reports about 570,000 current and former Clark County School District (Nev.) students were affected, mostly roster details, with referral details for about 3%; the district's own network was not breached. Status stays ADDRESSING while notifications continue (News 3 LV)."
         }
       ],
       "sources": [
+        {
+          "title": "News 3 LV (KSNV), Dec. 30",
+          "url": "https://news3lv.com/news/local/hazel-health-data-breach-affected-about-570000-current-and-former-ccsd-students"
+        },
         {
           "title": "Chalkbeat Chicago (Dec. 23)",
           "url": "https://www.chalkbeat.org/chicago/2026/12/23/hazel-health-data-breach-reveals-student-information/"
@@ -1019,7 +1199,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-23"
+      "changed_on": "2026-12-31"
     },
     {
       "id": "cromwell-public-schools-2026-12-21",
@@ -2073,11 +2253,11 @@
       "severity": 5,
       "severity_why": "5 Critical: CISA lists as actively exploited several flaws in software common in school IT, including Windows web servers and VMware vCenter. Internet-facing systems need patching within 48 hours.",
       "started": "2026-12-15",
-      "date_text": "Catalog additions Dec. 15, 16, 17, 18, 22, 23, 28, 29 and 30, 2026",
+      "date_text": "Catalog additions Dec. 15, 16, 17, 18, 22, 23, 28, 29, 30 and 31, 2026",
       "added": "2026-12-16",
-      "last_updated": "2026-12-30",
+      "last_updated": "2026-12-31",
       "resolved_on": null,
-      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17, 10 on Dec. 18, 2 on Dec. 22, 4 on Dec. 23, 3 on Dec. 28, 4 on Dec. 29 and 8 on Dec. 30 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 30 additions include a second VMware vCenter flaw and four PaperCut flaws; the PaperCut flaws are tracked in their own entry.",
+      "status_note": "Patches exist for the main flaws. CISA added 2 flaws on Dec. 15, 22 on Dec. 16, 3 on Dec. 17, 10 on Dec. 18, 2 on Dec. 22, 4 on Dec. 23, 3 on Dec. 28, 4 on Dec. 29, 8 on Dec. 30 and 1 on Dec. 31 to its Known Exploited Vulnerabilities catalog (CISA). The Dec. 31 addition is a flaw in self-hosted HaloPSA, an IT help-desk and ticketing system used by some IT teams and managed service providers.",
       "briefing": "From Dec. 15 to 18, CISA added 37 flaws to its catalog of vulnerabilities that attackers are using. Several affect software school IT teams commonly run: Windows web servers (a memory leak nicknamed IIS2Bleed), VMware vCenter virtualization management, Fortinet's FortiWeb web firewall, Veeam's Service Provider Console, Google Chrome and Drupal, a website system some districts use. The Cisco firewall, Barracuda email gateway and Mitel MiCollab flaws are tracked in their own entries. Districts should check whether they run these products and patch internet-facing systems first.",
       "facts": [
         "Windows HTTP.sys (CVE-2026-145705, \"IIS2Bleed\"): Microsoft rated it Important (CVSS 7.5) and fixed it Dec. 8. Researchers at Orca Security say leaked server memory can expose ASP.NET keys and lead to takeover of IIS servers. Only HTTP/2 and HTTP/3 traffic triggers it (CISA, Orca Security, BleepingComputer).",
@@ -2093,11 +2273,13 @@
         "Dec. 28: Six Apart Movable Type (CVE-2026-139968, code injection), SonicWall SMA1000 appliances (CVE-2026-152654, authentication bypass; tracked in its own entry) and Rocket Software Rocket Terminal Emulator (CVE-2026-155261, missing authentication for a critical function) (CISA).",
         "Dec. 29: GLPI, an open-source IT asset-management and help-desk system (CVE-2020-15175, which lets an attacker who has not signed in expose log files and administrator sessions), the GLPI GenericObject plugin (CVE-2026-52728, code injection by a user with update rights), CAREL boss building-control supervisors (CVE-2026-149358, predictable built-in administrator credentials) and Nu.Validator, an HTML-checking service (CVE-2026-161211). Federal deadline Jan. 1, 2027 (CISA).",
         "Dec. 30: VMware vCenter (CVE-2026-149566), a command-injection flaw in the sendmail workflow that lets an attacker with administrator rights run commands; three flaws in Trellix HX Console, an endpoint-security management server (CVE-2026-107101, -13403 and -107105, which CISA says can be chained); and four PaperCut NG/MF flaws (tracked in their own entry). Federal deadline Jan. 2, 2027, for vCenter and Trellix (CISA). Check Broadcom's advisory for fixed vCenter versions.",
+        "Dec. 31: Halo Service Solutions HaloPSA (CVE-2026-160777), an authentication bypass in the /api/Tickets endpoint that lets an attacker who has not signed in run database commands. Federal deadline Jan. 3, 2027 (CISA catalog). Halo says exploitation \"has now been observed in some unpatched self-hosted instances\" and that \"no compromise has been found on hosted instances\" (Halo status page, Dec. 28). Huntress and ITdaily report fixed versions 2.250.115 (stable) and 2.264.9 (beta), and say all older versions are vulnerable (Huntress, ITdaily).",
+        "Halo advises self-hosted customers who cannot update to take servers offline or block POST requests to /api/tickets and /api/kbarticle/vote at a web application firewall, to preserve logs and back up the database first, and to require single sign-on or multi-factor sign-in for agents (Halo status page).",
         "Other additions include Google Chromium, Apple, Apache HTTP Server and Tomcat, F5 BIG-IP, Zyxel firewalls, Grafana, Liferay, SAP NetWeaver, ONLYOFFICE Workspace and Claris FileMaker Server (CISA).",
         "Several additions are older flaws; CISA's catalog listing means it has evidence of exploitation, not that the flaw is new."
       ],
       "stated_cause": "CISA: evidence of active exploitation. Attackers have not been named.",
-      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; Drupal websites with the JSON:API module; Ping Identity PingAM; Acronis Backup; and other listed products.",
+      "affected": "Windows servers running IIS or other HTTP.sys services; VMware vCenter Server; Fortinet FortiWeb; Veeam Service Provider Console; Drupal websites with the JSON:API module; Ping Identity PingAM; Acronis Backup; self-hosted HaloPSA; and other listed products.",
       "reporting": {
         "summary": "This is guidance, not an incident. If a system was compromised and student or staff data may have been accessed, state breach-notification and student-data laws may apply. Requirements vary by state and vendor contract; confirm with counsel.",
         "items": [
@@ -2119,6 +2301,7 @@
         "Confirm Microsoft's December updates are installed and servers restarted on every Windows server running IIS, starting with internet-facing ones. If you can't patch yet, consider turning off HTTP/2 and HTTP/3 on those servers.",
         "Update VMware vCenter to a fixed release and make sure vCenter is not reachable from the internet. CISA listed a second exploited vCenter flaw (CVE-2026-149566) on Dec. 30, so check Broadcom's advisories for the newest fixed version and review who has vCenter administrator rights.",
         "If your IT team runs GLPI for asset tracking or help-desk tickets, update it and the GenericObject plugin, and keep it off the open internet.",
+        "If your IT team or managed service provider runs a self-hosted HaloPSA help desk, update it to 2.250.115 or later now, or take it offline until you can, and check it for signs of compromise using Halo's published indicators. Hosted (cloud) HaloPSA customers should confirm status with Halo.",
         "If your district uses Trellix HX (endpoint detection), confirm with Trellix or your security provider that the HX Console is patched.",
         "If you use FortiWeb, apply Fortinet's fix and restrict access to its management interface.",
         "Ask managed-service providers that use Veeam Service Provider Console to confirm they run version 9.3 or later.",
@@ -2174,9 +2357,33 @@
         {
           "date": "2026-12-30",
           "text": "CISA adds eight flaws: a second VMware vCenter flaw (CVE-2026-149566), three in Trellix HX Console and four in PaperCut NG/MF (tracked in their own entry) (CISA catalog)."
+        },
+        {
+          "date": "2026-12-31",
+          "text": "CISA adds one flaw: HaloPSA (CVE-2026-160777), an authentication bypass exploited against unpatched self-hosted help-desk servers, with a Jan. 3, 2027, federal deadline (CISA catalog, Halo status page)."
         }
       ],
       "sources": [
+        {
+          "title": "CISA Known Exploited Vulnerabilities catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "title": "Halo status page: zero-day vulnerability in /api/tickets",
+          "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+        },
+        {
+          "title": "Huntress (HaloPSA)",
+          "url": "https://huntress.com/blog/halo2shell-halopsa"
+        },
+        {
+          "title": "ITdaily (HaloPSA)",
+          "url": "https://itdaily.com/news/security/halopsa-vulnerability-servers-offline/"
+        },
+        {
+          "title": "CISA alert (Dec. 30)",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+        },
         {
           "title": "CISA alert (Dec. 29)",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
@@ -2235,7 +2442,7 @@
         }
       ],
       "change": "updated",
-      "changed_on": "2026-12-30"
+      "changed_on": "2026-12-31"
     },
     {
       "id": "college-board-2026-11-27",
@@ -3482,7 +3689,7 @@
     {
       "id": "waterbury-public-schools-2026-11-25",
       "title": "Waterbury Public Schools (Conn.): attempted ransomware attack",
-      "status": "ADDRESSING",
+      "status": "RESOLVED",
       "sector": "K-12 district",
       "region": "Connecticut",
       "scope": "state",
@@ -3493,11 +3700,11 @@
       "severity": 3,
       "severity_why": "3 Moderate: one district's systems disrupted; other districts are not directly affected, but it shows attackers are actively targeting schools.",
       "started": "2026-11-25",
-      "date_text": "From Nov. 25, 2026; forensics ongoing",
+      "date_text": "From Nov. 25, 2026; city officials said Dec. 1 that forensics could take about a month; archived Dec. 31, 2026, after 30 days with no further public updates",
       "added": "2026-11-25",
-      "last_updated": "2026-12-01",
-      "resolved_on": null,
-      "status_note": "Recovering. City officials said forensic work could take about a month.",
+      "last_updated": "2026-12-31",
+      "resolved_on": "2026-12-31",
+      "status_note": "Archived. City officials said on Dec. 1 that forensic work could take about a month (WFSB); we found no further public updates in the 30 days since.",
       "briefing": "Waterbury Public Schools in Connecticut shut down systems after an attempted ransomware attack. City officials said about 1,500 accounts, roughly 42% of the total, were accessed, and emails in them may have been viewed. School-day impact was limited.",
       "facts": [
         "About 1,500 accounts (about 42%) were accessed (city officials, via WFSB).",
@@ -3556,6 +3763,10 @@
         {
           "date": "2026-12-01",
           "text": "City officials release details: about 1,500 accounts accessed; forensics could take about a month."
+        },
+        {
+          "date": "2026-12-31",
+          "text": "No further public updates; archived. Status changed from ADDRESSING to RESOLVED under this site's 30-day rule."
         }
       ],
       "sources": [
@@ -3563,7 +3774,9 @@
           "title": "WFSB",
           "url": "https://www.wfsb.com/2026/12/01/waterbury-leaders-release-more-details-school-district-cybersecurity-incident/"
         }
-      ]
+      ],
+      "change": "updated",
+      "changed_on": "2026-12-31"
     },
     {
       "id": "microsoft-azure-2026-12-13",
